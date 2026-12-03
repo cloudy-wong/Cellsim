@@ -16,8 +16,6 @@ Every creature is a parametric vector portrait drawn by `CellPortrait` with
 balance tables live in JSONL under `assets/content/`; adding content usually means
 adding a line, not editing Dart.
 
-Current baseline: **v1.13.7+23**.
-
 ### Features
 
 1. **Harvest and automation** — tap the viewport for `φ`; generators produce while
