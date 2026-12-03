@@ -12,10 +12,6 @@
 数值、文案、配色、成就与日志全部放在 `assets/content/` 的 JSONL 里，代码只读表。
 提交信息一律英文；本文件是纯中文独立版，英文版见 [README.md](README.md)。
 
-## 截图
-
-本公开仓只推源码，不含截图与取证材料。
-
 ## 核心玩法
 
 1. **收割与自动产出**：点击视口获得 `φ`；购买生成器后每秒自动产出，支持 `×1 / ×10 / MAX`。
@@ -43,7 +39,6 @@ flutter build apk --release
 ```
 
 项目使用 `package:material_ui/material_ui.dart`（Flutter 3.50.1 已移除旧的 `material.dart` 入口）。
-签名密钥不在仓库内；分平台构建按上面的命令在本机执行。
 
 ## 操作
 
@@ -75,10 +70,9 @@ flutter test
 `tools/android_verify.sh` 在可 root 的模拟器上跑 T1–T6；生产真机无法 `adb root`，
 存档断言以模拟器为准，真机用截图与版本信息核对。
 
-## 获取安装包
+## 本地构建产物
 
-**远端仓库只推源码、只跑静态校验，不再提供任何安装包，也不再发 Release。**
-需要安装包时按上面的「快速开始」在本地构建：
+按上面的「快速开始」在本地构建：
 
 ```text
 dist/cellsim-<版本>-windows-x64.zip
@@ -86,16 +80,11 @@ dist/cellsim-<版本>-release.apk
 dist/SHA256SUMS-<版本>.txt
 ```
 
-Linux 按项目硬约束仅由 CI 产出；当前 CI 为 verify-only，也不上传安装包。
 本地校验和写法（在 `dist/` 目录内执行，避免路径前缀）：
 
 ```bash
 sha256sum -c SHA256SUMS-1.13.7.txt
 ```
-
-## 文档索引
-
-本公开仓只推源码；构建与校验命令见上文。开发流水、决策记录与验收证据不进入公开仓。
 
 ## 许可
 

@@ -18,10 +18,6 @@ adding a line, not editing Dart.
 
 Current baseline: **v1.13.7+23**.
 
-### Screenshots
-
-Screenshots and development evidence are not shipped in this source-only repository.
-
 ### Features
 
 1. **Harvest and automation** — tap the viewport for `φ`; generators produce while
@@ -60,7 +56,7 @@ flutter build apk --release
 
 The project uses `package:material_ui/material_ui.dart` (Flutter 3.50.1 removed the
 old `material.dart` entry point). `publish_to: 'none'` prevents accidental pub.dev
-publishing. Signing keys are not included in this repository.
+publishing.
 
 ### Controls
 
@@ -102,24 +98,17 @@ flutter test
 devices cannot `adb root`, so save-file assertions are emulator-only; real-device
 checks use UI screenshots and version inspection.
 
-### Downloads
+### Local build outputs
 
-**The remote repository ships source only: static verification in CI, no packages,
-no Release assets.** Build locally with the commands in *Quick start*. Local outputs
-are `dist/cellsim-<version>-windows-x64.zip`, `dist/cellsim-<version>-release.apk`
-and `dist/SHA256SUMS-<version>.txt`; Linux remains CI-only by project constraint.
+Build locally with the commands in *Quick start*. Outputs are
+`dist/cellsim-<version>-windows-x64.zip`, `dist/cellsim-<version>-release.apk`
+and `dist/SHA256SUMS-<version>.txt`.
 
 Verify a local checksum from inside `dist/` (avoid a `dist/` path prefix):
 
 ```bash
 cd dist && sha256sum -c SHA256SUMS-1.13.7.txt
 ```
-
-### Documentation
-
-This public repository ships source code only. Build and verification commands are
-listed above; development notes, decisions and acceptance evidence are kept out of
-the public history.
 
 ### Licensing
 
