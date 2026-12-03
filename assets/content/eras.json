@@ -1,0 +1,12 @@
+// 时代表。一行一个时代，index 1–10 固定含义：原始汤 → 奇点。
+// accent 为 16 进制 RGB，切换时代时全局强调色与视口背景 400ms 渐变到它。
+{"index":1,"id":"era.primordial","name":"原始汤","accent":"#3FBFA0"}
+{"index":2,"id":"era.cell","name":"单细胞","accent":"#46C2B0"}
+{"index":3,"id":"era.colony","name":"多细胞","accent":"#62C79A"}
+{"index":4,"id":"era.ocean","name":"海洋","accent":"#3E9BD6"}
+{"index":5,"id":"era.landfall","name":"登陆","accent":"#7FBF5A"}
+{"index":6,"id":"era.dino","name":"恐龙","accent":"#C9A24A"}
+{"index":7,"id":"era.mammal","name":"哺乳","accent":"#C77FA0"}
+{"index":8,"id":"era.primate","name":"灵长","accent":"#9B8BD6"}
+{"index":9,"id":"era.civ","name":"文明","accent":"#E0A458"}
+{"index":10,"id":"era.singularity","name":"奇点","accent":"#E8E4FF"}

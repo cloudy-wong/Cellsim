@@ -1,0 +1,20 @@
+# 行尾统一成 LF 再入仓。
+#
+# 为什么需要这个文件：Windows 上某些编辑器/工具写回文件时会整文件转成 CRLF，
+# 于是「只改一行」的提交会变成「168 行全改」，git log 和 review 都没法看
+# （本项目 PROGRESS.md / docs/DECISIONS.md 各中过一次）。
+#
+# 这里只覆盖文档与脚本，不动 android/ windows/ linux/ 下的模板文件 ——
+# 那些是 flutter create 生成的、本来就是 CRLF，没必要为行尾单独制造一次大提交。
+*.md    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.sh    text eol=lf
+*.py    text eol=lf
+
+# 二进制别当文本处理
+*.png   binary
+*.ico   binary
+*.zip   binary
+*.apk   binary
+*.jks   binary

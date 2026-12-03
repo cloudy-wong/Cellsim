@@ -1,0 +1,67 @@
+name: verify
+
+# v1.13.7（用户 2026-12-03 决定）：**远端只做静态校验，不再构建任何发布包。**
+# 理由：项目还没构建完成，远端产物清过一次（10 个 release、188 个 CI artifact 全删）。
+# 需要包时在本地构建：Windows `flutter build windows --release`、Android
+# `flutter build apk --release`（发布签名私钥不入库，本来也只能本地出）。
+#
+# 这个工作流的职责只剩一条：**保证源码能编译、测试与内容门禁能过**。
+# 想恢复远端出包，把 windows / linux / release 三个 job 加回来即可（git 历史里有原版）。
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: '3.50.1'   # 与开发机一致；若镜像里没有这个版本，改成 channel: stable 并重跑
+
+jobs:
+  verify:
+    name: 静态校验（analyze / test / 内容门禁）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: 取依赖
+        run: flutter pub get
+
+      # 内嵌纯 Dart 包有自己的 pubspec（dev_dependencies: test），根包的 pub get 不会解析它。
+      # 缺这步时 flutter analyze 会把 packages/sim_core/test 里 package:test/test.dart
+      # 全部报成 uri_does_not_exist，进而连锁出 expect/test 未定义的假错误。
+      - name: 内核包取依赖
+        working-directory: packages/sim_core
+        run: dart pub get
+
+      - name: analyze
+        run: flutter analyze
+
+      - name: Widget 测试
+        run: flutter test
+
+      - name: 内核测试（纯 Dart，不依赖 Flutter）
+        working-directory: packages/sim_core
+        run: dart test
+
+      - name: 内容结构校验
+        run: dart run tools/validate_content.dart
+
+      - name: 配额校验（总数 + 双线细分）
+        run: dart run tools/check_quota.dart
+
+      - name: 禁用词扫描
+        run: dart run tools/scan_banned.dart --all
+
+      - name: 隐私与凭据扫描
+        run: bash tools/check_privacy.sh
+
+      - name: 配速模拟（第 5 时代 75–110 分钟，全通关 8–14 小时）
+        run: dart run tools/sim_speed.dart

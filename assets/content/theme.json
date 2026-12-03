@@ -1,0 +1,53 @@
+{
+  "_comment": "UI 规格 §4 的色值与字号表。代码只读本文件，不得在 Dart 里写死颜色。",
+  "color": {
+    "bg": "#0B0F14",
+    "surface": "#131A21",
+    "surfaceAlt": "#1B242D",
+    "line": "#2A3742",
+    "textPrimary": "#E6EDF3",
+    "textSecondary": "#93A1AE",
+    "textDisabled": "#5A6672",
+    "protoplasm": "#46C2B0",
+    "symbol": "#9B8BD6",
+    "positive": "#4CAF7D",
+    "warning": "#D9A441",
+    "danger": "#D9534F"
+  },
+  "colorblind": {
+    "protoplasm": "#0072B2",
+    "symbol": "#F0E442",
+    "positive": "#009E73",
+    "danger": "#CC79A7",
+    "_comment": "色盲模式：Okabe-Ito 蓝(#0072B2)-黄(#F0E442) 对，红绿色盲可分辨；UI 同时把 φ/σ 换成 ◼/● 形状标记，不靠色相单独区分"
+  },
+  "eraAccent": {
+    "1": "#3FBFA0",
+    "2": "#46C2B0",
+    "3": "#62C79A",
+    "4": "#3E9BD6",
+    "5": "#7FBF5A",
+    "6": "#C9A24A",
+    "7": "#C77FA0",
+    "8": "#9B8BD6",
+    "9": "#E0A458",
+    "10": "#E8E4FF"
+  },
+  "type": {
+    "display": {"size": 32, "weight": 700},
+    "headline": {"size": 24, "weight": 600},
+    "title": {"size": 18, "weight": 600},
+    "body": {"size": 15, "weight": 400},
+    "label": {"size": 12, "weight": 500}
+  },
+  "layout": {
+    "railWidth": 72,
+    "detailWidth": 320,
+    "thumbSize": 64,
+    "achievementThumb": 96,
+    "nodePortrait": 160,
+    "breakpointCompact": 600,
+    "breakpointExpanded": 900,
+    "gridStep": 28
+  }
+}

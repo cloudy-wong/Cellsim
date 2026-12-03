@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# 本地提交前隐私门禁；启用方式：git config core.hooksPath .githooks
+exec bash tools/check_privacy.sh

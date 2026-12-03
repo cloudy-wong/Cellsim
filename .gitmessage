@@ -1,0 +1,14 @@
+# Commit messages MUST be written in English (subject + body).
+# Use the imperative mood in the subject line, max 72 characters.
+# Keep Chinese explanations in docs/README, not in commit messages.
+#
+# <type>: <short English summary>
+#
+# <Optional English body: what changed and why. Reference docs/paths when useful.>
+#
+# Types: feat, fix, docs, chore, refactor, test, perf, build, ci
+#
+# Example:
+# docs: make README bilingual and refresh v1.7.0 baseline
+#
+# Add an English section mirroring the Chinese content and update release table.
