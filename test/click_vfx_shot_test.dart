@@ -3,7 +3,7 @@
 //       「连击条」「暴击浮字」「涟漪」长什么样。
 //
 // 为什么不用 SHOT_PATH：那条截图通道在窗口里只渲染头两帧（`_time` 恒为 0），
-// 任何基于时间的效果都拍不到（详见 docs/DECISIONS.md 同日条目）。
+// 任何基于时间的效果都拍不到。
 //
 // 用法：CELLSIM_SHOT=1 flutter test test/click_vfx_shot_test.dart
 

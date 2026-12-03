@@ -92,10 +92,6 @@ flutter analyze
 flutter test
 ```
 
-`tools/android_verify.sh` runs T1–T6 on a rootable emulator. Production Android
-devices cannot `adb root`, so save-file assertions are emulator-only; real-device
-checks use UI screenshots and version inspection.
-
 ### Local build outputs
 
 Build locally with the commands in *Quick start*. Outputs are

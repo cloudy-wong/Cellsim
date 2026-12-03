@@ -1,7 +1,6 @@
 // 文件路径: test/v19_tree_columns_test.dart
 // 用途: v1.9 谱系「时代分列 + 列内竖排 + 常驻标签 + 隐藏未解锁」的可核对断言与截图。
 // 用法: V19_SHOT=1 flutter test test/v19_tree_columns_test.dart
-// 产物: docs/shots/26-tree-columns.png
 
 import 'dart:io';
 import 'dart:typed_data' show ByteData;

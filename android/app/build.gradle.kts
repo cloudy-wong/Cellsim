@@ -7,11 +7,9 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-/// 发布签名：`android/key.properties` + `android/app/release.jks`。
-///
-/// 两者都不入库（keystore 与口令进仓库等于把发行身份公开）。
-/// 缺任一个时**回退到 debug 签名**，这样「clone 下来就能构建」不需要任何私钥，
-/// 只有真正要发版的人才需要配这两份文件。BUILD.md 里写了生成本机的命令。
+/// Release signing uses `android/key.properties` + `android/app/release.jks` when
+/// both exist. Otherwise the build falls back to debug signing so a fresh clone
+/// builds without extra setup.
 val keystorePropertiesFile = rootProject.file("key.properties")
 val hasReleaseKey = keystorePropertiesFile.exists() && file("release.jks").exists()
 val keystoreProperties = Properties().apply {

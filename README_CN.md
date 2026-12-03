@@ -67,9 +67,6 @@ flutter analyze
 flutter test
 ```
 
-`tools/android_verify.sh` 在可 root 的模拟器上跑 T1–T6；生产真机无法 `adb root`，
-存档断言以模拟器为准，真机用截图与版本信息核对。
-
 ## 本地构建产物
 
 按上面的「快速开始」在本地构建：

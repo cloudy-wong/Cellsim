@@ -1,7 +1,6 @@
 // 文件路径: test/v15_shot_test.dart
 // 用途: v1.5 玩家反馈的视觉取证（静态版式与拖拽后的节点位置）。
 // 用法: V15_SHOT=1 flutter test test/v15_shot_test.dart
-// 产物: docs/shots/15-intro.png / 15-tree-drag.png / 15-compact-entry.png
 
 import 'dart:io';
 import 'dart:typed_data' show ByteData;

@@ -1,4 +1,4 @@
-/// K 层（Kernel）库 + A 层（Anchors）表 —— `docs/PROMPT-IDENTITY-2D.md` §3.1 / §3.2。
+/// K 层（Kernel）库 + A 层（Anchors）表。
 ///
 /// 设计约束（违反即返工）：
 ///   - 每族 4–8 个子核，每个子核是一条**闭合** `Path`，≤24 个路径操作；

@@ -1,8 +1,6 @@
 // 文件路径: test/v16_shot_test.dart
 // 用途: v1.6「铺开 + 微观聚焦 + 连线点亮」视觉取证。
 // 用法: V16_SHOT=1 flutter test test/v16_shot_test.dart
-// 产物: docs/shots/17-main-spread.png / 17-main-micro.png
-//       docs/shots/17-tree-spread.png / 17-tree-lit.png
 
 import 'dart:io';
 import 'dart:typed_data' show ByteData;

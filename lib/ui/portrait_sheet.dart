@@ -133,7 +133,7 @@ class _Sample {
 }
 
 // ======================================================================
-// identity 审计取证页（docs/PROMPT-IDENTITY-2D.md §7 前置）
+// identity 剪影取证页
 // ======================================================================
 
 /// 把每族全部实体画成**纯平涂剪影**的取证网格，并落一份几何清单（manifest）。
@@ -141,12 +141,12 @@ class _Sample {
 /// 与 [PortraitSheet] 的三点不同，都是为了「可机械判定」：
 ///   1. 不画文字、不画渐变、不画发光、不画细胞器 —— 只有 K 层 fill + 1.2px stroke，
 ///      于是 PNG 按背景二值化后就是一张干净的剪影掩膜；
-///   2. 网格几何由本文件算出并写进 `<name>.json`，`tools/silhouette_audit.py`
-///      直接读清单取每格矩形，不靠猜像素坐标；
+///   2. 网格几何由本文件算出并写进 `<name>.json`，直接读清单取每格矩形，
+///      不靠猜像素坐标；
 ///   3. 同一份输入每次都得到同一张图（排序按 id，seed 由 id 派生）。
 ///
 /// 触发方式：`SHOT_SCREEN=sheet:batch`（全部）/ `sheet:all`（12 族代表）/
-/// `sheet:<form>`（单族）。产物落在 `SHOT_DIR`，默认 `docs/identity`。
+/// `sheet:<form>`（单族）。产物落在 `SHOT_DIR`。
 class IdentitySheets {
   IdentitySheets._();
 

@@ -35,7 +35,7 @@ const String _shotSize = String.fromEnvironment('SHOT_SIZE');
 const String _shotScreen = String.fromEnvironment('SHOT_SCREEN');
 const String _shotFlags = String.fromEnvironment('SHOT_FLAGS');
 
-/// identity 剪影审计的产物目录（`SHOT_SCREEN=sheet:*` 用），默认 `docs/identity`。
+/// Output directory for `SHOT_SCREEN=sheet:*` captures.
 const String _shotDir = String.fromEnvironment('SHOT_DIR');
 
 /// 阶段 6 · 十时代截图：`SHOT_FLAGS=era:N` 覆盖示例存档的时代（1–10）。
@@ -462,8 +462,8 @@ class CellsimApp extends StatelessWidget {
         ),
       );
     }
-    // §7 前置：identity 剪影取证页。`sheet:batch` 出全部、`sheet:all` 出 12 族代表、
-    // `sheet:<form>` 出单族。产物是 PNG + 几何清单 JSON（供 silhouette_audit.py 读）。
+    // SHOT_SCREEN=sheet:* renders the identity silhouette sheet for visual checks.
+    // sheet:batch = all, sheet:all = representatives, sheet:<form> = one form.
     if (_shotScreen.startsWith('sheet:')) {
       final String raw = _shotScreen.substring('sheet:'.length);
       return _IdentitySheetHost(

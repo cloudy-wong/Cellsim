@@ -1,4 +1,4 @@
-/// A6 词表闭环检查（`docs/PROMPT-IDENTITY-2D.md` §7）。
+/// A6 词表闭环检查。
 ///
 /// 四项全过才算 PASS，任一项不达标即 FAIL（退出码 1）：
 ///   ① `kIdentity` 里引用的 kernel / part 名都在注册表里；

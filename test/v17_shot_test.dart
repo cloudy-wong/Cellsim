@@ -1,7 +1,6 @@
 // 文件路径: test/v17_shot_test.dart
 // 用途: v1.7「同源聚、异源散」取证。
 // 用法: V17_SHOT=1 flutter test test/v17_shot_test.dart
-// 产物: docs/shots/19-main-cluster.png / 19-tree-cluster.png
 
 import 'dart:io';
 import 'dart:typed_data' show ByteData;

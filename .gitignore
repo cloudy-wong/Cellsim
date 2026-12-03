@@ -138,13 +138,13 @@ temp/
 .env.*
 !.env.example
 
-# 本地分发产物（构建输出，不入库）
+# 本地分发产物（构建输出）
 /dist/
 
-# 会话记忆与工作区数据，不入游戏仓库
+# 编辑器 / 工作区数据
 /.workbuddy/
 
-# 测试 / 取证脚本生成的截图，不进公开仓
+# 测试生成的截图
 docs/shots/*.png
 docs/identity/*.png
 docs/identity/*.json

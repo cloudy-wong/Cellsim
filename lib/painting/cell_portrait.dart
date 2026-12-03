@@ -44,7 +44,7 @@ enum PortraitLod {
 ///
 /// 阈值比 §3 P3 原文的 120/200/260 更严：本机实测 51 图元 low 档 12.27ms、
 /// 110 图元 low 档 39.41ms，按原文阈值会让主界面在时代 4 就掉到 23ms/帧。
-/// 收紧后的档位在实测中全数落在 16ms 内（见 docs/u4-frame-time.md 修订记录）。
+/// 收紧后的档位在实测中全数落在 16ms 内。
 PortraitLod lodForCount(int visibleCount, [double depth = 1.0]) {
   if (visibleCount > 70) return PortraitLod.minimal;
   if (visibleCount > 30) return PortraitLod.low;
@@ -247,7 +247,7 @@ abstract final class PortraitPainter {
 
   /// 剪影路径：只有 K 层（kernel/骨架），不含细胞器与装饰。
   ///
-  /// identity 审计（`tools/silhouette_audit.py`）要的就是这一层——它决定
+  /// identity 剪影要的就是这一层——它决定
   /// 「一眼能不能认出这是哪个物种」，而细胞器与配色不参与判别（§6.3）。
   /// 现阶段 kernel 仍由 `_shapePath` 提供，K 库落地后在此处按 kernel 选取。
   static Path silhouettePath(

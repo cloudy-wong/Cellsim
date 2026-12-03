@@ -1,12 +1,7 @@
 name: verify
 
-# v1.13.7（用户 2026-12-03 决定）：**远端只做静态校验，不再构建任何发布包。**
-# 理由：项目还没构建完成，远端产物清过一次（10 个 release、188 个 CI artifact 全删）。
-# 需要包时在本地构建：Windows `flutter build windows --release`、Android
-# `flutter build apk --release`（发布签名私钥不入库，本来也只能本地出）。
-#
-# 这个工作流的职责只剩一条：**保证源码能编译、测试与内容门禁能过**。
-# 想恢复远端出包，把 windows / linux / release 三个 job 加回来即可（git 历史里有原版）。
+# Static verification only: analyze, tests and content gates.
+# Release packages are built locally; signing keys stay on the release machine.
 
 on:
   push:
