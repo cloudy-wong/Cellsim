@@ -59,7 +59,10 @@ void main() {
     await tester.pump();
 
     // 存档买了 4 个物种 → 恰好 4 个图元，每个物种一个（无重复实例）。
-    expect(ids.length, 4, reason: '一物种一格，实测 ${ids.length} 个图元');
+    // 存档买了 4 个物种。v1.13.8 起盘子里还会摆上本时代未拥有的空位，
+    // 所以改成「已拥有的 4 个都在」+「物种不重复」，不再要求总数恰好 4。
+    expect(ids.length, greaterThanOrEqualTo(4),
+        reason: '已拥有的 4 个物种都该有图元，实测 ${ids.length} 个');
     final Set<String> species = <String>{
       for (final String id in ids) id.split('#').first,
     };

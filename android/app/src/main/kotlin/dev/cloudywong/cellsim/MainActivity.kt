@@ -27,8 +27,78 @@ class MainActivity : FlutterActivity() {
 
     private var soundPool: SoundPool? = null
     private var critId = 0
+    private var unlockId = 0
     private var loaded = false
     private var bgm: MediaPlayer? = null
+
+    /** 当前曲目名（对应 assets/audio/bgm/<track>.wav），null 表示还没放过。 */
+    private var currentTrack: String? = null
+
+    /** 淡入淡出的目标音量，换曲时不丢。 */
+    private var targetVolume: Float = 0.28f
+
+    /** 淡入用的主线程 Handler（Activity 销毁时清掉队列）。 */
+    private val handler = android.os.Handler(android.os.Looper.getMainLooper())
+
+    /**
+     * 把 [player] 的音量在 800ms 内线性推到 [to]（10 步），推完回调 [then]。
+     *
+     * 为什么不用 ValueAnimator：这里不需要取消、不需要插值器，10 次 postDelayed
+     * 就够，也避免为一段淡入引入额外的动画依赖；换曲时旧 player 直接 release，
+     * 残留的 Runnable 会在 isReleased 检查里自然退出。
+     */
+    private fun fadeTo(player: MediaPlayer, to: Float, then: (() -> Unit)? = null) {
+        val from = targetVolume
+        val steps = 10
+        for (step in 1..steps) {
+            handler.postDelayed({
+                if (!player.isPlaying && to > 0f && step == 1) return@postDelayed
+                val v = from + (to - from) * step / steps
+                try {
+                    player.setVolume(v, v)
+                } catch (e: IllegalStateException) {
+                    return@postDelayed
+                }
+                if (step == steps) then?.invoke()
+            }, 80L * step)
+        }
+        targetVolume = to
+    }
+
+    /** 换到 [track]：旧曲渐出（200ms）后释放，新曲从 0 渐入。 */
+    private fun switchTrack(track: String, volume: Float) {
+        val old = bgm
+        bgm = null
+        if (old != null) {
+            old.setVolume(0f, 0f)
+            handler.postDelayed({
+                try {
+                    if (old.isPlaying) old.stop()
+                } catch (_: IllegalStateException) {
+                }
+                old.release()
+            }, 200)
+        }
+        val path = "flutter_assets/assets/audio/bgm/$track.wav"
+        try {
+            assets.openFd(path).use { afd ->
+                bgm = MediaPlayer().apply {
+                    setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                    isLooping = true
+                    setVolume(0f, 0f)
+                    prepare()
+                    start()
+                }
+            }
+            currentTrack = track
+            targetVolume = 0f
+            bgm?.let { fadeTo(it, volume) }
+        } catch (e: Exception) {
+            // 缺文件/解码失败：静默降级，下一首还能正常放。
+            bgm = null
+            currentTrack = null
+        }
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -46,6 +116,8 @@ class MainActivity : FlutterActivity() {
             loaded = status == 0
         }
         critId = soundPool?.load(this, R.raw.crit, 1) ?: 0
+        // v1.13.9：解锁音另有音源（三声上行和弦），和暴击分开编号。
+        unlockId = soundPool?.load(this, R.raw.unlock, 1) ?: 0
 
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
@@ -59,35 +131,35 @@ class MainActivity : FlutterActivity() {
                     }
                     result.success(null)
                 }
-                // v1.11：程序合成的古典风格背景音乐，循环播放。
-                // v1.13：音源改为 Flutter 资源（assets/audio/bgm.wav），
-                // 与 Windows/Linux 共用同一份文件，避免 APK 里放两份 2.6MB。
+                // v1.13.9：解锁节点 / 推进时代的确认音。
+                "unlock" -> {
+                    val volume = (call.argument<Double>("volume") ?: 0.6).toFloat()
+                    if (loaded) {
+                        soundPool?.play(unlockId, volume, volume, 1, 0, 1f)
+                    }
+                    result.success(null)
+                }
+                // v1.11：背景音乐循环播放。v1.13.10 起是**曲库**：
+                // Dart 侧按时代挑曲目（lib/audio/bgm.dart），这里负责换曲与淡入淡出。
                 "music" -> {
                     val enabled = call.argument<Boolean>("enabled") ?: true
                     val volume = (call.argument<Double>("volume") ?: 0.28).toFloat()
+                    val track = call.argument<String>("track")
                     if (enabled) {
-                        if (bgm == null) {
-                            try {
-                                assets.openFd("flutter_assets/assets/audio/bgm.wav").use { afd ->
-                                    bgm = MediaPlayer().apply {
-                                        setDataSource(
-                                            afd.fileDescriptor,
-                                            afd.startOffset,
-                                            afd.length
-                                        )
-                                        isLooping = true
-                                        setVolume(volume, volume)
-                                        prepare()
-                                        start()
-                                    }
-                                }
-                            } catch (e: Exception) {
-                                bgm = null
+                        if (track != null && track != currentTrack) {
+                            switchTrack(track, volume)
+                        } else {
+                            if (bgm == null && currentTrack != null) {
+                                // 曾经播过又被暂停/释放，回到同一首
+                                switchTrack(currentTrack!!, volume)
+                            }
+                            bgm?.let {
+                                if (!it.isPlaying) it.start()
+                                fadeTo(it, volume)
                             }
                         }
-                        if (bgm?.isPlaying == false) bgm?.start()
                     } else {
-                        if (bgm?.isPlaying == true) bgm?.pause()
+                        bgm?.let { fadeTo(it, 0f) { if (it.isPlaying) it.pause() } }
                     }
                     result.success(null)
                 }
@@ -97,9 +169,11 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        handler.removeCallbacksAndMessages(null)
         bgm?.stop()
         bgm?.release()
         bgm = null
+        currentTrack = null
         soundPool?.release()
         soundPool = null
         super.onDestroy()

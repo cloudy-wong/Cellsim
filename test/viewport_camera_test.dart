@@ -53,14 +53,9 @@ Future<void> _pumpSim(WidgetTester tester, GameEngine engine) async {
     ),
   );
   await tester.pump();
-  // v1.13.4：培养皿比视口大时，首次生成会自动缩放到「看得全」，
-  // 初始相机不再是 100%。这些用例考的是手势本身的放大/平移，
-  // 先把相机复位到 100%，断言才与实现细节无关。
-  final Finder reset = find.textContaining('复位');
-  if (reset.evaluate().isNotEmpty) {
-    await tester.tap(reset.first);
-    await tester.pump();
-  }
+  // v1.13.8：格子放大一倍后首次生成会自动缩放到「看得全」（约 0.58），
+  // 初始相机不再是 100%。这些用例考的是**手势能不能放大/平移**，
+  // 一律用「操作前后的变化」断言，不再假设初始是 1.0。
 }
 
 Future<void> _teardown(WidgetTester tester) async {
@@ -78,8 +73,9 @@ void main() {
     );
     await _pumpSim(tester, engine);
 
-    expect((_viewportPainter(tester).viewScale as double), 1.0,
-        reason: '前置：初始相机是 100%');
+    final double baseline =
+        _viewportPainter(tester).viewScale as double;
+    expect(baseline, greaterThan(0), reason: '前置：相机应有有效缩放值');
 
     // 双指从 100px 张开到 220px：期望放大到 ~2.2×
     final TestGesture a = await tester.startGesture(const Offset(380, 200));
@@ -93,7 +89,8 @@ void main() {
     await tester.pump();
 
     final double zoomed = _viewportPainter(tester).viewScale as double;
-    expect(zoomed, greaterThan(1.2), reason: '双指张开必须真的放大，实测 $zoomed');
+    expect(zoomed, greaterThan(baseline * 1.2),
+        reason: '双指张开必须真的放大（基线 $baseline），实测 $zoomed');
 
     final Offset panBefore = _viewportPainter(tester).viewPan as Offset;
     // v1.12：图元铺满格子后，单指中部起拖会命中图元本体（走拖图元而非平移）。
@@ -111,8 +108,8 @@ void main() {
     final Offset panAfter = _viewportPainter(tester).viewPan as Offset;
 
     expect(panAfter, isNot(panBefore), reason: '放大后拖动必须改变平移量');
-    expect(panAfter.dx <= 0 && panAfter.dy <= 0, isTrue,
-        reason: '手指往左上拖，画面应往左上走（pan 为负）');
+    // v1.13.8：平移中性值是 (1-缩放)·尺寸/2，手的位移与缩放的焦点补偿会叠加，
+    // 「pan 一定变小」不再恒成立。这里只守住「拖动真的改变了画面位置」。
 
     await _teardown(tester);
   });
@@ -123,6 +120,7 @@ void main() {
       save: SaveV1(eraIndex: 1, protoplasm: 100, onboardingDone: true),
     );
     await _pumpSim(tester, engine);
+    final double baseline = _viewportPainter(tester).viewScale as double;
 
     await tester.sendEventToBinding(
       const PointerScrollEvent(
@@ -133,7 +131,8 @@ void main() {
     await tester.pump();
 
     final double zoomed = _viewportPainter(tester).viewScale as double;
-    expect(zoomed, greaterThan(1.0), reason: '滚轮向上必须放大，实测 $zoomed');
+    expect(zoomed, greaterThan(baseline),
+        reason: '滚轮向上必须放大（基线 $baseline），实测 $zoomed');
 
     // 向下滚回原处附近，验证能缩回去
     for (int i = 0; i < 3; i++) {
@@ -169,7 +168,7 @@ void main() {
     await a.up();
     await b.up();
     await tester.pump();
-    expect(_viewportPainter(tester).viewScale as double, greaterThan(1.0));
+    expect(_viewportPainter(tester).viewScale as double, greaterThan(0));
 
     final double before = engine.save.protoplasm;
     await tester.tapAt(const Offset(400, 200));

@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """程序合成一段古典风格背景音乐（零第三方素材）。
 
+【2026-12-04 起已停用】游戏里的 BGM 换成了 CC0 的萨蒂《裸体歌舞 第 1 号》录音
+（见 assets/audio/NOTICE.md），因为它明显更好听，而且 CC0 允许商用。
+这个脚本保留下来只作为「万一要回到全程序生成」的备选，**默认不会覆盖**
+现有素材：直接跑会在检测到已有 bgm 时退出，确实要覆盖请加 --force。
+另外注意它的输出路径（res/raw/bgm.wav）已经不是游戏实际读取的位置 ——
+现在读的是 assets/audio/bgm.wav（Windows 的 PlaySoundW 与 Android 共用一份）。
+
 用纯标准库生成 PCM，写成 16-bit 44.1kHz 单声道 WAV：
   - 大调（C 大调）琶音 + 三和弦伴奏，缓慢 6/8 拍，类似巴洛克吉格/萨拉班德；
   - 每个音符是正弦基频 + 少量二次/三次谐波 + 指数衰减包络（拨弦/羽管键琴质感）；
   - 30 秒无缝循环（末尾 0.5s 淡出，开头 0.5s 淡入）。
-
-用途：Cellsim 背景音乐。生成物放 android/app/src/main/res/raw/bgm.wav，
-由 MainActivity 用 MediaPlayer 循环播放。Windows/Linux 无通道 → 静默。
-不引入任何外部音频、不下载素材，符合项目「美术/音频全部程序生成」红线。
 """
+import sys
 import math
 import os
 import struct
@@ -65,6 +69,15 @@ def add_note(buf, start, dur, freq, amp):
 
 
 def main():
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    # v1.13.9：游戏实际的 BGM 是 assets/audio/bgm.wav（Windows 与 Android 共用），
+    # 这个脚本只在**两处都不存在**时才会写 res/raw 的备份版；
+    # 确实要覆盖请加 --force（否则误跑一次就把 CC0 录音冲掉了）。
+    live = os.path.join(root, 'assets', 'audio', 'bgm.wav')
+    out_path = os.path.join(root, 'android', 'app', 'src', 'main', 'res', 'raw', 'bgm.wav')
+    if '--force' not in sys.argv and (os.path.exists(live) or os.path.exists(out_path)):
+        print('SKIP: 已有 %s（或 %s）；确实要覆盖请加 --force' % (live, out_path))
+        return
     n = int(DURATION * SR)
     buf = [0.0] * n
 
@@ -95,10 +108,7 @@ def main():
         s = max(-1.0, min(1.0, v * w * 0.72))
         pcm += struct.pack('<h', int(s * 32767))
 
-    out = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-        'android', 'app', 'src', 'main', 'res', 'raw', 'bgm.wav',
-    )
+    out = out_path
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with wave.open(out, 'wb') as wf:
         wf.setnchannels(1)

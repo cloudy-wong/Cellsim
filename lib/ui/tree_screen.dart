@@ -24,6 +24,7 @@ import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:material_ui/material_ui.dart' hide Curves;
 import 'package:sim_core/sim_core.dart';
 
+import '../audio/sfx.dart';
 import '../painting/cell_portrait.dart';
 import '../theme/tokens.dart';
 import 'archive_screen.dart';
@@ -1275,7 +1276,10 @@ class _TreeScreenState extends State<TreeScreen> {
             child: TextButton(
               onPressed: (!unlocked && afford)
                   ? () {
-                      _engine.unlockNode(n);
+                      if (_engine.unlockNode(n)) {
+                        // v1.13.9：谱系页里解锁也要有确认音，与主界面一致。
+                        Sfx.unlock(enabled: _engine.save.soundEnabled);
+                      }
                       setState(() {});
                     }
                   : null,

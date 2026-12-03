@@ -109,6 +109,12 @@ void main() {
   });
 
   testWidgets('主界面拖图元：坐标变化且不误触收割', (WidgetTester tester) async {
+    // v1.13.8：格子放大一倍后，默认 800x600 的测试窗口里视口只剩 238px 高，
+    // 培养皿大半在屏幕外，逐点试探根本点不到已拥有的那个。给一个更大的窗口，
+    // 让整块培养皿都落在视口内。
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
     final ContentBundle content = _loadContent();
     final GameEngine engine = GameEngine(
       content: content,
@@ -147,14 +153,27 @@ void main() {
         .toList();
     rects.sort((Rect a, Rect b) =>
         (b.width * b.height).compareTo(a.width * a.height));
-    final Rect viewport = rects.first;
+    // 视口本体是那个 DragTarget（培养皿拖放目标）。v1.13.8 起不能再用
+    // 「面积最大的 CustomPaint」——背景画布会铺满整屏，比视口还大，取到它
+    // 归一化坐标就整体错位（这正是本用例一直点不中图元的原因）。
+    final Rect viewport = tester.getRect(find.byType(DragTarget<String>));
+    // v1.13.8：格子放大一倍后首次生成会自动缩放（约 0.3–0.6），归一化坐标
+    // 必须经相机变换才落到屏幕：screen = pan + world·scale，
+    // pan = (1-scale)·size/2（居中）。
+    final double scale = _viewportScale(tester);
+    final Offset camPan = _viewportPan(tester);
     // 图元绘制时有边缘 clamp，sample 坐标未必命中；逐点尝试拖动 80px。
     bool dragged = false;
     for (int i = 0; i < positions.length && !dragged; i++) {
       final List<Offset> beforeProbe = List<Offset>.of(positions);
-      final Offset candidate = viewport.topLeft +
-          Offset(positions[i].dx * viewport.width,
-              positions[i].dy * viewport.height);
+      final Offset candidate =
+          viewport.topLeft +
+          camPan +
+          Offset(
+                positions[i].dx * viewport.width,
+                positions[i].dy * viewport.height,
+              ) *
+              scale;
       final TestGesture probe = await tester.startGesture(candidate);
       // v1.12：图元被限制在自己格子内，小幅度拖动即可验证「能拖得动」。
       // v1.13：单步位移要大于手势 slop（18px），否则 ScaleGestureRecognizer
@@ -174,4 +193,36 @@ void main() {
     expect(engine.combo, 0, reason: '拖图元抬手不应触发收割（combo 应保持 0）');
     await _teardown(tester);
   });
+}
+
+/// 从视口画笔里读出当前缩放（`_ViewportPainter.viewScale` 是公开字段）。
+double _viewportScale(WidgetTester tester) {
+  for (final CustomPaint p
+      in tester.widgetList<CustomPaint>(find.byType(CustomPaint))) {
+    final dynamic painter = p.painter;
+    if (painter == null) continue;
+    try {
+      final dynamic s = painter.viewScale;
+      if (s is double) return s;
+    } on NoSuchMethodError {
+      continue;
+    }
+  }
+  return 1.0;
+}
+
+/// 从视口画笔里读出当前平移量（屏幕像素）。
+Offset _viewportPan(WidgetTester tester) {
+  for (final CustomPaint p
+      in tester.widgetList<CustomPaint>(find.byType(CustomPaint))) {
+    final dynamic painter = p.painter;
+    if (painter == null) continue;
+    try {
+      final dynamic v = painter.viewPan;
+      if (v is Offset) return v;
+    } on NoSuchMethodError {
+      continue;
+    }
+  }
+  return Offset.zero;
 }

@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.13.7+23
+version: 1.13.10+26
 
 environment:
   sdk: ^3.14.0
@@ -64,8 +64,11 @@ flutter:
   # 内容与主题全部来自 JSON，代码只读表（硬约束 2：内容与代码解耦）。
   assets:
     - assets/content/
-    # 程序化合成，无第三方音源（见 tools/gen_sfx.py）
+    # 音效由 tools/gen_sfx.py 合成；BGM 是 CC0/PD 的古典录音（见 NOTICE.md）。
     - assets/audio/
+    # 注意：Flutter 的目录写法**不递归**，曲库在子目录里必须单独列一行，
+    # 否则 APK 里根本没有 assets/audio/bgm/*.wav（v1.13.10 实测踩过）。
+    - assets/audio/bgm/
 
   # 阶段 6 · G2：仅两个程序化 Fragment shader，背景流体与奇点粒子场。
   shaders:

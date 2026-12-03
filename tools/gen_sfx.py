@@ -4,11 +4,19 @@
     python3 tools/gen_sfx.py
 
 产出：
-    assets/audio/crit.wav   暴击提示音（约 260ms，两声上行铃音 + 起始爆裂）
+    assets/audio/crit.wav    暴击提示音（约 260ms，两声上行铃音 + 起始爆裂）
+    assets/audio/unlock.wav  解锁节点的确认音（约 620ms，三声大三和弦上行）
 
 为什么自己合成：
   项目的美术是"全部程序绘制、零位图、零第三方素材"，音效沿用同一条线 ——
   波形由公式生成，仓库里不出现任何版权来源不明的音频文件，也不依赖下载。
+
+  唯一的例外是背景音乐：v1.13.9 起换成一段 **CC0（公有领域贡献）** 的
+  萨蒂《裸体歌舞 第 1 号》录音（来源与署名见 assets/audio/NOTICE.md），
+  它比合成版本好听太多，且 CC0 允许商用、无需授权。
+
+改完音效要同步到 Android 原生侧（SoundPool / MediaPlayer 走 res/raw）：
+    cp assets/audio/crit.wav assets/audio/unlock.wav android/app/src/main/res/raw/
 """
 
 import math
@@ -76,7 +84,18 @@ def main():
     tone(buf, 0.000, 1318.5, 0.14, 0.55, detune=0.004)
     tone(buf, 0.075, 1760.0, 0.185, 0.65, detune=-0.003, decay=2.6)
     dur = write_wav(OUT_DIR / 'crit.wav', buf)
-    print(f'assets/audio/crit.wav  {dur * 1000:.0f}ms')
+    print(f'assets/audio/crit.wav    {dur * 1000:.0f}ms')
+
+    # v1.13.9：解锁节点音。三声上行大三和弦（C5-E5-G5）+ 高八度尾音，
+    # 起音比 crit 更软、每音更长，听感是「翻开新的一页」而不是「打中一下」。
+    total = int(0.62 * RATE)
+    buf = [0.0] * total
+    tone(buf, 0.000, 523.25, 0.46, 0.42, detune=0.002, decay=3.4)
+    tone(buf, 0.090, 659.25, 0.42, 0.46, detune=-0.002, decay=3.2)
+    tone(buf, 0.180, 783.99, 0.44, 0.52, detune=0.0015, decay=2.8)
+    tone(buf, 0.300, 1046.5, 0.32, 0.26, detune=0.003, decay=4.2)
+    dur = write_wav(OUT_DIR / 'unlock.wav', buf)
+    print(f'assets/audio/unlock.wav  {dur * 1000:.0f}ms')
 
 
 if __name__ == '__main__':

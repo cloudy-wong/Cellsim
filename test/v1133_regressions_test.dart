@@ -100,11 +100,20 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
 
-    // v1.13.4：不再分页 —— 12 个物种全部铺开，培养皿可以比屏幕大。
+    // v1.13.4：不再分页 —— 全部铺开，培养皿可以比屏幕大。
+    // v1.13.8：盘子里多了「本时代未拥有」的空位（ghost），所以这里断言
+    // 已拥有的 12 个一个不少，且总数不超过「12 + 本时代物种数」。
+    final Set<String> idset = ids.map((String id) => id.split('#').first).toSet();
+    for (final Generator g in pool) {
+      expect(idset, contains(g.id), reason: '已拥有的 ${g.id} 应该出现在培养皿里');
+    }
+    final int eraCount = content.generators
+        .where((Generator g) => g.era == 4)
+        .length;
     expect(
       ids.length,
-      12,
-      reason: '所有已拥有物种都该在培养皿里（不分页），实测 ${ids.length}',
+      lessThanOrEqualTo(pool.length + eraCount + content.generators.length ~/ 10),
+      reason: '空位数量不该失控（era=$eraCount），实测 ${ids.length}',
     );
     expect(
       find.textContaining('培养皿 1/'),

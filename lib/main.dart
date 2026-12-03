@@ -462,7 +462,7 @@ class CellsimApp extends StatelessWidget {
         ),
       );
     }
-    // SHOT_SCREEN=sheet:* renders the identity silhouette sheet for visual checks.
+    // §7 前置：identity 剪影取证页。`sheet:batch` 出全部、`sheet:all` 出 12 族代表、
     // sheet:batch = all, sheet:all = representatives, sheet:<form> = one form.
     if (_shotScreen.startsWith('sheet:')) {
       final String raw = _shotScreen.substring('sheet:'.length);

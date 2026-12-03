@@ -33,11 +33,19 @@ class Sfx {
 
   /// v1.11：背景音乐开关（程序合成的古典风格 WAV，Android 端循环播放）。
   /// 其它平台无该通道 → 静默，与 crit 同一套降级策略。
-  static void music({required bool enabled, double volume = 0.28}) {
+  ///
+  /// v1.13.10：多了 [track] 参数 —— 曲库有 10 首，按时代切换
+  /// （见 lib/audio/bgm.dart）。不传 track 时原生侧保持当前曲目不变。
+  static void music({
+    required bool enabled,
+    double volume = 0.28,
+    String? track,
+  }) {
     if (_unavailable) return;
     _channel.invokeMethod<void>('music', <String, Object?>{
       'enabled': enabled,
       'volume': volume,
+      'track': ?track,
     }).catchError((Object _) {
       _unavailable = true;
     });
@@ -48,6 +56,19 @@ class Sfx {
     if (!enabled || _unavailable) return;
     _channel.invokeMethod<void>('crit', <String, Object?>{
       'volume': 0.55,
+    }).catchError((Object _) {
+      _unavailable = true;
+    });
+  }
+
+  /// v1.13.9：解锁/推进时代的确认音（约 620ms 的三声上行和弦）。
+  ///
+  /// 与 crit 分开一条音源：解锁是「翻开新一页」，不该和暴击听起来一样。
+  /// 用户 2026-12-04：「解锁条目要音效」。
+  static void unlock({bool enabled = true}) {
+    if (!enabled || _unavailable) return;
+    _channel.invokeMethod<void>('unlock', <String, Object?>{
+      'volume': 0.6,
     }).catchError((Object _) {
       _unavailable = true;
     });

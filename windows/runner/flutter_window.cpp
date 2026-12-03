@@ -11,11 +11,16 @@
 
 namespace {
 
-// Packaged layout: <exe dir>\data\flutter_assets\assets\audio\bgm.wav.
+// Packaged layout: <exe dir>\data\flutter_assets\assets\audio\bgm\<track>.wav.
 // Use an absolute path: PlaySound resolves relative paths against the current
 // working directory, which is not the exe directory when launched from a
 // shortcut, and the music would silently never start.
-std::wstring BgmPath() {
+//
+// v1.13.10: the soundtrack is a 10-track library switched by era, so the file
+// name is no longer fixed. The Dart side sends the track key; we rebuild the
+// path each time. An empty key falls back to the first track so an older build
+// of the Dart side still gets music.
+std::wstring BgmPath(const std::string& track) {
   wchar_t exe_path[MAX_PATH] = {0};
   const DWORD len = GetModuleFileNameW(nullptr, exe_path, MAX_PATH);
   std::wstring dir(exe_path, len);
@@ -23,7 +28,9 @@ std::wstring BgmPath() {
   if (slash != std::wstring::npos) {
     dir = dir.substr(0, slash);
   }
-  return dir + L"\\data\\flutter_assets\\assets\\audio\\bgm.wav";
+  const std::string name = track.empty() ? std::string("01_gymnopdie") : track;
+  std::wstring wide(name.begin(), name.end());
+  return dir + L"\\data\\flutter_assets\\assets\\audio\\bgm\\" + wide + L".wav";
 }
 
 }  // namespace
@@ -64,6 +71,7 @@ bool FlutterWindow::OnCreate() {
              result) {
         if (call.method_name() == "music") {
           bool enabled = true;
+          std::string track;
           const auto* args =
               std::get_if<flutter::EncodableMap>(call.arguments());
           if (args != nullptr) {
@@ -74,13 +82,28 @@ bool FlutterWindow::OnCreate() {
                 enabled = *v;
               }
             }
+            const auto tit =
+                args->find(flutter::EncodableValue(std::string("track")));
+            if (tit != args->end()) {
+              if (const std::string* v = std::get_if<std::string>(&tit->second)) {
+                track = *v;
+              }
+            }
           }
           if (enabled) {
-            PlaySoundW(BgmPath().c_str(), nullptr,
+            PlaySoundW(BgmPath(track).c_str(), nullptr,
                        SND_FILENAME | SND_ASYNC | SND_LOOP | SND_NODEFAULT);
           } else {
             PlaySoundW(nullptr, nullptr, 0);
           }
+          result->Success();
+          return;
+        }
+        // v1.13.9: the unlock confirmation sound. PlaySound would cut the BGM,
+        // so Windows stays silent here for now; returning Success (instead of
+        // NotImplemented) keeps the Dart helper from marking the whole channel
+        // unavailable, which would also kill the music.
+        if (call.method_name() == "unlock") {
           result->Success();
           return;
         }

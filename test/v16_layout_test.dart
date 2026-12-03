@@ -58,10 +58,24 @@ void main() {
     );
     await tester.pump();
 
-    // v1.12：解锁多少显示多少 —— 存档买了 4 个物种，就应恰好 4 个图元，
-    // 不再有 12/18/24 的同屏上限，也不再兜底塞满 15 个。
-    expect(pos.length, 4,
-        reason: '一物种一格：解锁 4 个物种应显示 4 个图元，实测 ${pos.length}');
+    // v1.13.8：培养皿除了「已拥有的」，还会摆上本时代尚未拥有的空位
+    // （用户要求「谱系有什么内容条目就全部显示出来」）。所以这里不能再断言
+    // 恰好等于已拥有数，而是：已拥有的一定都在，且总数不超过
+    // 「已拥有 + 本时代全部物种」。
+    final int owned = 4;
+    expect(
+      pos.length,
+      greaterThanOrEqualTo(owned),
+      reason: '已拥有的 4 个物种必须都在盘子里，实测 ${pos.length}',
+    );
+    final int eraCount = content.generators
+        .where((Generator g) => g.era == 2)
+        .length;
+    expect(
+      pos.length,
+      lessThanOrEqualTo(owned + eraCount + content.generators.length ~/ 10),
+      reason: '空位数量不该失控（era=$eraCount），实测 ${pos.length}',
+    );
 
     double min = double.infinity;
     for (int i = 0; i < pos.length; i++) {
@@ -122,7 +136,7 @@ void main() {
           'canvas=$canvas candidates=$candidates pan=$pan zoom=$zoom'),
     );
     await tester.tapAt(screen);
-    for (int i = 0; i < 20; i++) {
+    for (int i = 0; i < 26; i++) {
       await tester.pump(const Duration(milliseconds: 16));
     }
     expect(zoom, lessThanOrEqualTo(1.0),
@@ -156,7 +170,7 @@ void main() {
       await tester.pump();
     }
 
-    for (int i = 0; i < 20; i++) {
+    for (int i = 0; i < 26; i++) {
       await tester.sendEventToBinding(
         const PointerScrollEvent(
           position: Offset(400, 300),

@@ -17,6 +17,7 @@ import 'package:material_ui/material_ui.dart' hide Curves;
 import 'package:sim_core/sim_core.dart';
 
 import '../main.dart' show OfflineReport;
+import '../audio/bgm.dart';
 import '../audio/sfx.dart';
 import '../painting/cell_portrait.dart';
 import '../painting/effect_shaders.dart';
@@ -90,12 +91,21 @@ class _Critter {
     this.cellH = 1.0,
     required this.phase,
     required this.speed,
+    this.owned = true,
   });
 
   final String id;
   final PortraitVisual visual;
   double x;
   double y;
+
+  /// v1.13.8：这个格子里的物种**是否已经拥有**。
+  ///
+  /// 用户要求「谱系有什么内容条目，你就全部显示出来」—— 于是培养皿里除了
+  /// 已拥有的物种，还会摆上本时代尚未拥有（但已可见）的物种，画成半透明的
+  /// 「空位」，让玩家一眼看到本时代还有多少没养过。空位不可拖、不参战，
+  /// 点它只打开物种档案。
+  final bool owned;
 
   /// v1.12：图元所属培养皿格子的中心（归一化坐标）与格子尺寸（归一化）。
   /// 生成/漂移/拖拽/绘制/命中共用，保证图元永远被自己格子罩住。
@@ -166,10 +176,11 @@ const double _dishSpanY = 0.88;
 /// 培养皿单格的世界尺寸（逻辑像素，@zoom 1）。
 ///
 /// v1.13.4：格子尺寸**不再随物种数缩小、也不分页**。用户要求「格子可以比
-/// 物种大、可以铺满整个界面也没关系，玩家可以缩小界面」。于是单格固定
-/// 230dp：物种本身约按 0.62 倍格子绘制（≈143dp），四周留白始终充足。
-/// 物种多了整块培养皿会比屏幕大，玩家双指缩放 / 滚轮缩小即可看全。
-const double _kDishCellPx = 230;
+/// 物种大、可以铺满整个界面也没关系，玩家可以缩小界面」。
+/// v1.13.8（用户 2026-12-03）：**再放大一倍**（230 → 460），「起码还要大两倍，
+/// 这样方便运动」—— 格子大了，拖图元、看剪影、点选都更从容；代价是整块培养皿
+/// 更大，靠缩放/拖拽浏览。
+const double _kDishCellPx = 460;
 
 /// 单格的宽高比（宽 : 高）。>1 = 格子偏横向，鱼/恐龙这类横向剪影更舒展。
 const double _dishCellAspect = 1.2;
@@ -530,6 +541,9 @@ class _SimScreenState extends State<SimScreen>
       if (hit != null) {
         for (final _Critter c in _critters) {
           if (c.id == hit) {
+            // v1.13.8：本时代还没拥有的「空位」不参与拖拽（拖它没有意义），
+            // 但按下仍然可以走点击 → 打开物种档案。
+            if (!c.owned) return;
             _draggedCritterId = hit;
             _dragCritterStartLocal = d.localFocalPoint;
             _dragCritterStartX = c.x;
@@ -581,7 +595,13 @@ class _SimScreenState extends State<SimScreen>
     final Offset worldFocal =
         (_gestureStartFocal - _gestureStartPan) / _gestureStartScale;
     setState(() {
-      _userZoomed = true;
+      // v1.13.8：只有**真的**改变了缩放或平移才算「玩家手动调过相机」。
+      // 之前无条件置 true，于是随便点一下（ScaleGestureRecognizer 也会走这里）
+      // 就把自动适配永久关掉 —— 买完东西盘子越来越大有半个在屏幕外。
+      if ((next - _viewScale).abs() > 1e-3 ||
+          (d.localFocalPoint - worldFocal * next - _viewPan).distance > 2) {
+        _userZoomed = true;
+      }
       _viewScale = next;
       _viewPan = _clampPan(d.localFocalPoint - worldFocal * next, size);
     });
@@ -611,11 +631,12 @@ class _SimScreenState extends State<SimScreen>
 
     _guideStep = _engine.save.onboardingDone ? 2 : 0;
 
-    // 暴击音效预热 + v1.11 背景音乐：放在首帧之后，别拖慢冷启动
+    // 暴击音效预热 + 背景音乐：放在首帧之后，别拖慢冷启动。
+    // v1.13.10：按当前时代选曲（曲库 10 首，见 lib/audio/bgm.dart）。
     if (_engine.save.soundEnabled) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         Sfx.warmUp();
-        Sfx.music(enabled: true);
+        Bgm.syncToEra(_engine.save.eraIndex, enabled: true);
       });
     }
 
@@ -646,9 +667,9 @@ class _SimScreenState extends State<SimScreen>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) {
       _saveNow();
-      Sfx.music(enabled: false);
+      Bgm.pause();
     } else if (_engine.save.soundEnabled) {
-      Sfx.music(enabled: true);
+      Bgm.syncToEra(_engine.save.eraIndex, enabled: true);
     }
   }
 
@@ -937,10 +958,26 @@ class _SimScreenState extends State<SimScreen>
     return owned;
   }
 
-  /// 当前要画在培养皿里的物种（绘制、命中、拖拽都用这一份）。
+  /// 当前要画在培养皿里的物种 = 已拥有的（所有已到时代）+ 本时代尚未拥有但
+  /// 已可见的物种（画成空位）。
   ///
-  /// v1.13.4：不再分页 —— 所有已拥有物种一次性铺开，格子保持固定大尺寸。
-  List<Generator> _unlockedSpecies() => _allSpecies();
+  /// v1.13.8（用户 2026-12-03）：「主界面显示的条目还是没显示全，谱系有什么内容
+  /// 条目，你就全部显示出来」。以前只摆「买过的」，玩家看不到本时代还剩哪些没养，
+  /// 解锁完节点也觉得「什么都没发生」。现在本时代的全部条目都在盘子里，
+  /// 没养的是半透明空位，买下就从空位变成实体。
+  List<Generator> _unlockedSpecies() {
+    final List<Generator> owned = _allSpecies();
+    // 新存档（一个物种都没有）时保持空盘：第一课是「点视野收割」，
+    // 先摆一排空位会把引导盖掉。
+    if (owned.isEmpty) return owned;
+    final Set<String> seen = <String>{for (final Generator g in owned) g.id};
+    final List<Generator> all = <Generator>[...owned];
+    for (final Generator g in widget.content.generators) {
+      if (g.era != _engine.save.eraIndex || seen.contains(g.id)) continue;
+      all.add(g);
+    }
+    return all;
+  }
 
   /// 培养皿布局：单格按固定世界尺寸 [_kDishCellPx] 排，行列按现有物种数与
   /// 视口宽高比算出一个接近正方的方格阵；物种多了整块培养皿就比视口大
@@ -950,7 +987,11 @@ class _SimScreenState extends State<SimScreen>
   /// 由 [_onFrame] 触发一次重建（列数变化即重建）。
   _DishLayout _dishLayout() {
     final Size vp = _viewportSize();
-    final int n = math.max(1, _allSpecies().length);
+    // 行列数必须和**实际摆放的物种数**一致：`_spawnCritters` 摆的是
+    // 「已拥有 + 本时代空位」，这里若还按已拥有数算，cols 会偏小，
+    // 多出来的空位全叠在最后一格上（v1.13.8 真机实测：1 个物主 + 7 个空位
+    // 挤成 cols=1 rows=1，屏幕上只剩一个）。
+    final int n = math.max(1, _unlockedSpecies().length);
     final double w = vp.isEmpty ? 900 : vp.width;
     final double h = vp.isEmpty ? 600 : vp.height;
     final double cellPxW = _kDishCellPx;
@@ -1020,6 +1061,7 @@ class _SimScreenState extends State<SimScreen>
           // v1.13：呼吸周期 15–35 秒。原先 0.6–1.5 rad/s（4–10 秒一次）
           // 配上振荡错误的时间基，看起来像抽搐；现在放慢到接近呼吸。
           speed: 0.18 + rng.nextDouble() * 0.24,
+          owned: _engine.save.countOf(g.id) > 0,
         ),
       );
     }
@@ -1364,16 +1406,17 @@ class _SimScreenState extends State<SimScreen>
     );
   }
 
-  /// 当前买得起、且前置已满足的第一个未解锁节点（按内容表顺序 = 按难度）。
+  /// v1.13.8：**下一个还能解的节点**（不管买不买得起）。
   ///
-  /// 用途：HUD 上那枚「可解锁 X · N φ」提示。没有它，玩家攒够钱也不知道
-  /// 要去「谱系」页点一下（原始膜只要 30 φ，很多人卡在这一步）。
-  Node? _affordableNode() {
+  /// 用户 2026-12-03：「到了学徒，无论我怎么点击解锁，右下方都不出现新的条目」。
+  /// 现场是：`_affordableNode()` 只返回「已经买得起」的节点，一旦下一个节点
+  /// 价格超过余额，提示条**整条消失**，玩家看到的就是「点了没反应、什么都没变」。
+  /// 现在改成：始终显示下一个节点；买不起就写「还差 N σ」，按钮禁用并说明原因。
+  Node? _nextNode() {
     for (final Node n in widget.content.nodes) {
       if (n.era > _engine.save.eraIndex) continue;
       if (_engine.save.unlockedNodeIds.contains(n.id)) continue;
-      if (!_engine.canUnlockNode(n)) continue;
-      if (_engine.balanceOf(n.line) >= n.cost) return n;
+      if (_engine.canUnlockNode(n)) return n;
     }
     return null;
   }
@@ -1384,6 +1427,7 @@ class _SimScreenState extends State<SimScreen>
   /// 玩家反馈："主界面也应该能看到解锁按钮" —— 只给跳转不给按钮，
   /// 等于让他多走两步才能花掉那 30 φ。
   Widget _unlockHintChip(Node n) {
+    final bool affordable = _engine.canAffordNode(n);
     return Container(
       // 固定宽度：名字长短不再改变「解锁」按钮的位置（用户第 5 条）。
       width: 268,
@@ -1400,13 +1444,12 @@ class _SimScreenState extends State<SimScreen>
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(8, 4, 6, 4),
                 child: Row(
-                  mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
                     Text(
                       '可解锁 ',
                       style: t.styles['label']!.copyWith(color: t.textDisabled),
                     ),
-                    Flexible(
+                    Expanded(
                       child: Text(
                         n.name,
                         maxLines: 1,
@@ -1418,11 +1461,16 @@ class _SimScreenState extends State<SimScreen>
                       ),
                     ),
                     Text(
-                      ' · ${formatNumber(n.cost)}'
-                      '${n.line == ContentLine.symbol ? 'σ' : 'φ'} →',
+                      affordable
+                          ? '· ${formatNumber(n.cost)}'
+                                '${n.line == ContentLine.symbol ? 'σ' : 'φ'} →'
+                          : '· 还差 ${formatNumber(n.cost - _engine.balanceOf(n.line))}',
+                      maxLines: 1,
                       style: t
                           .numeric(t.styles['label']!)
-                          .copyWith(color: t.textSecondary),
+                          .copyWith(
+                            color: affordable ? t.textSecondary : t.warning,
+                          ),
                     ),
                   ],
                 ),
@@ -1438,14 +1486,21 @@ class _SimScreenState extends State<SimScreen>
           SizedBox(
             width: 54,
             child: InkWell(
-              onTap: () => _unlockNode(n),
+              onTap: affordable
+                  ? () => _unlockNode(n)
+                  : () => _toast(
+                      '还差 ${formatNumber(n.cost - _engine.balanceOf(n.line))}'
+                      '${n.line == ContentLine.symbol ? 'σ' : 'φ'}，'
+                      '先攒一会儿再解锁 ${n.name}',
+                      t.warning,
+                    ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Text(
                   '解锁',
                   textAlign: TextAlign.center,
                   style: t.styles['label']!.copyWith(
-                    color: t.protoplasm,
+                    color: affordable ? t.protoplasm : t.textDisabled,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -1459,7 +1514,14 @@ class _SimScreenState extends State<SimScreen>
 
   /// 主界面就地解锁节点：解锁后 HUD 计数会跳、提示条可能消失（没有下一个买得起的）。
   void _unlockNode(Node n) {
-    if (!_engine.unlockNode(n)) return;
+    if (!_engine.unlockNode(n)) {
+      // v1.13.8：以前失败是**静默 return**，玩家点了没反应只会以为按钮坏了。
+      _toast(
+        '余额不足，还差 ${formatNumber(n.cost - _engine.balanceOf(n.line))}',
+        t.warning,
+      );
+      return;
+    }
     _saveNow();
     final Size size = _viewportSize();
     if (!size.isEmpty) {
@@ -1477,6 +1539,53 @@ class _SimScreenState extends State<SimScreen>
       );
     }
     setState(() {});
+    // v1.13.9：解锁成功给一声确认音（用户要求「解锁条目要有音效」）。
+    Sfx.unlock(enabled: _engine.save.soundEnabled);
+    // v1.13.8：本时代节点刚好集齐时，把「推进时代」直接怼到脸上。
+    // 用户现场：解完最后一个节点后什么都没变（新物种要等时代推进才出现），
+    // 于是以为卡死了。
+    if (_engine.eraComplete) _promptAdvanceEra();
+  }
+
+  /// 本时代节点集齐后的推进确认。
+  void _promptAdvanceEra() {
+    final int era = _engine.save.eraIndex;
+    if (era >= widget.content.eras.last.index) return;
+    final Era next =
+        widget.content.eraByIndex[era + 1] ?? widget.content.eras.last;
+    _showOverlay<void>(
+      () => showDialog<void>(
+        context: context,
+        builder: (BuildContext ctx) => AlertDialog(
+          backgroundColor: t.surface,
+          title: Text('本时代节点已集齐', style: t.styles['title']),
+          content: Text(
+            '第 $era 时代的节点全部点亮了。推进到第 ${era + 1} 时代「${next.name}」后，'
+            '新一代物种才会出现在培养皿与采购清单里。',
+            style: t.styles['body']!.copyWith(color: t.textSecondary),
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: Text('再看看', style: t.styles['label']),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(ctx).pop();
+                _advanceEra();
+              },
+              child: Text(
+                '推进到第 ${era + 1} 时代 →',
+                style: t.styles['label']!.copyWith(
+                  color: t.accentOf(era + 1),
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _hud() {
@@ -1485,7 +1594,7 @@ class _SimScreenState extends State<SimScreen>
         widget.content.eras.first;
     final Color accent = t.accentOf(era.index);
     // 只算一次：canUnlockNode 要遍历 requires，别在 build 里反复扫 437 个节点
-    final Node? unlockHint = _affordableNode();
+    final Node? unlockHint = _nextNode();
     final int totalNodes = widget.content.nodes
         .where((Node n) => n.era == era.index)
         .length;
@@ -1736,6 +1845,10 @@ class _SimScreenState extends State<SimScreen>
     setState(() {});
     final String name = widget.content.eraByIndex[next]?.name ?? '';
     _toast('进入第 $next 时代 · $name', t.accentOf(next));
+    // v1.13.10：时代推进是「重大变更」，BGM 换到新时代的曲目（交叉淡入淡出）。
+    Bgm.syncToEra(next, enabled: _engine.save.soundEnabled);
+    // 跨时代比解锁单个节点更重要，给同一套确认音（复用一条音源，不额外打包音频）。
+    Sfx.unlock(enabled: _engine.save.soundEnabled);
   }
 
   Widget _resource({
@@ -3255,9 +3368,12 @@ class _SimScreenState extends State<SimScreen>
                         _engine.save.soundEnabled = v;
                         if (v) {
                           Sfx.warmUp();
-                          Sfx.music(enabled: true);
+                          Bgm.syncToEra(
+                            _engine.save.eraIndex,
+                            enabled: true,
+                          );
                         } else {
-                          Sfx.music(enabled: false);
+                          Bgm.setEnabled(false);
                         }
                         _saveNow();
                       }),
@@ -3734,6 +3850,13 @@ class _ViewportPainter extends CustomPainter {
       final Paint cellFill = Paint()
         ..style = PaintingStyle.fill
         ..color = line.withValues(alpha: 0.06);
+      final Paint ghostFill = Paint()
+        ..style = PaintingStyle.fill
+        ..color = line.withValues(alpha: 0.025);
+      final Paint ghostLine = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.9 / viewScale
+        ..color = line.withValues(alpha: 0.28);
       final Paint frame = Paint()
         ..style = PaintingStyle.stroke
         ..color = accent.withValues(alpha: 0.32)
@@ -3754,8 +3877,10 @@ class _ViewportPainter extends CustomPainter {
           cellRect.deflate(2),
           Radius.circular(math.min(18, cellRect.shortestSide * 0.10)),
         );
-        canvas.drawRRect(rr, cellFill);
-        canvas.drawRRect(rr, cell);
+        // v1.13.8：空位（本时代还没拥有的物种）用更淡的底和虚线感的细边，
+        // 与「已拥有」的实格子区分开，一眼看得出还有多少没养。
+        canvas.drawRRect(rr, c.owned ? cellFill : ghostFill);
+        canvas.drawRRect(rr, c.owned ? cell : ghostLine);
       }
       if (bounds != null) canvas.drawRect(bounds, frame);
     } else if (dish.cols > 0 && dish.rows > 0) {
@@ -3917,6 +4042,9 @@ class _ViewportPainter extends CustomPainter {
       final PortraitVisual drawVisual = microscopic
           ? _visualForTier(c.visual.cellified(), tier)
           : c.visual;
+      // v1.13.8：空位（还没拥有的物种）画完再盖一层背景色，做出「淡出」效果。
+      // 不用 saveLayer —— 每个图元一次离屏渲染正是后期掉帧的元凶，这里只用
+      // 一次带 alpha 的椭圆填充，代价可忽略。
       PortraitPainter.paint(
         canvas,
         box,
@@ -3925,6 +4053,12 @@ class _ViewportPainter extends CustomPainter {
         time: animate ? time : 0,
         lod: cellLod,
       );
+      if (!c.owned) {
+        canvas.drawOval(
+          box.inflate(6),
+          Paint()..color = bg.withValues(alpha: 0.34),
+        );
+      }
       // 原先这里每图元套一次 saveLayer(白色 alpha)，在 51 图元时单就
       // 这一项就要 42.8ms。它只是把近景图元提亮，改成一次直接绘制即可。
       canvas.drawOval(
