@@ -1,0 +1,670 @@
+{
+  "g.seep": {
+    "name": "Hot Spring Seep",
+    "desc": "A mineral film at an alkaline hot spring converts a chemical gradient into a proton difference across its membrane. It never grows on its own, yet it sets the starting line for every life that follows."
+  },
+  "g.vesicle": {
+    "name": "Lipid Vesicle",
+    "desc": "A lipid sphere that closes spontaneously in water, enclosing a chemical environment all its own. In the dish it keeps slowly swelling and shrinking, as if testing how much more it can hold."
+  },
+  "g.pore": {
+    "name": "Selective Pore",
+    "desc": "A channel that passes only specific ions, setting the rhythm of exchange with the outside. Too loose and the hard-won gradient leaks away; too tight and no nutrients get in - the first real trade-off."
+  },
+  "g.replicase": {
+    "name": "Replicase Enzyme",
+    "desc": "Builds a complementary strand along a template, turning one more copy into a repeatable act. It copies imperfectly, but every mistake is kept and becomes the raw material for all later change."
+  },
+  "g.cyclase": {
+    "name": "Metabolic Cycle",
+    "desc": "Several reaction chains feeding one another form a self-sustaining loop. Once it starts turning it needs no fresh outside input - the first structure that feeds itself."
+  },
+  "g.protocell": {
+    "name": "Primordial Protocell",
+    "desc": "A membrane, internal reactions, and the ability to grow and split - only all three make an individual. The earliest thing that looked like one: it grows, divides, and leaves a copy resembling itself."
+  },
+  "g.liposome": {
+    "name": "Simple Liposome",
+    "desc": "A tiny sphere made purely of lipids - the container comes before the contents. Empty inside, it proves the vessel can appear before what it holds."
+  },
+  "g.polymerase": {
+    "name": "Polymerase Enzyme",
+    "desc": "Joins single nucleotides into chains, turning replication from passive pairing into active synthesis. Unlike the replicase it does not wait for a template - it reaches out and grabs the next building block."
+  },
+  "g.coccus": {
+    "name": "Coccus Prokaryote",
+    "desc": "About a micrometer across, it uses flagella to find sugar in the dilute broth. With almost no internal structure, its entire budget goes into splitting speed."
+  },
+  "g.bacillus": {
+    "name": "Rod Bacillus",
+    "desc": "An elongated shape slips into crevices more easily but is also swept away by currents more easily. Its long axis lets it cling to a surface and stay put - the beginning of staying."
+  },
+  "g.spiral": {
+    "name": "Spiral Bacterium",
+    "desc": "Spiral propulsion saves energy over a straight rod, at the cost of maintaining a rotating axle. The payoff: it can burrow into gaps narrower than itself."
+  },
+  "g.mat": {
+    "name": "Microbial Mat",
+    "desc": "Layer upon layer of cells split light and sulfide into distinct bands. The top layer eats light, the bottom layer eats sulfide - one mat is a layered factory."
+  },
+  "g.photo": {
+    "name": "Photosynthetic Mat",
+    "desc": "Turns light into chemical bonds, finally freeing energy from geological reactions. While light remains, the numbers on the ledger rise on their own."
+  },
+  "g.biofilm": {
+    "name": "Biofilm Colony",
+    "desc": "An extracellular matrix glues a community into one body, appearing larger and harder to kill. It ties individual fates together: none can leave, but none is easily washed away alone."
+  },
+  "g.aerobe": {
+    "name": "Aerobic Bacteria",
+    "desc": "A respiratory chain finished with oxygen yields over ten times more energy from the same substrate. The return jumps by an order of magnitude, and the output curve changes forever."
+  },
+  "g.anoxy": {
+    "name": "Anaerobic Mat",
+    "desc": "A community that thrives without oxygen, filling oxygen-poor crevices and sediments. It is oxygen's rival - and the one still present after oxygen disappears."
+  },
+  "g.colony": {
+    "name": "Cell Colony",
+    "desc": "Cells no longer live alone: the outer layer attaches, the inner layer divides. Division of labor begins with position - those outside and those inside slowly take on different jobs."
+  },
+  "g.epithelium": {
+    "name": "Epithelial Sheet",
+    "desc": "A single layer of cells with a top and bottom, drawing the first line between inside and outside. Just one layer, yet it splits the world into inner and outer - every later organ grows on this premise."
+  },
+  "g.basement": {
+    "name": "Basement Layer",
+    "desc": "Glues the epithelium to the matrix below so the whole tissue is not peeled away by currents. An unnoticed membrane, yet without it a single surge would strip the tissue off."
+  },
+  "g.gastrula": {
+    "name": "Gastrula Body",
+    "desc": "An open sac where digestion happens inside the body for the first time. Only one opening: food in and waste out share the same passage - crude, but digestion is finally internal."
+  },
+  "g.tentacle": {
+    "name": "Tentacle Ring",
+    "desc": "Tentacles around the opening turn approaching into being caught. For the first time, predation takes the initiative."
+  },
+  "g.nerve_net": {
+    "name": "Nerve Net",
+    "desc": "A stimulated cell passes the signal to its neighbors, widening the radius of reaction. With no center, the signal spreads from wherever the stimulus lands - the first response reaching beyond a single cell."
+  },
+  "g.muscle": {
+    "name": "Muscle Bundle",
+    "desc": "Tissue that can actively shorten, freeing movement from the currents. Movement no longer waits for the water: it simply contracts and goes where it wants."
+  },
+  "g.coelom_sac": {
+    "name": "Coelom Sac",
+    "desc": "Gaps left between organs let them grow without crowding each other. With space to spare, each organ can take its full shape."
+  },
+  "g.gonad": {
+    "name": "Gonad Cluster",
+    "desc": "Gametes are gathered so many can be released at once. Reproduction turns from chance into something that can be planned."
+  },
+  "g.larva_swarm": {
+    "name": "Larval Swarm",
+    "desc": "Ciliated larvae drift in groups, dispersing and feeding in one motion."
+  },
+  "g.spicule": {
+    "name": "Spicule Frame",
+    "desc": "A few calcium needles hold up the shape, giving soft tissue its first outline."
+  },
+  "g.stolon": {
+    "name": "Creeping Stolon",
+    "desc": "Crawls along the surface, budding as it goes - claiming ground beats growing tall."
+  },
+  "g.bud_colony": {
+    "name": "Bud Colony",
+    "desc": "A colony cloned from one genome begins to show size differences within. Identical genes, yet individuals diverge in size - the first hint of division of labor."
+  },
+  "g.tissue": {
+    "name": "Tissue Mass",
+    "desc": "Several cell types stacked in proportion; function comes from the combination. Function no longer depends on a single cell but on how the cells are combined."
+  },
+  "g.reef_core": {
+    "name": "Reef Core",
+    "desc": "Skeleton and debris cement into a mass that builds terrain for later life. It is itself alive, but its greater output is the ground future species stand on."
+  },
+  "g.sponge": {
+    "name": "Filter Sponge",
+    "desc": "A porous filter feeder that treats the current itself as a conveyor belt. One inlet, one outlet - the water flow becomes its food delivery."
+  },
+  "g.larva_raft": {
+    "name": "Larval Raft",
+    "desc": "Drifting larvae stick together, lowering the chance any one is eaten as area grows."
+  },
+  "g.jelly": {
+    "name": "Jelly Body",
+    "desc": "A sac with a single opening; one contraction squirts water out - the earliest movement. One squeeze pushes water a short distance: the cheapest way to move."
+  },
+  "g.fish": {
+    "name": "Swimming Fish",
+    "desc": "A notochord plus muscle blocks drive steady progress by side-to-side undulation. The notochord gives a central axis; alternating muscle contractions keep it moving forward."
+  },
+  "g.shark": {
+    "name": "Cartilaginous Shoal",
+    "desc": "A light skeleton and electroreception let it hunt without eyes. It senses the prey's electric field first, then decides whether to turn - predation no longer depends on sight."
+  },
+  "g.reef_fish": {
+    "name": "Reef Fish Shoal",
+    "desc": "In complex structures, division of labor makes hiding and feeding both finer. The more complex the structure, the finer both get - and small size becomes an advantage."
+  },
+  "g.plankton": {
+    "name": "Plankton Bloom",
+    "desc": "Small bodies, huge numbers: drifting with the current becomes an advantage. It does not resist the water - it turns passivity into a near-costless dispersal strategy."
+  },
+  "g.shell_bed": {
+    "name": "Shell Bed",
+    "desc": "Shell stacked on shell, anchoring together, turning soft bottom into hard ground. Later settlers all find a foothold on it."
+  },
+  "g.coral": {
+    "name": "Coral Branch",
+    "desc": "Calcium carbonate skeleton plus symbiotic algae turn sunlight straight into reef. As the skeleton stacks higher, the reef becomes a nursery for other species."
+  },
+  "g.crinoid": {
+    "name": "Sea Lily",
+    "desc": "Upside down, it filter-feeds with its arms, treating the current as a conveyor. Food is delivered to its mouth simply by the water flowing past."
+  },
+  "g.trilobite": {
+    "name": "Trilobite Swarm",
+    "desc": "Segmented bodies and compound eyes make it an early benthic scavenger. Segments let it curl up; compound eyes let it see movement behind it."
+  },
+  "g.ammonite": {
+    "name": "Ammonite Swarm",
+    "desc": "A coiled chambered shell controls buoyancy by adjusting gas. Tuning the gas decides which layer of the water it rests in."
+  },
+  "g.cephalopod": {
+    "name": "Cephalopod Group",
+    "desc": "Jet propulsion from the mantle, with arms and brain both highly developed. The jet bursts only when needed; the rest of the budget goes to arms and brain."
+  },
+  "g.kelp": {
+    "name": "Kelp Forest",
+    "desc": "Vertical brown algae build a layered forest in the water. Growing upward shares the light near the surface across different heights, slicing the sea into several layers."
+  },
+  "g.deep_vent": {
+    "name": "Deep-Sea Vent",
+    "desc": "An ecosystem independent of sunlight, powered directly by reducing chemicals. It runs fine without the sun, drawing energy from rock-water chemistry."
+  },
+  "g.school": {
+    "name": "Fish Run",
+    "desc": "A group acting on one simple rule set is hard for a predator to single out. Each fish follows only a few rules, yet the whole turns like one large animal."
+  },
+  "g.reef_predator": {
+    "name": "Reef Predator",
+    "desc": "In complex reefs, ambush saves more energy than pursuit. In the crevices, waiting beats chasing - ambush barely costs any effort."
+  },
+  "g.lichen": {
+    "name": "Lichen Mat",
+    "desc": "Fungus gives the shell, algae give sugar; it survives out of water at the price of extremely slow growth. It grows slowly, but it can start on bare rock - soil begins at its feet."
+  },
+  "g.moss": {
+    "name": "Moss Mat",
+    "desc": "Without vascular tissue it spreads flat along the ground, kept moist by capillary water. No vessels, living on capillary water - hugging the ground is the only height it can afford."
+  },
+  "g.fern": {
+    "name": "Fern Thicket",
+    "desc": "With vascular tissue and lignin, it can stand and lift its leaves for the first time. Lignin lets it stand upright, holding leaves where other plants cannot reach."
+  },
+  "g.soil_bed": {
+    "name": "Soil Layer",
+    "desc": "Roots and fungi grind rock into a water-retaining medium, giving land a floor. Roots crush rock and fungi fix nutrients - land finally has a bottom that holds water."
+  },
+  "g.arthropod": {
+    "name": "Arthropod Swarm",
+    "desc": "An exoskeleton and open circulation: small in size, enormous in number. The exoskeleton caps its size but buys near-crushproof durability."
+  },
+  "g.millipede": {
+    "name": "Millipede Swarm",
+    "desc": "Many segments, one pair of legs each; low to the ground, it rarely tips over."
+  },
+  "g.insect": {
+    "name": "Insect Swarm",
+    "desc": "Wings and tracheae solve dispersal and oxygen at once; after coming ashore it takes the sky. Wings solve dispersal, tracheae solve oxygen - then it conquers the air."
+  },
+  "g.amphibian": {
+    "name": "Amphibian Swarm",
+    "desc": "Larvae in water, adults on shore - it claims half of each. Claiming both halves means neither is complete: away from water it is constrained."
+  },
+  "g.egg_clutch": {
+    "name": "Egg Clutch",
+    "desc": "Eggs gathered in damp places, keeping losses manageable and care concentrated."
+  },
+  "g.swamp": {
+    "name": "Swamp Forest",
+    "desc": "A forest at the water-land edge, stacking the output of two habitats. The yields of land and water overlap here - the densest place after life moved ashore."
+  },
+  "g.root_mat": {
+    "name": "Root Mat",
+    "desc": "Interwoven roots form a net that holds soil and keeps water in place."
+  },
+  "g.fungus_net": {
+    "name": "Mycelial Net",
+    "desc": "Underground hyphae link into a network, shuttling nutrients around. The net moves nutrients between places - trees are in fact connected to trees."
+  },
+  "g.reptile": {
+    "name": "Reptile Group",
+    "desc": "An amniotic egg and dry skin free reproduction from water entirely. Eggshell and dry skin together mean breeding no longer returns to the water."
+  },
+  "g.hill_nest": {
+    "name": "Hill Nest",
+    "desc": "Terrain blocks wind and holds heat; nest sites become a strategy. Shelter and warmth from the land - choosing a site becomes a skill."
+  },
+  "g.gymnosperm": {
+    "name": "Conifer Grove",
+    "desc": "Seeds bare on scales, fertilized without water, so forests can grow inland. No water needed for fertilization - the interior can become forest too."
+  },
+  "g.migration_herd": {
+    "name": "Migration Herd",
+    "desc": "Traveling a fixed route back and forth links the output of two continents. Once a route forms, two distant places become one production line."
+  },
+  "g.nest": {
+    "name": "Nest Colony",
+    "desc": "A concentrated pile of hatching eggs turns parental care into reusable capacity. Centralized hatching turns scattered luck into repeatable output."
+  },
+  "g.herd": {
+    "name": "Sauropod Herd",
+    "desc": "So large as adults that few predators remain, at the cost of enormous appetites. Nearly predator-free as adults - the price is spending most of the day eating."
+  },
+  "g.raptor": {
+    "name": "Raptor Pack",
+    "desc": "Coordinated pursuers stack individual speed into an encirclement. Cooperation amplifies speed; an encirclement is far harder to escape."
+  },
+  "g.armored": {
+    "name": "Armored Herd",
+    "desc": "Back plates and a tail club together mean defense no longer relies on fleeing."
+  },
+  "g.pterosaur": {
+    "name": "Pterosaur Flock",
+    "desc": "Membranous wings let a vertebrate treat the sky as a route for the first time. The wings are fragile, but the sky becomes a passage rather than a fortress."
+  },
+  "g.swamp_dino": {
+    "name": "Swamp Titan",
+    "desc": "A semi-aquatic body uses buoyancy to offset its own weight. The water carries most of the load - only then can it grow this large."
+  },
+  "g.egg_field": {
+    "name": "Egg Field",
+    "desc": "A fixed nesting ground where eggs hatch all at once and the young emerge together."
+  },
+  "g.fern_prairie": {
+    "name": "Fern Prairie",
+    "desc": "Low, dense vegetation intercepts sunlight near the ground, leaving no chance for young trees."
+  },
+  "g.conifer": {
+    "name": "Conifer Forest",
+    "desc": "Evergreen and drought-hardy, it stretches the growing season at high latitudes."
+  },
+  "g.scavenger": {
+    "name": "Scavenger Pack",
+    "desc": "Specializes in carcasses, turning others' losses into its own energy. Their losses are its income - it never joins a head-on contest."
+  },
+  "g.burrow": {
+    "name": "Burrow Colony",
+    "desc": "Warm-blooded and nocturnal, a small group survives outside the schedule of large animals. Burrowing plus night life keeps it alive on a different timetable."
+  },
+  "g.rodent": {
+    "name": "Rodent Swarm",
+    "desc": "Incisors grow all life long, cracking hard shells and seeds alike - it can eat almost anything."
+  },
+  "g.ungulate": {
+    "name": "Ungulate Herd",
+    "desc": "Hooves concentrate weight onto a few points, making long-distance travel far cheaper."
+  },
+  "g.beast": {
+    "name": "Beast Pack",
+    "desc": "Smell and hearing arrive first, making ambush far more profitable than pursuit."
+  },
+  "g.social_insect": {
+    "name": "Social Insects",
+    "desc": "A colony divided to the point where individuals no longer breed, yet the whole decides like one organism."
+  },
+  "g.grassland": {
+    "name": "Grass Plain",
+    "desc": "Grass takes silica into its tissues, so wear-resistant teeth become a necessity."
+  },
+  "g.fruit": {
+    "name": "Fruit Grove",
+    "desc": "Sugar-wrapped seeds buy transport: animals carry them far away."
+  },
+  "g.cave": {
+    "name": "Cave Colony",
+    "desc": "A stable, humid space gives breeding and wintering a permanent location."
+  },
+  "g.riverbank": {
+    "name": "Riverbank Colony",
+    "desc": "The water-land edge has the most varied food - and the most risk. Everything comes here to drink."
+  },
+  "g.megafauna": {
+    "name": "Megafauna Herd",
+    "desc": "Body size buffers the climate, but reproduction must be extremely slow. Size is a climate buffer - paid for with the slowest breeding of all."
+  },
+  "g.troop": {
+    "name": "Primate Troop",
+    "desc": "In a large group, grooming becomes politics; free hands leave room for symbols. The more time spent on each other, the more they can do together - grooming is the earliest social investment."
+  },
+  "g.band": {
+    "name": "Travel Band",
+    "desc": "A dozen to dozens move together, the route held in the eldest member's memory. When that one dies, the whole route is lost."
+  },
+  "g.forager": {
+    "name": "Forager Band",
+    "desc": "Several sites a day, ripening fruit slotted into a schedule. It owns no territory, only a calendar: when to go to which tree matters more than a map."
+  },
+  "g.hearth": {
+    "name": "Hearth Fire",
+    "desc": "Keeping fire alive turns night into usable time. It produces nothing, yet it makes the night available."
+  },
+  "g.knapping": {
+    "name": "Flint Knapping",
+    "desc": "Striking stone again and again at one spot piles debris into a layer. Future readers can tell what happened here from the heap of flakes."
+  },
+  "g.camp": {
+    "name": "Base Camp",
+    "desc": "A fixed rest point where tools and food gather. With a center to return to, every coming back finally has a direction."
+  },
+  "g.route": {
+    "name": "Trade Route",
+    "desc": "Exchanging goods between two places; value comes from distance, not production. The price gap comes from distance - trading beats making for the first time."
+  },
+  "g.ritual_site": {
+    "name": "Ritual Ground",
+    "desc": "Gathering at one spot again and again, rules are remembered by repetition. Rules are stored in the body through repetition, not in writing."
+  },
+  "g.herb_garden": {
+    "name": "Herb Garden",
+    "desc": "Useful plants moved close to home, so gathering becomes tending."
+  },
+  "g.lookout": {
+    "name": "Watch Post",
+    "desc": "One person takes on the vigil so the rest can focus on their tasks."
+  },
+  "g.storyteller": {
+    "name": "Story Teller",
+    "desc": "Events are shaped into retellable form so memory crosses generations. The structure of a story outlasts its content, staying intact across generations."
+  },
+  "g.gesture": {
+    "name": "Gesture Sign",
+    "desc": "A gesture is agreed to mean a thing, letting information leave the body for the first time. It needs no material, but must stay within sight."
+  },
+  "g.tally_pile": {
+    "name": "Tally Marks",
+    "desc": "One notch per harvest, counting by marks rather than memory. Once the notches exceed what fingers can count, number becomes independent of memory."
+  },
+  "g.knot_board": {
+    "name": "Knot Record",
+    "desc": "Position and color of knots encode numbers, portable and checkable. Knots can be carried and verified - numbers can finally leave the place they happened."
+  },
+  "g.ochre_pit": {
+    "name": "Ochre Pit",
+    "desc": "Ground red pigment used again and again gives marks a stable standard color. Only a repeated color carries shared meaning - the earliest standard."
+  },
+  "g.paint_wall": {
+    "name": "Painted Wall",
+    "desc": "The same image drawn repeatedly fixes meaning in repetition."
+  },
+  "g.drum_relay": {
+    "name": "Drum Relay",
+    "desc": "One drum passes to the next, carrying a message farther than a shout. Drums outrun people, but carry only the simplest messages."
+  },
+  "g.whistle_line": {
+    "name": "Whistle Line",
+    "desc": "Pitch replaces tone, sending words through dense forest."
+  },
+  "g.chant_ring": {
+    "name": "Chant Circle",
+    "desc": "Rhythmic repetition keeps long passages from warping in retelling. Rhythm is error correction: a changed line cannot be sung and is caught at once."
+  },
+  "g.story_circle": {
+    "name": "Story Circle",
+    "desc": "A tale told over and over slowly converges on one version."
+  },
+  "g.mask_house": {
+    "name": "Mask House",
+    "desc": "Rules govern who wears a mask; identity can be briefly borrowed and taken back."
+  },
+  "g.dance_ground": {
+    "name": "Dance Ground",
+    "desc": "Many move to one beat, needing no spoken command to coordinate."
+  },
+  "g.oath_stone": {
+    "name": "Oath Stone",
+    "desc": "Swearing at a fixed spot binds a promise to an immovable stone, raising the cost of denial."
+  },
+  "g.gift_pile": {
+    "name": "Gift Heap",
+    "desc": "Gifts given are remembered; relationships hold through exchange, not one final settlement."
+  },
+  "g.mark_post": {
+    "name": "Boundary Post",
+    "desc": "A post every so often: walking the line confirms the range without remeasuring."
+  },
+  "g.witness_seat": {
+    "name": "Witness Seat",
+    "desc": "One person is assigned to record, giving facts a third-party version."
+  },
+  "g.arbiter_hut": {
+    "name": "Arbiter Hut",
+    "desc": "Disputes settled at a fixed place and precedents repeated break the cycle of revenge."
+  },
+  "g.apprentice_row": {
+    "name": "Apprentice Row",
+    "desc": "A row of people learns the same motions in sequence, passing on a craft in bulk for the first time."
+  },
+  "g.settlement": {
+    "name": "Fixed Settlement",
+    "desc": "A granary lets non-farmers live, creating a second occupation. It turns this year's harvest into stock available anytime."
+  },
+  "g.farm": {
+    "name": "Farm Field",
+    "desc": "One field planted with the same crop again and again makes output predictable - and concentrates risk."
+  },
+  "g.canal": {
+    "name": "Irrigation Canal",
+    "desc": "Water is led into fields, so the settlement can finally leave the riverbank."
+  },
+  "g.smithy": {
+    "name": "Smithy Workshop",
+    "desc": "Furnace heat, hammering, and quenching actively change material properties for the first time."
+  },
+  "g.market_sq": {
+    "name": "Market Square",
+    "desc": "Regular exchange at a set place and time lets prices form in the crowd, not by decree."
+  },
+  "g.library": {
+    "name": "Library Archive",
+    "desc": "Texts kept together let later generations check earlier conclusions - knowledge begins to accumulate."
+  },
+  "g.temple": {
+    "name": "Temple Hall",
+    "desc": "Shared explanations fixed in architecture give cooperation a center and a calendar."
+  },
+  "g.port": {
+    "name": "Harbor Port",
+    "desc": "Where water and land exchange cargo and ideas; ideas often travel farther than the goods."
+  },
+  "g.mine": {
+    "name": "Mine Pit",
+    "desc": "Digging underground turns energy and materials from stock into flow - at an irreversible cost."
+  },
+  "g.barracks": {
+    "name": "Army Barracks",
+    "desc": "A professional force held under one command; the border now needs constant watching."
+  },
+  "g.academy": {
+    "name": "Learning Academy",
+    "desc": "It teaches not only conclusions but how to test them - the key difference from the apprentice row."
+  },
+  "g.script": {
+    "name": "Inscribed Script",
+    "desc": "Marks cut into a durable medium give memory external storage, no longer depending on someone staying alive."
+  },
+  "g.clay_tablet": {
+    "name": "Clay Tablet",
+    "desc": "Strokes pressed into wet clay and dried can be kept for ages; writing and reading may be far apart."
+  },
+  "g.type_mold": {
+    "name": "Type Mold",
+    "desc": "A few reusable molds spell every word, replacing carving letter by letter - the start of copies cheaper than originals."
+  },
+  "g.number_board": {
+    "name": "Counting Board",
+    "desc": "Beads shifted by place turn carrying into a hand motion; arithmetic becomes an operation."
+  },
+  "g.registry": {
+    "name": "Record Registry",
+    "desc": "Shelved by year and category, one event has several records and denial grows hard."
+  },
+  "g.tax_office": {
+    "name": "Tax Office",
+    "desc": "Expected and actual receipts reconciled item by item; gaps need explaining - the earliest audit."
+  },
+  "g.mint": {
+    "name": "Mint Workshop",
+    "desc": "Uniform weight and fineness remove the need to weigh every time; trust must be guarded."
+  },
+  "g.weights_set": {
+    "name": "Weight Set",
+    "desc": "A combinable set of standards calibrates any scale to the same number."
+  },
+  "g.court_hall": {
+    "name": "Court Hall",
+    "desc": "Two sides state their case and a third decides; procedure replaces violence and rulings can be cited."
+  },
+  "g.road_station": {
+    "name": "Relay Station",
+    "desc": "Fresh horses, same rider: the speed of news becomes a fixed, predictable value."
+  },
+  "g.water_clock": {
+    "name": "Water Clock",
+    "desc": "Time measured by a steady flow gives even marks that keep running on cloudy days."
+  },
+  "g.cart_wheel": {
+    "name": "Wheeled Cart",
+    "desc": "Wheel and axle stop load and friction from dragging each other down; transport scales up."
+  },
+  "g.clock_tower": {
+    "name": "Clock Tower",
+    "desc": "One time for the whole city aligns appointments and work steps to the same moment."
+  },
+  "g.print_shop": {
+    "name": "Print Shop",
+    "desc": "One plate printed again and again drives the marginal cost toward paper - ideas circulate in bulk."
+  },
+  "g.exam_hall": {
+    "name": "Exam Hall",
+    "desc": "Common questions and common grading make qualification reproducible, not a matter of birth."
+  },
+  "g.observatory": {
+    "name": "Star Observatory",
+    "desc": "Long fixed-point records let cycles emerge from the data - no one has to guess an explanation first."
+  },
+  "g.dissection_room": {
+    "name": "Dissection Room",
+    "desc": "Drawing and labeling structures makes descriptions checkable - and falsifiable - by others."
+  },
+  "g.twin_observer": {
+    "name": "Twin Observatory",
+    "desc": "Two observers calibrate each other, cancelling single-point error; conclusions start carrying error bars."
+  },
+  "g.lattice": {
+    "name": "Observation Array",
+    "desc": "The whole measurement chain laid out as an array turns self-measurement into output."
+  },
+  "g.datacenter": {
+    "name": "Data Center",
+    "desc": "Computing power gathered in one place makes heat the main constraint - cooling is harder than calculating."
+  },
+  "g.sim_farm": {
+    "name": "Simulation Farm",
+    "desc": "Running it first in a copy means failure costs only time, not real material."
+  },
+  "g.probe": {
+    "name": "Probe Array",
+    "desc": "Measurement pushed outside the system redraws the boundary, at the price of delay: the answer returns after the question has passed."
+  },
+  "g.swarm": {
+    "name": "Self-Replicating Swarm",
+    "desc": "Units that build copies of themselves grow only as far as raw materials allow. No center, no backup plan - where the material stops, growth stops."
+  },
+  "g.orbital": {
+    "name": "Orbital Ring",
+    "desc": "Receiving surfaces spread beyond the atmosphere, so input no longer depends on day, night, or weather."
+  },
+  "g.reactor": {
+    "name": "Crystal Reactor",
+    "desc": "Crystal energy released at a steady rate turns the multiplier from luck into a tunable parameter."
+  },
+  "g.vault": {
+    "name": "Archive Vault",
+    "desc": "Every record keeps a copy, downgrading loss from disappearance to delay."
+  },
+  "g.auto_factory": {
+    "name": "Self-Building Factory",
+    "desc": "Factories build factories; construction capacity itself becomes output and growth starts to accelerate."
+  },
+  "g.beacon": {
+    "name": "Signal Beacon",
+    "desc": "One message sent outward continuously, waiting for a reply that may never come."
+  },
+  "g.formula": {
+    "name": "Deduction Formula",
+    "desc": "Symbols stop only recording what happened and start generating what has not. A deduced result can exist before observation - and be wrong before it."
+  },
+  "g.battery_bank": {
+    "name": "Battery Bank",
+    "desc": "Chemical differences stored as on-demand electricity decouples production from use for the first time."
+  },
+  "g.telegraph": {
+    "name": "Telegraph Line",
+    "desc": "Current on/off encodes letters, freeing messages from transport."
+  },
+  "g.radio_mast": {
+    "name": "Radio Mast",
+    "desc": "Without wires, encoded signals reach many at once - at the cost of not choosing the audience: whoever tunes in receives."
+  },
+  "g.vacuum_tube": {
+    "name": "Vacuum Tube",
+    "desc": "One grid controls the current, giving the switch amplification for the first time."
+  },
+  "g.logic_gate": {
+    "name": "Logic Gate",
+    "desc": "Boolean operations made into devices move reasoning into circuitry. Now whether it was computed right depends on wiring, not on who is computing."
+  },
+  "g.instruction_set": {
+    "name": "Instruction Set",
+    "desc": "A finite set of instructions composes any computation, separating hardware from program."
+  },
+  "g.network_node": {
+    "name": "Network Node",
+    "desc": "Each node only forwards; the global path is assembled by local rules."
+  },
+  "g.cipher_room": {
+    "name": "Cipher Room",
+    "desc": "Keys enter and leave only here, so channel security is handled separately. One leak in this room voids every encrypted record before it."
+  },
+  "g.protocol_stack": {
+    "name": "Protocol Stack",
+    "desc": "Layered encapsulation: each layer cares only for its own segment, so changing one need not change all."
+  },
+  "g.search_index": {
+    "name": "Search Index",
+    "desc": "Word-to-document mappings precomputed turn searching into lookup."
+  },
+  "g.training_rig": {
+    "name": "Training Rig",
+    "desc": "Parameters updated in bulk by error; the same data keeps yielding gains. It creates no new knowledge, only squeezes existing data drier - the ceiling is the data itself."
+  },
+  "g.sim_cluster": {
+    "name": "Simulation Cluster",
+    "desc": "A year of inference compressed into hours drops the cost of trial and error by an order of magnitude."
+  },
+  "g.consensus_ring": {
+    "name": "Consensus Ring",
+    "desc": "Majority agreement is enough to advance; a single point of failure no longer halts the system."
+  },
+  "g.signal_array": {
+    "name": "Signal Array",
+    "desc": "Beacons transmit in sync so one message reaches farther. The receiver sees only a stronger signal, not more information."
+  },
+  "g.model_farm": {
+    "name": "Model Farm",
+    "desc": "Many models answer in parallel, and disagreement is information too. Agreement does not mean right - only that they are wrong in the same way."
+  }
+}

@@ -11,6 +11,7 @@ import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:material_ui/material_ui.dart' hide Curves;
 import 'package:sim_core/sim_core.dart';
 
+import '../l10n/l10n.dart';
 import '../painting/cell_portrait.dart';
 import '../theme/tokens.dart';
 
@@ -105,9 +106,9 @@ class AchievementsScreen extends StatelessWidget {
           IconButton(
             onPressed: () => Navigator.of(context).maybePop(),
             icon: Icon(Icons.arrow_back, size: 20, color: t.textSecondary),
-            tooltip: '返回（Esc）',
+            tooltip: tr('返回（Esc）'),
           ),
-          Text('观测成就', style: t.styles['title']!.copyWith(color: t.textPrimary)),
+          Text(tr('观测成就'), style: t.styles['title']!.copyWith(color: t.textPrimary)),
           const SizedBox(width: 12),
           Text(
             '$done / $total',
@@ -141,7 +142,7 @@ class AchievementsScreen extends StatelessWidget {
           const SizedBox(width: 8),
           Flexible(
             child: Text(
-              '第 ${s.era} 时代 · ${era?.name ?? ''}',
+              '${tr('第 ')}${s.era}${tr(' 时代 · ')}${era?.name ?? ''}',
               overflow: TextOverflow.ellipsis,
               style: t.styles['title']!.copyWith(color: accent),
             ),
@@ -243,13 +244,13 @@ class AchievementsScreen extends StatelessWidget {
     final double ratio;
     if (done) {
       ratio = 1;
-      label = '已达成';
+      label = tr('已达成');
     } else if (p == null) {
       ratio = 0;
       label = '—';
     } else if (p.binary) {
       ratio = p.ratio;
-      label = '未解锁';
+      label = tr('未解锁');
     } else {
       ratio = p.ratio;
       label = '${formatNumber(p.current)} / ${formatNumber(p.target)}';

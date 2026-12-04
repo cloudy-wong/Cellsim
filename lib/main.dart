@@ -17,6 +17,8 @@ import 'package:flutter/services.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:sim_core/sim_core.dart';
 
+import 'data/content_i18n.dart';
+import 'l10n/l10n.dart';
 import 'painting/effect_shaders.dart';
 import 'persistence/save_store.dart';
 import 'theme/tokens.dart';
@@ -97,6 +99,31 @@ class OfflineReport {
   bool get capped => elapsed > cap;
 }
 
+late Boot _baseBoot;
+
+/// 切换语言：重新加载文案包与内容包，再整树重建。
+/// 存档里的语言由设置面板负责写入，这里只负责生效。
+Future<void> applyLocale(String locale) async {
+  await LanguagePack.load(locale);
+  Boot localized = _baseBoot;
+  if (locale == 'en' && _baseBoot.content != null) {
+    final LogBook logs = await LogBook.load();
+    final LocalizedContent localizedContent =
+        await ContentI18n.english(_baseBoot.content!, logs);
+    localized = _baseBoot.copyWith(
+      content: localizedContent.content,
+      logBook: localizedContent.logs,
+    );
+  }
+  runApp(
+    CellsimApp(
+      boot: localized,
+      locale: locale,
+      onLocaleChanged: applyLocale,
+    ),
+  );
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // 内容让出系统栏（状态栏 / 手势条），而不是顶到屏幕边缘。
@@ -114,8 +141,8 @@ Future<void> main() async {
   );
   // 阶段 6 · G2：shader 加载失败会静默降级到静态渐变，不阻塞首屏。
   await EffectShaders.preload();
-  final Boot boot = await Boot.load();
-  runApp(CellsimApp(boot: boot));
+  _baseBoot = await Boot.load();
+  await applyLocale(_baseBoot.engine?.save.locale ?? 'zh');
 }
 
 class Boot {
@@ -130,6 +157,7 @@ class Boot {
     this.isFirstRun = false,
     this.activeSlot = 1,
     this.rootStore,
+    this.logBook,
   });
 
   final ContentBundle? content;
@@ -148,7 +176,24 @@ class Boot {
   final int activeSlot;
   final SaveStore? rootStore;
 
+  /// 已按当前语言本地化的观测日志（为空时由日志页自行读取）。
+  final LogBook? logBook;
+
   bool get ok => content != null && engine != null && error == null;
+
+  Boot copyWith({ContentBundle? content, LogBook? logBook}) => Boot(
+        content: content ?? this.content,
+        tokens: tokens,
+        error: error,
+        engine: engine,
+        store: store,
+        offline: offline,
+        recoveredMessage: recoveredMessage,
+        isFirstRun: isFirstRun,
+        activeSlot: activeSlot,
+        rootStore: rootStore,
+        logBook: logBook ?? this.logBook,
+      );
 
   static Future<Boot> load() async {
     Tokens tokens = Tokens.fallback;
@@ -393,22 +438,35 @@ class Boot {
 }
 
 class CellsimApp extends StatelessWidget {
-  const CellsimApp({super.key, required this.boot});
+  const CellsimApp({
+    super.key,
+    required this.boot,
+    this.locale = 'zh',
+    this.onLocaleChanged,
+  });
 
   final Boot boot;
+  final String locale;
+  final ValueChanged<String>? onLocaleChanged;
 
   @override
   Widget build(BuildContext context) {
     final Tokens t = boot.tokens;
     Widget home = boot.ok
-        ? _home(t)
-        : BootError(message: boot.error ?? '未知错误', tokens: t);
+        ? _home(t, onLocaleChanged)
+        : BootError(message: boot.error ?? tr('未知错误'), tokens: t);
 
     final Size? forced = _parseSize(_shotSize);
     if (forced != null) home = _FixedCanvas(size: forced, child: home);
 
     final Widget app = MaterialApp(
-      title: 'Cellsim：显微纪元',
+      key: ValueKey<String>(locale),
+      title: tr('Cellsim：显微纪元'),
+      locale: ui.Locale(locale),
+      supportedLocales: const <ui.Locale>[
+        ui.Locale('zh'),
+        ui.Locale('en'),
+      ],
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -431,7 +489,7 @@ class CellsimApp extends StatelessWidget {
 
   /// 决定首屏。默认是 S1；验收用的三条通路（tree / achv / portrait:<form>）
   /// 与性能采集（PERF_SCROLL）都走编译期开关，正式运行不受影响。
-  Widget _home(Tokens t) {
+  Widget _home(Tokens t, ValueChanged<String>? onLocaleChanged) {
     if (_perfScroll) {
       return PerfScrollScreen(content: boot.content!, tokens: t);
     }
@@ -459,6 +517,7 @@ class CellsimApp extends StatelessWidget {
           store: boot.store,
           offline: boot.offline,
           recoveredMessage: boot.recoveredMessage,
+          onLocaleChanged: onLocaleChanged,
         ),
       );
     }
@@ -495,6 +554,7 @@ class CellsimApp extends StatelessWidget {
           engine: boot.engine!,
           store: boot.store,
           autoOpenSettings: true,
+          onLocaleChanged: onLocaleChanged,
         );
       // v1.13.3 取证：开场层单独出图（`SHOT_SCREEN=intro`）。安卓上出现过
       // 「开场一直黑屏、按钮点不到」，这一页用来核对文案与「轻触任意处」提示。
@@ -511,6 +571,7 @@ class CellsimApp extends StatelessWidget {
           tokens: t,
           engine: boot.engine!,
           eras: boot.content!.eras,
+          logBook: boot.logBook,
         );
       case 'achv':
         return AchievementsScreen(
@@ -528,6 +589,7 @@ class CellsimApp extends StatelessWidget {
           recoveredMessage: boot.recoveredMessage,
           rootStore: boot.rootStore,
           activeSlot: boot.activeSlot,
+          onLocaleChanged: onLocaleChanged,
         );
         // 开局动画只挡真正的新存档；截图/性能通路走上面的分支，不受影响。
         if (!boot.isFirstRun) return game;
@@ -698,16 +760,18 @@ class _LogsRoute extends StatelessWidget {
     required this.tokens,
     required this.engine,
     required this.eras,
+    this.logBook,
   });
 
   final Tokens tokens;
   final GameEngine engine;
   final List<Era> eras;
+  final LogBook? logBook;
 
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<LogBook>(
-      future: LogBook.load(),
+      future: logBook != null ? Future<LogBook>.value(logBook) : LogBook.load(),
       builder: (BuildContext context, AsyncSnapshot<LogBook> snap) {
         if (!snap.hasData) {
           return Scaffold(backgroundColor: tokens.bg, body: const SizedBox());
@@ -740,7 +804,7 @@ class BootError extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
               Text(
-                '内容加载失败',
+                tr('内容加载失败'),
                 style: tokens.styles['headline']!.copyWith(
                   color: tokens.danger,
                 ),
@@ -755,7 +819,7 @@ class BootError extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Text(
-                '修好后执行：dart run tools/validate_content.dart',
+                tr('修好后执行：dart run tools/validate_content.dart'),
                 style: tokens.styles['label']!.copyWith(
                   color: tokens.textDisabled,
                 ),

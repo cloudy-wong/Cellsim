@@ -25,6 +25,7 @@ import 'package:material_ui/material_ui.dart' hide Curves;
 import 'package:sim_core/sim_core.dart';
 
 import '../audio/sfx.dart';
+import '../l10n/l10n.dart';
 import '../painting/cell_portrait.dart';
 import '../theme/tokens.dart';
 import 'archive_screen.dart';
@@ -354,10 +355,10 @@ class _TreeScreenState extends State<TreeScreen> {
 
   /// 行动的中文标签（详情条与取证共用）。
   String _actionLabel(int action) => switch (action) {
-    0 => '共鸣',
-    1 => '信号',
-    2 => '可解锁',
-    3 => '待解锁',
+    0 => tr('共鸣'),
+    1 => tr('信号'),
+    2 => tr('可解锁'),
+    3 => tr('待解锁'),
     _ => '',
   };
   final GlobalKey _canvasKey = TreeScreen.canvasKey;
@@ -849,12 +850,12 @@ class _TreeScreenState extends State<TreeScreen> {
             icon: Icon(Icons.arrow_back, size: 20, color: t.textSecondary),
           ),
           Text(
-            '进化谱系',
+            tr('进化谱系'),
             style: t.styles['title']!.copyWith(color: t.textPrimary),
           ),
           const SizedBox(width: 12),
           Text(
-            '${_engine.save.unlockedNodeIds.length} / ${widget.content.nodes.length} 已观测',
+            '${_engine.save.unlockedNodeIds.length} / ${widget.content.nodes.length} ${tr('已观测')}',
             style: t
                 .numeric(t.styles['label']!)
                 .copyWith(color: t.textSecondary),
@@ -868,7 +869,7 @@ class _TreeScreenState extends State<TreeScreen> {
           if (MediaQuery.sizeOf(context).width >= 900)
             Flexible(
               child: Text(
-                '点节点点亮 · 拖节点牵引 · 空白处平移缩放',
+                tr('点节点点亮 · 拖节点牵引 · 空白处平移缩放'),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: t.styles['label']!.copyWith(color: t.textDisabled),
@@ -920,9 +921,9 @@ class _TreeScreenState extends State<TreeScreen> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        seg(TreeMode.branches, '树状'),
+        seg(TreeMode.branches, tr('树状')),
         const SizedBox(width: 6),
-        seg(TreeMode.radial, '发散'),
+        seg(TreeMode.radial, tr('发散')),
       ],
     );
   }
@@ -977,7 +978,7 @@ class _TreeScreenState extends State<TreeScreen> {
                 ),
                 alignment: Alignment.center,
                 child: Text(
-                  '时代 $era',
+                  '${tr('时代')} $era',
                   style: t.styles['label']!.copyWith(
                     color: active ? color : t.textSecondary,
                     fontWeight: active ? FontWeight.w700 : FontWeight.w500,
@@ -1018,14 +1019,14 @@ class _TreeScreenState extends State<TreeScreen> {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Text(
-              '↑ 未观测 $locked',
+              '↑ ${tr('未观测')} $locked',
               style: t
                   .numeric(t.styles['label']!)
                   .copyWith(color: t.textDisabled),
             ),
             const SizedBox(width: 8),
             Text(
-              '查看档案',
+              tr('查看档案'),
               style: t.styles['label']!.copyWith(
                 color: t.textSecondary,
                 fontWeight: FontWeight.w600,
@@ -1046,7 +1047,7 @@ class _TreeScreenState extends State<TreeScreen> {
         borderRadius: BorderRadius.circular(3),
       ),
       child: Text(
-        '已观测 ${_visibleIndices.length} / ${_chain.length} · 拖节点 · 空白处平移 · 捏合缩放',
+        '${tr('已观测')} ${_visibleIndices.length} / ${_chain.length} · ${tr('拖节点 · 空白处平移 · 捏合缩放')}',
         style: t.numeric(t.styles['label']!).copyWith(color: t.textSecondary),
       ),
     );
@@ -1064,15 +1065,15 @@ class _TreeScreenState extends State<TreeScreen> {
           borderRadius: BorderRadius.circular(3),
         ),
         child: Text(
-          '本时代已观测完',
+          tr('本时代已观测完'),
           style: t.styles['label']!.copyWith(color: t.textDisabled),
         ),
       );
     }
     final double balance = _engine.balanceOf(next.line);
     final String gap = balance >= next.cost
-        ? '可解锁'
-        : '差 ${formatNumber(next.cost - balance)}';
+        ? tr('可解锁')
+        : '${tr('差')} ${formatNumber(next.cost - balance)}';
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
@@ -1084,7 +1085,7 @@ class _TreeScreenState extends State<TreeScreen> {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           Text(
-            '下一目标 ',
+            '${tr('下一目标')} ',
             style: t.styles['label']!.copyWith(color: t.textDisabled),
           ),
           Text(
@@ -1238,7 +1239,7 @@ class _TreeScreenState extends State<TreeScreen> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      '第 ${n.era} 时代',
+                      '${tr('第 ')}${n.era}${tr(' 时代')}',
                       style: t.styles['label']!.copyWith(
                         color: t.accentOf(n.era),
                       ),
@@ -1248,7 +1249,7 @@ class _TreeScreenState extends State<TreeScreen> {
                 const SizedBox(height: 4),
                 // v1.10：行动标签 —— 点这个节点触发了哪种反馈，一眼可读。
                 Text(
-                  '点击行动 · ${_actionLabel(_tapAction)}',
+                  '${tr('点击行动')} · ${_actionLabel(_tapAction)}',
                   style: t.styles['label']!.copyWith(
                     color: _tapAction == 3 ? t.warning : t.accentOf(n.era),
                     fontWeight: FontWeight.w600,
@@ -1291,7 +1292,7 @@ class _TreeScreenState extends State<TreeScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 14),
               ),
               child: Text(
-                unlocked ? '已解锁' : (can ? (afford ? '解锁' : '不足') : '未达成前置'),
+                unlocked ? tr('已解锁') : (can ? (afford ? tr('解锁') : tr('不足')) : tr('未达成前置')),
                 style: t.styles['label']!.copyWith(
                   color: unlocked ? t.textDisabled : t.protoplasm,
                   fontWeight: FontWeight.w600,
@@ -1437,7 +1438,7 @@ class _TreePainter extends CustomPainter {
   void _paintEmpty(Canvas canvas, Size size) {
     final TextPainter tp = TextPainter(
       text: TextSpan(
-        text: '还没有观测记录 —— 先在主界面解锁「膜」',
+        text: tr('还没有观测记录 —— 先在主界面解锁「膜」'),
         style: tokens.styles['body']!.copyWith(color: tokens.textDisabled),
       ),
       textDirection: TextDirection.ltr,
@@ -1574,7 +1575,9 @@ class _TreePainter extends CustomPainter {
     final String name = content.eraByIndex[eraIndex]?.name ?? '';
     final TextPainter tp = TextPainter(
       text: TextSpan(
-        text: name.isEmpty ? '第 $eraIndex 纪' : '第 $eraIndex 纪 · $name',
+        text: name.isEmpty
+            ? '${tr('第 ')}$eraIndex${tr(' 纪')}'
+            : '${tr('第 ')}$eraIndex${tr(' 纪')} · $name',
         style: tokens.styles['label']!.copyWith(
           fontFamily: fontFamily,
           color: accent.withValues(alpha: 0.9),

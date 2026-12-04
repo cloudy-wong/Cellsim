@@ -1,0 +1,602 @@
+{
+  "n.membrane": {
+    "name": "Primordial Membrane",
+    "desc": "A lipid layer separates inside from outside, and every later choice plays out at this boundary."
+  },
+  "n.vesicle": {
+    "name": "Lipid Vesicle",
+    "desc": "Lipids self-assemble into spheres in water, trapping a small drop of fluid unlike the world outside."
+  },
+  "n.gradient": {
+    "name": "Proton Gradient",
+    "desc": "The acidity difference across a hot spring was the first imbalance that could be turned into energy."
+  },
+  "n.ribozyme": {
+    "name": "Catalytic RNA",
+    "desc": "Able to both fold and catalyze, it merges information storage and labor in one molecule."
+  },
+  "n.template": {
+    "name": "Template Replication",
+    "desc": "One strand recruits another by base pairing, and heredity begins here."
+  },
+  "n.peptide": {
+    "name": "Short Peptides",
+    "desc": "Amino acids link into chains that fold into shapes finer than themselves."
+  },
+  "n.codon": {
+    "name": "Triplet Code",
+    "desc": "Three bases encode one amino acid, giving translation its first lookup table."
+  },
+  "n.chirality": {
+    "name": "Chirality Selection",
+    "desc": "The two mirror forms of a molecule behave differently, and life picked just one."
+  },
+  "n.phosphate": {
+    "name": "Phosphate Bonds",
+    "desc": "Hydrolyzing two high-energy bonds releases enough energy to drive a single shape change."
+  },
+  "n.fes": {
+    "name": "Iron-Sulfur Clusters",
+    "desc": "Iron and sulfur in the early ocean built the shortest path for electron transfer."
+  },
+  "n.clay": {
+    "name": "Clay Surfaces",
+    "desc": "Layered minerals adsorb molecules at fixed spacing, bringing order to chaotic reactions."
+  },
+  "n.raft": {
+    "name": "Lipid Rafts",
+    "desc": "Thicker patches in the membrane keep different proteins apart within the same plane."
+  },
+  "n.chemiosmosis": {
+    "name": "Chemiosmotic Coupling",
+    "desc": "Let protons flow back along the membrane and store that potential in energy molecules."
+  },
+  "n.autocatalysis": {
+    "name": "Autocatalytic Loop",
+    "desc": "A product catalyzes its own formation, so a few seeds can fill the system in a few cycles."
+  },
+  "n.error_threshold": {
+    "name": "Error Threshold",
+    "desc": "Once replication errors pass a line, information scatters before it can be passed on."
+  },
+  "n.hypercycle": {
+    "name": "Hypercycle Network",
+    "desc": "Several autocatalytic loops feed one another, making the whole harder to collapse than any single loop."
+  },
+  "n.mineral": {
+    "name": "Mineral Lattice",
+    "desc": "Repeating charge patterns on a crystal surface served as the earliest mold."
+  },
+  "n.osmotic": {
+    "name": "Osmotic Regulation",
+    "desc": "Salt differences across the membrane can tear it apart; the lineage that learned to control exchange survived."
+  },
+  "n.proto_metabolism": {
+    "name": "Primordial Metabolism",
+    "desc": "Reaction chains that run without enzymes leave ready-made slots for later enzymes."
+  },
+  "n.first_lineage": {
+    "name": "First Lineage",
+    "desc": "The first copy that resembled its parent gave evolution something to ride on."
+  },
+  "n.lipid_synthesis": {
+    "name": "Lipid Synthesis",
+    "desc": "Attaching two carbon chains to glycerol means membrane building blocks no longer come from chance."
+  },
+  "n.nucleotide": {
+    "name": "Nucleotide Units",
+    "desc": "A base joined to sugar and phosphate makes one chainable unit of information and backbone."
+  },
+  "n.energy_leak": {
+    "name": "Energy Leak",
+    "desc": "The membrane is no perfect insulator, and what leaks out can be put to use."
+  },
+  "n.selection": {
+    "name": "Selective Pressure",
+    "desc": "Replication varies, variation inherits, and it changes offspring numbers, all at once."
+  },
+  "n.pore_complex": {
+    "name": "Pore Complex",
+    "desc": "Several proteins ring a passage whose opening is controlled by shape changes."
+  },
+  "n.fidelity": {
+    "name": "Replication Fidelity",
+    "desc": "Proofreading lowers the error rate, so long sequences can finally be preserved."
+  },
+  "n.protocell_div": {
+    "name": "Protocell Division",
+    "desc": "Once it grows large enough it splits in two, and individual count can finally rise."
+  },
+  "n.nucleus": {
+    "name": "Eukaryotic Nucleus",
+    "desc": "Genetic material is sealed in a double membrane, separating transcription from translation in time."
+  },
+  "n.cytoskeleton": {
+    "name": "Cytoskeletal Fibers",
+    "desc": "Protein filaments prop up the shape and lay tracks for transport inside the cell."
+  },
+  "n.mitochondrion": {
+    "name": "Mitochondrial Symbiont",
+    "desc": "The swallowed bacterium did not die; it now pays rent in energy molecules."
+  },
+  "n.chloroplast": {
+    "name": "Photosynthetic Plastid",
+    "desc": "Another endosymbiosis, this one bringing the power to turn light into chemical bonds."
+  },
+  "n.flagellum": {
+    "name": "Proton-Driven Flagellum",
+    "desc": "A proton-powered motor that can spin at hundreds of revolutions per second."
+  },
+  "n.ion_pump": {
+    "name": "Ion Pump",
+    "desc": "Moving ions against their concentration gradient makes the voltage across the membrane adjustable."
+  },
+  "n.channel": {
+    "name": "Ion Channel",
+    "desc": "A pore that opens only in certain shapes; selectivity comes from its width and inner charge."
+  },
+  "n.lysosome": {
+    "name": "Acidic Lysosome",
+    "desc": "An acidic interior specialized for dismantling molecules that show up uninvited."
+  },
+  "n.vacuole": {
+    "name": "Storage Vacuole",
+    "desc": "It stores water, salts, and waste, and helps the cell hold its volume."
+  },
+  "n.cell_wall": {
+    "name": "Cell Wall",
+    "desc": "A wall stiffer than the membrane means shape no longer depends on internal pressure alone."
+  },
+  "n.pili": {
+    "name": "Surface Pili",
+    "desc": "Surface filaments grip surfaces and double as channels for exchanging genes."
+  },
+  "n.spore": {
+    "name": "Dormant Endospore",
+    "desc": "Dehydration plus a thicker wall turns waiting for better times into a heritable strategy."
+  },
+  "n.quorum": {
+    "name": "Quorum Sensing",
+    "desc": "Count the molecules released by kin, and change behavior together once there are enough."
+  },
+  "n.biofilm": {
+    "name": "Sessile Biofilm",
+    "desc": "Give up swimming and anchor to a surface with extracellular matrix in exchange for stability."
+  },
+  "n.antibiotic": {
+    "name": "Antibiotic Compound",
+    "desc": "A molecule forced out by competitors, later becoming humanity's first medicine."
+  },
+  "n.hgt": {
+    "name": "Horizontal Gene Transfer",
+    "desc": "New abilities arrive without reproduction, giving evolution a lateral shortcut."
+  },
+  "n.repair": {
+    "name": "Repair Enzymes",
+    "desc": "They spot mismatched bases and cut them out, raising replication fidelity by two orders of magnitude."
+  },
+  "n.genome": {
+    "name": "Genome Expansion",
+    "desc": "Extra sequence may be useless, but it supplies the raw material for trial and error."
+  },
+  "n.division": {
+    "name": "Binary Fission",
+    "desc": "The ring pinches inward and splits, giving each daughter cell a copy."
+  },
+  "n.endosymbiosis": {
+    "name": "Endosymbiotic Union",
+    "desc": "One cell moves into another, and two genomes thereafter share a single membrane."
+  },
+  "n.aerobic": {
+    "name": "Aerobic Respiration",
+    "desc": "Using oxygen as the electron endpoint yields over ten times more energy from the same sugar."
+  },
+  "n.nitrogen_metab": {
+    "name": "Nitrogen Metabolism",
+    "desc": "Reducing nitrate to usable ammonia turns nitrogen from a limit into a resource."
+  },
+  "n.sulfur_metab": {
+    "name": "Sulfur Metabolism",
+    "desc": "Sulfide replaces water as an electron donor, making life possible in the dark."
+  },
+  "n.phototaxis": {
+    "name": "Phototactic Movement",
+    "desc": "Once it can swim, the first move is toward light, giving energy density a direction."
+  },
+  "n.chemotaxis": {
+    "name": "Chemotactic Movement",
+    "desc": "Moving up a concentration gradient beats waiting for sugar to arrive."
+  },
+  "n.osmoadapt": {
+    "name": "Osmotic Adaptation",
+    "desc": "Adjust internal solutes so a saltier world does not instantly dehydrate the cell."
+  },
+  "n.cyst": {
+    "name": "Resting Cyst",
+    "desc": "Seal itself up and wait, at the price of not growing during that time."
+  },
+  "n.adhesion": {
+    "name": "Adhesive Proteins",
+    "desc": "Surface proteins let cells grip one another, turning individuals into material."
+  },
+  "n.ecm": {
+    "name": "Extracellular Matrix",
+    "desc": "Cells secrete collagen-like material outside, building the house before moving in."
+  },
+  "n.labor": {
+    "name": "Division of Labor",
+    "desc": "One genome expresses differently in different places, at the cost of losing independence."
+  },
+  "n.germline": {
+    "name": "Germline Segregation",
+    "desc": "Set aside the cells that can be inherited, freeing the rest of the body to be spent."
+  },
+  "n.polarity": {
+    "name": "Body Polarity",
+    "desc": "Front and back become different for the first time, so position starts to matter."
+  },
+  "n.gap_junction": {
+    "name": "Gap Junctions",
+    "desc": "Small doors between neighbors let ions and sugars bypass the outside environment."
+  },
+  "n.collective": {
+    "name": "Collective Movement",
+    "desc": "Phase offsets between cilia make a whole sheet ripple; no individual moves, yet the whole does."
+  },
+  "n.apoptosis": {
+    "name": "Programmed Cell Death",
+    "desc": "Cells that should go dismantle themselves on schedule, leaving a shape rather than debris."
+  },
+  "n.dev_program": {
+    "name": "Developmental Program",
+    "desc": "A set of gene switches timed to a clock grows different organs from the same material."
+  },
+  "n.radial": {
+    "name": "Radial Symmetry",
+    "desc": "Rotating around one axis changes little, suiting a life fixed in place."
+  },
+  "n.epithelium": {
+    "name": "Epithelial Layer",
+    "desc": "Cells form a sheet with a top and bottom, drawing a clear line between inside and out."
+  },
+  "n.mesoderm": {
+    "name": "Three Germ Layers",
+    "desc": "Adding a layer between inside and outside gives muscle and bone a place to come from."
+  },
+  "n.gut": {
+    "name": "Digestive Cavity",
+    "desc": "Digestion moves inside the body, one opening in and one out, several times more efficient."
+  },
+  "n.nerve_net": {
+    "name": "Nerve Net",
+    "desc": "Stimulated cells pass signals to neighbors, so responses are no longer local to the touch."
+  },
+  "n.myocyte": {
+    "name": "Muscle Cells",
+    "desc": "Cells that actively shorten free movement from currents and cilia."
+  },
+  "n.circulation": {
+    "name": "Circulatory System",
+    "desc": "Once the body grows large, diffusion fails and a transport system becomes necessary."
+  },
+  "n.gonad": {
+    "name": "Reproductive Gonad",
+    "desc": "Gather germ cells together so gametes can be released in large numbers at once."
+  },
+  "n.larva": {
+    "name": "Larval Stage",
+    "desc": "Larva and adult look wholly different, letting one life cycle feed on two kinds of food."
+  },
+  "n.settlement": {
+    "name": "Larval Settlement",
+    "desc": "A drifting larva fixes to a surface, and location becomes destiny."
+  },
+  "n.budding": {
+    "name": "Asexual Budding",
+    "desc": "A complete copy grows off the side, the least costly way to expand a clone."
+  },
+  "n.sexual": {
+    "name": "Sexual Reproduction",
+    "desc": "Two genomes combine, giving a broken copy a chance to be masked by a good one."
+  },
+  "n.meiosis": {
+    "name": "Meiotic Division",
+    "desc": "Only half the chromosomes go out, so fertilization can restore the original number."
+  },
+  "n.pairing": {
+    "name": "Homologous Pairing",
+    "desc": "Two matching chromosomes line up side by side so exchange can happen without error."
+  },
+  "n.recombination": {
+    "name": "Genetic Recombination",
+    "desc": "Parental fragments are spliced anew, making offspring more than an average of their parents."
+  },
+  "n.sex_diff": {
+    "name": "Sex Differentiation",
+    "desc": "Gamete sizes split into two extremes, and the heavier investor becomes the chooser."
+  },
+  "n.fertilization": {
+    "name": "Gamete Fertilization",
+    "desc": "Two gametes become one: membranes fuse first, nuclei later."
+  },
+  "n.embryo_polarity": {
+    "name": "Embryonic Polarity",
+    "desc": "Molecules already placed in the egg decide where the first cut falls."
+  },
+  "n.cleavage": {
+    "name": "Embryonic Cleavage",
+    "desc": "The zygote divides repeatedly without growing: numbers first, volume later."
+  },
+  "n.blastula": {
+    "name": "Hollow Blastula",
+    "desc": "Cells form a hollow sphere, creating the first space belonging to no single cell."
+  },
+  "n.gastrulation": {
+    "name": "Gastrulation Movement",
+    "desc": "Some cells fold inward, producing two layers and an opening all at once."
+  },
+  "n.coelom": {
+    "name": "Body Cavity",
+    "desc": "A space between gut and body wall lets organs move and grow independently."
+  },
+  "n.segmentation": {
+    "name": "Body Segmentation",
+    "desc": "The body repeats front to back, so damage to one section need not bring down the whole."
+  },
+  "n.cephalization": {
+    "name": "Cephalization of Senses",
+    "desc": "Sense organs gather at the front, so decisions get made where things happen."
+  },
+  "n.sensory_cell": {
+    "name": "Sensory Cells",
+    "desc": "External changes are translated into electrical signals, and the environment is finally read."
+  },
+  "n.chemoreception": {
+    "name": "Chemical Sensing",
+    "desc": "Telling what is dissolved in water is like seeing the path in the dark."
+  },
+  "n.photoreception": {
+    "name": "Light Sensing",
+    "desc": "One pigment changes shape when it absorbs light, turning brightness into a measurable quantity."
+  },
+  "n.gravireception": {
+    "name": "Gravity Sensing",
+    "desc": "Calcium carbonate grains weigh on hair cells, telling which way is down."
+  },
+  "n.motor_coord": {
+    "name": "Motor Coordination",
+    "desc": "A few fast pathways appear in the nerve net, giving movements a sequence."
+  },
+  "n.allorecognition": {
+    "name": "Self Recognition",
+    "desc": "Telling self from other draws the line between fusion and rejection."
+  },
+  "n.skeleton": {
+    "name": "Support Structures",
+    "desc": "A calcium or collagen skeleton frees the body from relying on water pressure for shape."
+  },
+  "n.colony_size": {
+    "name": "Colony Size",
+    "desc": "Division of labor pays off past one threshold and collapses past another as transport lags."
+  },
+  "n.diffusion_limit": {
+    "name": "Diffusion Limit",
+    "desc": "Beyond a certain thickness the core gets no oxygen, and body size hits a physical wall."
+  },
+  "n.body_plan": {
+    "name": "Body Plan",
+    "desc": "The layout fixed early in development sets the coordinates for every organ that follows."
+  },
+  "n.pattern": {
+    "name": "Pattern Formation",
+    "desc": "Concentration gradients act as coordinates; cells read their position to learn what to become."
+  },
+  "n.induction": {
+    "name": "Tissue Induction",
+    "desc": "One patch of tissue changes the fate of its neighbor, and organs begin to notify each other."
+  },
+  "n.morphogen": {
+    "name": "Morphogen Gradient",
+    "desc": "A diffusible molecule whose concentration difference is itself positional information."
+  },
+  "n.asexual_switch": {
+    "name": "Asexual Switch",
+    "desc": "Good times mean clonal expansion, bad times mean sex; the two strategies take turns."
+  },
+  "n.death_wave": {
+    "name": "Death Wave",
+    "desc": "Surplus cells are cleared on a fixed beat, sculpting shape by subtraction rather than addition."
+  },
+  "n.gill": {
+    "name": "Gill Slits",
+    "desc": "Water is drawn in and expelled, one flow solving both breathing and filter feeding."
+  },
+  "n.notochord": {
+    "name": "Flexible Notochord",
+    "desc": "An elastic rod runs along the back, so muscles bend the body instead of shortening it."
+  },
+  "n.myomere": {
+    "name": "Segmental Muscles",
+    "desc": "Muscles divide into angled blocks, passing a wave of bending down the body."
+  },
+  "n.neural_tube": {
+    "name": "Neural Tube",
+    "desc": "Dorsal ectoderm rolls into a tube, giving the central nervous system a fixed place."
+  },
+  "n.dorsal_fin": {
+    "name": "Dorsal Fin",
+    "desc": "An upright fin resists rolling, turning thrashing into a controlled straight swim."
+  },
+  "n.jaw": {
+    "name": "Biting Jaw",
+    "desc": "The first gill arch becomes a biting structure, so feeding shifts from suction to cutting."
+  },
+  "n.tooth": {
+    "name": "Hard Teeth",
+    "desc": "A surface of hardest apatite keeps replacing itself as it wears down."
+  },
+  "n.scale": {
+    "name": "Overlapping Scales",
+    "desc": "Overlapping plates fend off predators without adding much drag."
+  },
+  "n.lateral_line": {
+    "name": "Lateral Line",
+    "desc": "Mechanoreceptors along the flank read the shape of disturbed water."
+  },
+  "n.inner_ear": {
+    "name": "Inner Ear",
+    "desc": "Three semicircular canals measure angular acceleration, giving balance its first organ."
+  },
+  "n.swim_bladder": {
+    "name": "Swim Bladder",
+    "desc": "An adjustable gas sac holds the body at any depth without constant swimming."
+  },
+  "n.two_heart": {
+    "name": "Two-Chambered Heart",
+    "desc": "One loop per circuit is inefficient but enough to supply oxygen."
+  },
+  "n.closed_circ": {
+    "name": "Closed Circulation",
+    "desc": "Blood stays inside vessels, raising pressure and making distribution more precise."
+  },
+  "n.kidney": {
+    "name": "Osmoregulatory Kidney",
+    "desc": "It dumps excess water or salt as needed, so internal concentration stops tracking the environment."
+  },
+  "n.gill_raker": {
+    "name": "Gill Rakers",
+    "desc": "Particles are strained from water, letting filter feeders eat things smaller than their mouths."
+  },
+  "n.filter_feed": {
+    "name": "Filter Feeding",
+    "desc": "No chasing needed: water volume is traded for food volume."
+  },
+  "n.predation": {
+    "name": "Predatory Feeding",
+    "desc": "Treating others as energy packages starts an escalating arms race."
+  },
+  "n.lens": {
+    "name": "Eye Lens",
+    "desc": "An adjustable transparent sphere finally focuses light into a true image."
+  },
+  "n.cone": {
+    "name": "Cone Cells",
+    "desc": "Several cells tuned to different wavelengths turn color from a physical quantity into a sensation."
+  },
+  "n.chromatophore": {
+    "name": "Pigment Cells",
+    "desc": "Muscles shift pigment granules, letting the skin change color in an instant."
+  },
+  "n.countershading": {
+    "name": "Countershading Pattern",
+    "desc": "Dark back, pale belly: from above or below, the body blends with background brightness."
+  },
+  "n.schooling": {
+    "name": "Fish Schooling",
+    "desc": "A neighbor's motion is the signal, so the whole school turns with almost no delay."
+  },
+  "n.migration": {
+    "name": "Seasonal Migration",
+    "desc": "Remember the direction and leave on time to connect the resources of two waters."
+  },
+  "n.cartilage": {
+    "name": "Flexible Cartilage",
+    "desc": "Light, elastic, and ever-growing, it was the main skeleton of early vertebrates."
+  },
+  "n.bone": {
+    "name": "Bony Skeleton",
+    "desc": "Minerals deposited in collagen raise strength by an order of magnitude, at a metabolic cost."
+  },
+  "n.vertebra": {
+    "name": "Vertebral Column",
+    "desc": "Replacing the notochord with linked bony segments gives bending a hinge."
+  },
+  "n.caudal_fin": {
+    "name": "Caudal Fin",
+    "desc": "The source of thrust; its shape decides between bursts and steady cruising."
+  },
+  "n.electroreception": {
+    "name": "Electric Sensing",
+    "desc": "Reading faint fields left by muscle contraction works even in murky water."
+  },
+  "n.olfaction": {
+    "name": "Scent Detection",
+    "desc": "Water molecules touch receptors directly, and the gradient itself points the way."
+  },
+  "n.spawning": {
+    "name": "Spawning Ground",
+    "desc": "Gametes released together at one time and place greatly raise the odds of meeting."
+  },
+  "n.egg_number": {
+    "name": "Egg Number Strategy",
+    "desc": "Thousands of eggs at once hedge against the odds of being eaten."
+  },
+  "n.larval_dispersal": {
+    "name": "Larval Dispersal",
+    "desc": "Larvae drift away with the current, spreading the population's risk across many seas."
+  },
+  "n.symbiosis": {
+    "name": "Symbiotic Exchange",
+    "desc": "Two species trade surplus goods and occupy a niche neither could hold alone."
+  },
+  "n.shell": {
+    "name": "Protective Shell",
+    "desc": "Calcium carbonate laid down outside turns defense from behavior into structure."
+  },
+  "n.brachiopod": {
+    "name": "Brachiopod Shell",
+    "desc": "Two valves plus one feeding arm raise both filtering efficiency and protection."
+  },
+  "n.pentaradial": {
+    "name": "Pentaradial Symmetry",
+    "desc": "Adults grow in fivefold symmetry, unlike the bilateral larvae they came from."
+  },
+  "n.water_vascular": {
+    "name": "Water Vascular System",
+    "desc": "Seawater itself serves as hydraulic fluid; tube feet both move and grip."
+  },
+  "n.regeneration": {
+    "name": "Tissue Regeneration",
+    "desc": "Lost parts grow back, at the cost of keeping the structure relatively simple."
+  },
+  "n.benthos": {
+    "name": "Benthic Life",
+    "desc": "Living on the seafloor, feeding on what sinks: little energy, but steady."
+  },
+  "n.reef_build": {
+    "name": "Reef Building",
+    "desc": "Skeleton piles up layer by layer until it becomes terrain that redirects the current."
+  },
+  "n.gas_exchange": {
+    "name": "Gas Exchange",
+    "desc": "Water and blood flow opposite sides of a thin membrane, pushing efficiency near its limit."
+  },
+  "n.buoyancy": {
+    "name": "Buoyancy Control",
+    "desc": "Adjust gas or lipid to hover at a layer without burning energy to stay there."
+  },
+  "n.sense_integrate": {
+    "name": "Sensory Integration",
+    "desc": "Signals from several senses meet in one place and are weighted by reliability when they conflict."
+  },
+  "n.predator_prey": {
+    "name": "Predator and Prey",
+    "desc": "When one side gets faster the other must follow, and the loop becomes a lasting fixture."
+  },
+  "n.camouflage": {
+    "name": "Natural Camouflage",
+    "desc": "Shape and color hug the background, directly lowering the chance of being found."
+  },
+  "n.shoal_decision": {
+    "name": "School Decision",
+    "desc": "Each fish follows only its nearest neighbors, yet the school picks one side at a fork."
+  },
+  "n.cuticle": {
+    "name": "Waxy Cuticle",
+    "desc": "A water-tight wax layer lets the body stay out of water for the first time."
+  },
+  "n.lung": {
+    "name": "Simple Lung",
+    "desc": "The gill chamber becomes an inward sac, so air no longer needs a film of water to exchange."
+  }
+}

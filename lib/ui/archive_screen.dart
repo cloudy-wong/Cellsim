@@ -14,6 +14,7 @@ library;
 import 'package:material_ui/material_ui.dart' hide Curves;
 import 'package:sim_core/sim_core.dart';
 
+import '../l10n/l10n.dart';
 import '../painting/cell_portrait.dart';
 import '../theme/tokens.dart';
 
@@ -106,16 +107,16 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
             onPressed: () => Navigator.of(context).maybePop(),
             icon: Icon(Icons.arrow_back, size: 20, color: t.textSecondary),
           ),
-          Text('未观测档案', style: t.styles['title']!.copyWith(color: t.textPrimary)),
+          Text(tr('未观测档案'), style: t.styles['title']!.copyWith(color: t.textPrimary)),
           const SizedBox(width: 12),
           Text(
-            '已观测 $seen / $total',
+            '${tr('已观测')} $seen / $total',
             style: t.numeric(t.styles['label']!).copyWith(color: t.textSecondary),
           ),
           const Spacer(),
           // 窄屏放不下这句提示，直接隐藏（U2 不许挤压换行）
           if (MediaQuery.sizeOf(context).width >= 620)
-            Text('只有形状与前置，观测后才会显色',
+            Text(tr('只有形状与前置，观测后才会显色'),
                 style: t.styles['label']!.copyWith(color: t.textDisabled)),
         ],
       ),
@@ -125,7 +126,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
   Widget _emptyState() {
     return Center(
       child: Text(
-        '全部内容都已观测 —— 这个档案页可以空着了',
+        tr('全部内容都已观测 —— 这个档案页可以空着了'),
         style: t.styles['body']!.copyWith(color: t.textDisabled),
       ),
     );
@@ -173,7 +174,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
             margin: const EdgeInsets.only(right: 8),
           ),
           Text(
-            '第 $era 时代 · ${e?.name ?? ''}',
+            '${tr('第 ')}$era${tr(' 时代')} · ${e?.name ?? ''}',
             style: t.styles['label']!.copyWith(
                   color: t.accentOf(era),
                   fontWeight: FontWeight.w600,
@@ -181,7 +182,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
           ),
           const SizedBox(width: 8),
           Text(
-            open ? '未观测 $lockedCount' : '未开启',
+            open ? '${tr('未观测')} $lockedCount' : tr('未开启'),
             style: t.numeric(t.styles['label']!).copyWith(
                   color: open ? t.textSecondary : t.textDisabled,
                 ),
@@ -199,13 +200,13 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
 
     String status;
     if (!eraOpen) {
-      status = '第 ${n.era} 时代';
+      status = '${tr('第 ')}${n.era}${tr(' 时代')}';
     } else if (!ready) {
-      status = '前置未达成';
+      status = tr('前置未达成');
     } else if (gap <= 0) {
-      status = '可观测';
+      status = tr('可观测');
     } else {
-      status = '差 ${formatNumber(gap)}';
+      status = '${tr('差')} ${formatNumber(gap)}';
     }
 
     return InkWell(
@@ -269,7 +270,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
             Text(
               status,
               style: t.numeric(t.styles['label']!).copyWith(
-                    color: status == '可观测' ? t.positive : t.textSecondary,
+                    color: status == tr('可观测') ? t.positive : t.textSecondary,
                   ),
             ),
             // 买得起就直接在这里点，不必再进弹窗 —— 玩家反馈"这里也没解锁按钮"
@@ -287,7 +288,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                     ),
                   ),
                   child: Text(
-                    '解锁',
+                    tr('解锁'),
                     style: t.styles['label']!.copyWith(
                           color: t.protoplasm,
                           fontWeight: FontWeight.w600,
@@ -309,7 +310,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
     setState(() {});
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
       SnackBar(
-        content: Text('已观测：$name', style: t.styles['body']!),
+        content: Text('${tr('已观测')}：$name', style: t.styles['body']!),
         duration: const Duration(milliseconds: 1600),
         behavior: SnackBarBehavior.floating,
         backgroundColor: t.surfaceAlt,
@@ -318,11 +319,11 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
   }
 
   String _requiresLabel(Node n) {
-    if (n.requires.isEmpty) return '无前置';
+    if (n.requires.isEmpty) return tr('无前置');
     final List<String> names = <String>[
       for (final String id in n.requires) content.node(id)?.name ?? id,
     ];
-    return '需先观测：${names.join(' · ')}';
+    return '${tr('需先观测')}：${names.join(' · ')}';
   }
 
   void _showDetail(BuildContext context, Node n) {
@@ -353,7 +354,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
               ),
               const SizedBox(height: 10),
               Text(
-                n.era <= engine.save.eraIndex ? n.desc : '尚未观测到这一时代。',
+                n.era <= engine.save.eraIndex ? n.desc : tr('尚未观测到这一时代。'),
                 style: t.styles['body']!.copyWith(color: t.textSecondary),
               ),
               const SizedBox(height: 10),
@@ -361,7 +362,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                   style: t.styles['label']!.copyWith(color: t.textDisabled)),
               const SizedBox(height: 6),
               Text(
-                '成本 ${formatNumber(n.cost)} ${n.line == ContentLine.symbol ? 'σ' : 'φ'}',
+                '${tr('成本')} ${formatNumber(n.cost)} ${n.line == ContentLine.symbol ? 'σ' : 'φ'}',
                 style: t.numeric(t.styles['label']!)
                     .copyWith(color: t.textSecondary),
               ),
@@ -388,7 +389,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                           ),
                         ),
                         child: Text(
-                          '解锁 · ${formatNumber(n.cost)}'
+                          '${tr('解锁')} · ${formatNumber(n.cost)}'
                           '${n.line == ContentLine.symbol ? 'σ' : 'φ'}',
                           style: t.styles['label']!.copyWith(
                                 color: t.protoplasm,
@@ -404,7 +405,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
                     child: TextButton(
                       onPressed: () => Navigator.of(ctx).pop(),
                       child: Text(
-                        '知道了',
+                        tr('知道了'),
                         style: t.styles['label']!
                             .copyWith(color: t.textSecondary),
                       ),

@@ -24,6 +24,7 @@ import '../painting/effect_shaders.dart';
 import '../persistence/save_store.dart';
 import '../theme/tokens.dart';
 import '../data/logs.dart';
+import '../l10n/l10n.dart';
 import 'achievements_screen.dart';
 import 'intro_screen.dart';
 import 'logs_screen.dart';
@@ -51,6 +52,7 @@ class SimScreen extends StatefulWidget {
     this.activeSlot = 1,
     this.onViewportSample,
     this.autoOpenSettings = false,
+    this.onLocaleChanged,
   });
 
   final ContentBundle content;
@@ -71,6 +73,9 @@ class SimScreen extends StatefulWidget {
   /// 取证专用：启动后自动打开设置面板（`SHOT_SCREEN=settings`），
   /// 生产路径恒为 false。用来证明桌面断点下存档入口真的可见可点。
   final bool autoOpenSettings;
+
+  /// 语言切换回调：由 App 层重载文案包与内容包并整树重建。
+  final ValueChanged<String>? onLocaleChanged;
 
   /// 取证专用：启动后自动进入物种详情屏（`SHOT_SCREEN=species`）。
   /// 空串 = 用视口里第一个图元；指定 id 则打开该物种。生产路径恒为 null。
@@ -894,12 +899,12 @@ class _SimScreenState extends State<SimScreen>
     if (best == null) return null;
     final double rate = _engine.rateOf(best.line);
     if (rate <= 0) {
-      return '还差 ${formatNumber(bestGap)}，但当前产出速率为 0：'
-          '先点击视野收割原生质。';
+      return '${tr('还差 ')}${formatNumber(bestGap)}${tr('，但当前产出速率为 0：')}'
+          '${tr('先点击视野收割原生质。')}';
     }
     final String eta = formatDuration(bestGap / rate);
-    return '还差 ${formatNumber(bestGap)} 才能买「${best.name}」；'
-        '按当前速率约 $eta 后可购买。';
+    return '${tr('还差 ')}${formatNumber(bestGap)}${tr(' 才能买「')}${best.name}${tr('」；')}'
+        '${tr('按当前速率约 ')}$eta${tr(' 后可购买。')}';
   }
 
   /// 「最近增加的物质」= 存档里最近购买/解锁的物种（按 generatorCounts 的
@@ -1124,7 +1129,7 @@ class _SimScreenState extends State<SimScreen>
       if (r.crit) _ripples.add(_Ripple(local, _time));
     }
     final String text = r.crit
-        ? '暴击 +${formatNumber(r.amount)}'
+        ? '${tr('暴击 +')}${formatNumber(r.amount)}'
         : '+${formatNumber(r.amount)}';
     _floats.add(
       _FloatText(
@@ -1181,7 +1186,7 @@ class _SimScreenState extends State<SimScreen>
     final int want = count < 0 ? _engine.maxAffordableGenerator(g) : count;
     if (want <= 0) {
       _toast(
-        count < 0 ? '余额不足，一个都买不起' : '余额不足',
+        count < 0 ? tr('余额不足，一个都买不起') : tr('余额不足'),
         t.warning,
       );
       return;
@@ -1446,7 +1451,7 @@ class _SimScreenState extends State<SimScreen>
                 child: Row(
                   children: <Widget>[
                     Text(
-                      '可解锁 ',
+                      tr('可解锁 '),
                       style: t.styles['label']!.copyWith(color: t.textDisabled),
                     ),
                     Expanded(
@@ -1464,7 +1469,7 @@ class _SimScreenState extends State<SimScreen>
                       affordable
                           ? '· ${formatNumber(n.cost)}'
                                 '${n.line == ContentLine.symbol ? 'σ' : 'φ'} →'
-                          : '· 还差 ${formatNumber(n.cost - _engine.balanceOf(n.line))}',
+                          : '· ${tr('还差 ')}${formatNumber(n.cost - _engine.balanceOf(n.line))}',
                       maxLines: 1,
                       style: t
                           .numeric(t.styles['label']!)
@@ -1489,15 +1494,15 @@ class _SimScreenState extends State<SimScreen>
               onTap: affordable
                   ? () => _unlockNode(n)
                   : () => _toast(
-                      '还差 ${formatNumber(n.cost - _engine.balanceOf(n.line))}'
-                      '${n.line == ContentLine.symbol ? 'σ' : 'φ'}，'
-                      '先攒一会儿再解锁 ${n.name}',
+                      '${tr('还差 ')}${formatNumber(n.cost - _engine.balanceOf(n.line))}'
+                      '${n.line == ContentLine.symbol ? 'σ' : 'φ'}${tr('，')}'
+                      '${tr('先攒一会儿再解锁 ')}${n.name}',
                       t.warning,
                     ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Text(
-                  '解锁',
+                  tr('解锁'),
                   textAlign: TextAlign.center,
                   style: t.styles['label']!.copyWith(
                     color: affordable ? t.protoplasm : t.textDisabled,
@@ -1517,7 +1522,7 @@ class _SimScreenState extends State<SimScreen>
     if (!_engine.unlockNode(n)) {
       // v1.13.8：以前失败是**静默 return**，玩家点了没反应只会以为按钮坏了。
       _toast(
-        '余额不足，还差 ${formatNumber(n.cost - _engine.balanceOf(n.line))}',
+        '${tr('余额不足，还差 ')}${formatNumber(n.cost - _engine.balanceOf(n.line))}',
         t.warning,
       );
       return;
@@ -1531,7 +1536,7 @@ class _SimScreenState extends State<SimScreen>
       _floats.add(
         _FloatText(
           Offset(size.width / 2, size.height * 0.42),
-          '已解锁 ${n.name} · 返还 +${formatNumber(_engine.lastUnlockReward)}'
+          '${tr('已解锁 ')}${n.name}${tr(' · 返还 +')}${formatNumber(_engine.lastUnlockReward)}'
           '${sym ? 'σ' : 'φ'}',
           t.currency(isSymbol: sym, colorblind: _cb),
           _time,
@@ -1558,16 +1563,16 @@ class _SimScreenState extends State<SimScreen>
         context: context,
         builder: (BuildContext ctx) => AlertDialog(
           backgroundColor: t.surface,
-          title: Text('本时代节点已集齐', style: t.styles['title']),
+          title: Text(tr('本时代节点已集齐'), style: t.styles['title']),
           content: Text(
-            '第 $era 时代的节点全部点亮了。推进到第 ${era + 1} 时代「${next.name}」后，'
-            '新一代物种才会出现在培养皿与采购清单里。',
+            '${tr('第 ')}$era${tr(' 时代的节点全部点亮了。推进到第 ')}${era + 1}${tr(' 时代「')}${next.name}${tr('」后，')}'
+            '${tr('新一代物种才会出现在培养皿与采购清单里。')}',
             style: t.styles['body']!.copyWith(color: t.textSecondary),
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
-              child: Text('再看看', style: t.styles['label']),
+              child: Text(tr('再看看'), style: t.styles['label']),
             ),
             TextButton(
               onPressed: () {
@@ -1575,7 +1580,7 @@ class _SimScreenState extends State<SimScreen>
                 _advanceEra();
               },
               child: Text(
-                '推进到第 ${era + 1} 时代 →',
+                '${tr('推进到第 ')}${era + 1}${tr(' 时代 →')}',
                 style: t.styles['label']!.copyWith(
                   color: t.accentOf(era + 1),
                   fontWeight: FontWeight.w700,
@@ -1607,7 +1612,7 @@ class _SimScreenState extends State<SimScreen>
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         _resource(
-          label: '原生质',
+          label: tr('原生质'),
           value: formatNumber(_engine.save.protoplasm),
           rate: formatRate(_engine.bioRatePerSecond),
           color: t.currency(isSymbol: false, colorblind: _cb),
@@ -1616,7 +1621,7 @@ class _SimScreenState extends State<SimScreen>
         if (_engine.symbolUnlocked) ...<Widget>[
           const SizedBox(width: 20),
           _resource(
-            label: '符号',
+            label: tr('符号'),
             value: formatNumber(_engine.save.symbol),
             rate: formatRate(_engine.symbolRatePerSecond),
             color: t.currency(isSymbol: true, colorblind: _cb),
@@ -1644,7 +1649,7 @@ class _SimScreenState extends State<SimScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    '时代 ${era.index} / ${widget.content.eras.length}',
+                    '${tr('时代 ')}${era.index} / ${widget.content.eras.length}',
                     style: t
                         .numeric(t.styles['label']!)
                         .copyWith(color: t.textSecondary),
@@ -1675,7 +1680,7 @@ class _SimScreenState extends State<SimScreen>
                     size: 20,
                     color: t.textSecondary,
                   ),
-                  tooltip: '设置',
+                  tooltip: tr('设置'),
                 ),
               ],
             ],
@@ -1684,14 +1689,14 @@ class _SimScreenState extends State<SimScreen>
           Row(
             children: <Widget>[
               Text(
-                '本时代节点 $doneNodes / $totalNodes',
+                '${tr('本时代节点 ')}$doneNodes / $totalNodes',
                 style: t.styles['label']!.copyWith(color: t.textSecondary),
               ),
               if (_engine.synergyPairs > 0) ...<Widget>[
                 const SizedBox(width: 10),
                 Text(
-                  '协同 ×${_engine.synergyMultiplier.toStringAsFixed(2)}'
-                  '（${_engine.synergyPairs} 对）',
+                  '${tr('协同 ×')}${_engine.synergyMultiplier.toStringAsFixed(2)}'
+                  '${tr('（')}${_engine.synergyPairs}${tr(' 对）')}',
                   style: t
                       .numeric(t.styles['label']!)
                       .copyWith(color: t.symbol, fontWeight: FontWeight.w600),
@@ -1757,7 +1762,7 @@ class _SimScreenState extends State<SimScreen>
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(10, 4, 6, 4),
                 child: Text(
-                  '可解锁 ${n.name} · ${formatNumber(n.cost)} $glyph · 进谱系 →',
+                  '${tr('可解锁 ')}${n.name} · ${formatNumber(n.cost)} $glyph · ${tr('进谱系 →')}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: t.styles['label']!.copyWith(
@@ -1778,7 +1783,7 @@ class _SimScreenState extends State<SimScreen>
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Text(
-                '解锁',
+                tr('解锁'),
                 style: t.styles['label']!.copyWith(
                   color: t.protoplasm,
                   fontWeight: FontWeight.w600,
@@ -1798,7 +1803,7 @@ class _SimScreenState extends State<SimScreen>
     final bool isLast = eraIndex >= widget.content.eras.last.index;
     if (isLast) {
       return Text(
-        '已到最后一页',
+        tr('已到最后一页'),
         style: t.styles['label']!.copyWith(color: t.textDisabled),
       );
     }
@@ -1826,7 +1831,7 @@ class _SimScreenState extends State<SimScreen>
           ),
         ),
         child: Text(
-          '推进 →',
+          tr('推进 →'),
           style: t.styles['label']!.copyWith(
             color: accent,
             fontWeight: FontWeight.w600,
@@ -1844,7 +1849,7 @@ class _SimScreenState extends State<SimScreen>
     if (!mounted) return;
     setState(() {});
     final String name = widget.content.eraByIndex[next]?.name ?? '';
-    _toast('进入第 $next 时代 · $name', t.accentOf(next));
+    _toast('${tr('进入第 ')}$next${tr(' 时代 · ')}$name', t.accentOf(next));
     // v1.13.10：时代推进是「重大变更」，BGM 换到新时代的曲目（交叉淡入淡出）。
     Bgm.syncToEra(next, enabled: _engine.save.soundEnabled);
     // 跨时代比解锁单个节点更重要，给同一套确认音（复用一条音源，不额外打包音频）。
@@ -1916,7 +1921,7 @@ class _SimScreenState extends State<SimScreen>
         _floats.add(
           _FloatText(
             local,
-            '放入培养皿',
+            tr('放入培养皿'),
             t.currency(isSymbol: false, colorblind: _cb),
             _time,
           ),
@@ -2067,7 +2072,7 @@ class _SimScreenState extends State<SimScreen>
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           Text(
-            '连击 ',
+            tr('连击 '),
             style: t.styles['label']!.copyWith(color: t.textDisabled),
           ),
           Text(
@@ -2078,7 +2083,7 @@ class _SimScreenState extends State<SimScreen>
           ),
           const SizedBox(width: 8),
           Text(
-            '点击 ${mult.toStringAsFixed(2)}×',
+            '${tr('点击 ')}${mult.toStringAsFixed(2)}×',
             style: t
                 .numeric(t.styles['label']!)
                 .copyWith(color: t.textSecondary),
@@ -2092,7 +2097,7 @@ class _SimScreenState extends State<SimScreen>
   void _showSlotManager(BuildContext ctx) {
     final SaveStore? root = widget.rootStore;
     if (root == null) {
-      _toast('本次会话没有可用的存档通道', t.warning);
+      _toast(tr('本次会话没有可用的存档通道'), t.warning);
       return;
     }
     showDialog<void>(
@@ -2103,7 +2108,7 @@ class _SimScreenState extends State<SimScreen>
           if (slots.isEmpty) slots = <int>[widget.activeSlot];
           final int active = widget.activeSlot;
           return AlertDialog(
-            title: Text('存档管理', style: t.styles['title']),
+            title: Text(tr('存档管理'), style: t.styles['title']),
             content: SizedBox(
               width: 300,
               child: Column(
@@ -2112,8 +2117,8 @@ class _SimScreenState extends State<SimScreen>
                   final SaveStore s = SaveStore.forSlot(root, slot);
                   final LoadResult r = s.load();
                   final String era = r.save != null
-                      ? '第 ${r.save!.eraIndex} 时代 · ${formatNumber(r.save!.protoplasm)} 原生质'
-                      : '空存档';
+                      ? '${tr('第 ')}${r.save!.eraIndex}${tr(' 时代 · ')}${formatNumber(r.save!.protoplasm)}${tr(' 原生质')}'
+                      : tr('空存档');
                   return ListTile(
                     dense: true,
                     leading: Icon(
@@ -2122,7 +2127,7 @@ class _SimScreenState extends State<SimScreen>
                           : Icons.radio_button_unchecked,
                       color: slot == active ? t.protoplasm : t.textDisabled,
                     ),
-                    title: Text('存档 $slot${slot == active ? '（当前）' : ''}'),
+                    title: Text('${tr('存档 ')}$slot${slot == active ? tr('（当前）') : ''}'),
                     subtitle: Text(era, style: t.styles['label']),
                     onTap: slot == active
                         ? null
@@ -2139,7 +2144,7 @@ class _SimScreenState extends State<SimScreen>
                             _spawnCritters();
                             _saveNow();
                             if (dctx.mounted) Navigator.of(dctx).pop();
-                            _toast('已切换到存档 $slot', t.positive);
+                            _toast('${tr('已切换到存档 ')}$slot', t.positive);
                           },
                     trailing: slots.length > 1 && slot != active
                         ? IconButton(
@@ -2152,7 +2157,7 @@ class _SimScreenState extends State<SimScreen>
                               final bool ok = SaveStore.deleteSlot(root, slot);
                               setDlg(() {});
                               _toast(
-                                ok ? '已删除存档 $slot' : '至少保留一个存档',
+                                ok ? '${tr('已删除存档 ')}$slot' : tr('至少保留一个存档'),
                                 ok ? t.positive : t.warning,
                               );
                             },
@@ -2165,7 +2170,7 @@ class _SimScreenState extends State<SimScreen>
             actions: <Widget>[
               TextButton.icon(
                 icon: const Icon(Icons.add),
-                label: const Text('新建存档'),
+                label: Text(tr('新建存档')),
                 onPressed: () {
                   widget.store?.save(_engine.save);
                   final int next = SaveStore.createSlot(root);
@@ -2175,12 +2180,12 @@ class _SimScreenState extends State<SimScreen>
                   _spawnCritters();
                   _saveNow();
                   if (dctx.mounted) Navigator.of(dctx).pop();
-                  _toast('已新建并切换到存档 $next', t.positive);
+                  _toast('${tr('已新建并切换到存档 ')}$next', t.positive);
                 },
               ),
               TextButton(
                 onPressed: () => Navigator.of(dctx).pop(),
-                child: const Text('关闭'),
+                child: Text(tr('关闭')),
               ),
             ],
           );
@@ -2221,7 +2226,7 @@ class _SimScreenState extends State<SimScreen>
             Icon(Icons.speed, size: 13, color: t.textSecondary),
             const SizedBox(width: 4),
             Text(
-              '速度 $label',
+              '${tr('速度 ')}$label',
               style: t
                   .numeric(t.styles['label']!)
                   .copyWith(color: t.textSecondary),
@@ -2245,7 +2250,7 @@ class _SimScreenState extends State<SimScreen>
           borderRadius: BorderRadius.circular(4),
         ),
         child: Text(
-          '${(_viewScale * 100).round()}% · 复位',
+          '${(_viewScale * 100).round()}% · ${tr('复位')}',
           style: t.numeric(t.styles['label']!).copyWith(color: t.textSecondary),
         ),
       ),
@@ -2273,7 +2278,7 @@ class _SimScreenState extends State<SimScreen>
           style: style,
           onPressed: _showFocusSearch,
           child: Text(
-            '搜索聚焦',
+            tr('搜索聚焦'),
             style: t.styles['label']!.copyWith(
               color: t.accentOf(_engine.save.eraIndex),
             ),
@@ -2292,7 +2297,7 @@ class _SimScreenState extends State<SimScreen>
         builder: (BuildContext ctx, StateSetter setDlg) {
           final List<Generator> results = _searchGenerators(controller.text);
           return AlertDialog(
-            title: Text('搜索并聚焦产物', style: t.styles['title']),
+            title: Text(tr('搜索并聚焦产物'), style: t.styles['title']),
             content: SizedBox(
               width: 320,
               child: Column(
@@ -2300,8 +2305,8 @@ class _SimScreenState extends State<SimScreen>
                 children: <Widget>[
                   TextField(
                     controller: controller,
-                    decoration: const InputDecoration(
-                      hintText: '输入名称或 id（支持模糊匹配）',
+                    decoration: InputDecoration(
+                      hintText: tr('输入名称或 id（支持模糊匹配）'),
                       prefixIcon: Icon(Icons.search),
                     ),
                     onChanged: (_) => setDlg(() {}),
@@ -2323,7 +2328,7 @@ class _SimScreenState extends State<SimScreen>
                                   onTap: () {
                                     Navigator.of(ctx).pop();
                                     if (!_focusCritter(g.id)) {
-                                      _toast('该产物尚未进入视野', t.warning);
+                                      _toast(tr('该产物尚未进入视野'), t.warning);
                                     }
                                   },
                                 ),
@@ -2336,7 +2341,7 @@ class _SimScreenState extends State<SimScreen>
                     Padding(
                       padding: const EdgeInsets.all(12),
                       child: Text(
-                        '输入关键字，例如「囊泡」「fish」「g.seep」',
+                        tr('输入关键字，例如「囊泡」「fish」「g.seep」'),
                         style: t.styles['label']!.copyWith(
                           color: t.textSecondary,
                         ),
@@ -2348,7 +2353,7 @@ class _SimScreenState extends State<SimScreen>
             actions: <Widget>[
               TextButton(
                 onPressed: () => Navigator.of(ctx).pop(),
-                child: const Text('关闭'),
+                child: Text(tr('关闭')),
               ),
             ],
           );
@@ -2525,7 +2530,7 @@ class _SimScreenState extends State<SimScreen>
                   const SizedBox(height: 2),
                   Text(
                     '${formatRate(Curves.outputPerSecond(owned, g.baseOutput, _engine.globalMultiplier))}'
-                    ' · 单个 ${formatNumber(price1)}',
+                    ' · ${tr('单个 ')}${formatNumber(price1)}',
                     overflow: TextOverflow.ellipsis,
                     style: t
                         .numeric(t.styles['label']!)
@@ -2543,14 +2548,14 @@ class _SimScreenState extends State<SimScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text(
-                            '还需 ${formatNumber(price1 - balance)}',
+                            '${tr('还需 ')}${formatNumber(price1 - balance)}',
                             style: t
                                 .numeric(t.styles['label']!)
                                 .copyWith(color: t.warning),
                           ),
                           if (eta != null)
                             Text(
-                              '预计 $eta 后可购买',
+                              '${tr('预计 ')}$eta${tr(' 后可购买')}',
                               style: t
                                   .numeric(t.styles['label']!)
                                   .copyWith(color: t.warning),
@@ -2631,16 +2636,16 @@ class _SimScreenState extends State<SimScreen>
       ),
       child: Row(
         children: <Widget>[
-          _navItem(Icons.blur_on, '观测', true, null),
-          _navItem(Icons.account_tree_outlined, '谱系', false, _openTree),
+          _navItem(Icons.blur_on, tr('观测'), true, null),
+          _navItem(Icons.account_tree_outlined, tr('谱系'), false, _openTree),
           _navItem(
             Icons.workspace_premium_outlined,
-            '成就',
+            tr('成就'),
             false,
             _openAchievements,
           ),
-          _navItem(Icons.receipt_long_outlined, '日志', false, _openLogs),
-          _navItem(Icons.auto_awesome_outlined, '奇点', false, _openPrestige),
+          _navItem(Icons.receipt_long_outlined, tr('日志'), false, _openLogs),
+          _navItem(Icons.auto_awesome_outlined, tr('奇点'), false, _openPrestige),
         ],
       ),
     );
@@ -2687,23 +2692,23 @@ class _SimScreenState extends State<SimScreen>
       child: Column(
         children: <Widget>[
           const SizedBox(height: 16),
-          _railItem(Icons.blur_on, '观测', true),
-          _railItem(Icons.account_tree_outlined, '谱系', false, onTap: _openTree),
+          _railItem(Icons.blur_on, tr('观测'), true),
+          _railItem(Icons.account_tree_outlined, tr('谱系'), false, onTap: _openTree),
           _railItem(
             Icons.workspace_premium_outlined,
-            '成就',
+            tr('成就'),
             false,
             onTap: _openAchievements,
           ),
-          _railItem(Icons.receipt_long_outlined, '日志', false, onTap: _openLogs),
+          _railItem(Icons.receipt_long_outlined, tr('日志'), false, onTap: _openLogs),
           _railItem(
             Icons.auto_awesome_outlined,
-            '奇点',
+            tr('奇点'),
             false,
             onTap: _openPrestige,
           ),
           const Spacer(),
-          _railItem(Icons.settings_outlined, '设置', false, onTap: _openSettings),
+          _railItem(Icons.settings_outlined, tr('设置'), false, onTap: _openSettings),
           const SizedBox(height: 16),
         ],
       ),
@@ -2757,7 +2762,7 @@ class _SimScreenState extends State<SimScreen>
       child: g == null
           ? Center(
               child: Text(
-                '在右侧列表选择一个生成器',
+                tr('在右侧列表选择一个生成器'),
                 style: t.styles['body']!.copyWith(color: t.textDisabled),
               ),
             )
@@ -2794,8 +2799,8 @@ class _SimScreenState extends State<SimScreen>
                               const SizedBox(width: 8),
                               Text(
                                 g.line == ContentLine.bio
-                                    ? '生物线 · 原生质'
-                                    : '符号线 · 符号',
+                                    ? tr('生物线 · 原生质')
+                                    : tr('符号线 · 符号'),
                                 maxLines: 1,
                                 style: t.styles['label']!.copyWith(
                                   color: t.currency(
@@ -2820,19 +2825,19 @@ class _SimScreenState extends State<SimScreen>
                       ),
                     ),
                     const SizedBox(width: 12),
-                    _barStat('单价', formatNumber(_engine.generatorPrice(g, 1))),
+                    _barStat(tr('单价'), formatNumber(_engine.generatorPrice(g, 1))),
                     _barStat(
-                      '每个产出',
+                      tr('每个产出'),
                       formatRate(g.baseOutput * _engine.globalMultiplier),
                     ),
                     if (wide) ...<Widget>[
-                      _barStat('已购买', '×${_engine.save.countOf(g.id)}'),
+                      _barStat(tr('已购买'), '×${_engine.save.countOf(g.id)}'),
                       _barStat(
-                        '涨价',
-                        '${((g.costGrowth - 1) * 100).toStringAsFixed(0)}% / 个',
+                        tr('涨价'),
+                        '${((g.costGrowth - 1) * 100).toStringAsFixed(0)}% / ${tr('个')}',
                       ),
                       _barStat(
-                        '全局倍率',
+                        tr('全局倍率'),
                         '×${_engine.globalMultiplier.toStringAsFixed(2)}',
                       ),
                     ],
@@ -2903,7 +2908,7 @@ class _SimScreenState extends State<SimScreen>
         ),
         const SizedBox(height: 6),
         Text(
-          g.line == ContentLine.bio ? '生物线 · 原生质' : '符号线 · 符号',
+          g.line == ContentLine.bio ? tr('生物线 · 原生质') : tr('符号线 · 符号'),
           style: t.styles['label']!.copyWith(
             color: t.currency(
               isSymbol: g.line == ContentLine.symbol,
@@ -2920,11 +2925,11 @@ class _SimScreenState extends State<SimScreen>
           ),
         ),
         if (showSpacer) const Spacer() else const SizedBox(height: 16),
-        _kv('单价', formatNumber(_engine.generatorPrice(g, 1))),
-        _kv('每个产出', formatRate(g.baseOutput * _engine.globalMultiplier)),
-        _kv('已购买', '×${_engine.save.countOf(g.id)}'),
-        _kv('涨价', '${((g.costGrowth - 1) * 100).toStringAsFixed(0)}% / 个'),
-        _kv('全局倍率', '×${_engine.globalMultiplier.toStringAsFixed(2)}'),
+        _kv(tr('单价'), formatNumber(_engine.generatorPrice(g, 1))),
+        _kv(tr('每个产出'), formatRate(g.baseOutput * _engine.globalMultiplier)),
+        _kv(tr('已购买'), '×${_engine.save.countOf(g.id)}'),
+        _kv(tr('涨价'), '${((g.costGrowth - 1) * 100).toStringAsFixed(0)}% / ${tr('个')}'),
+        _kv(tr('全局倍率'), '×${_engine.globalMultiplier.toStringAsFixed(2)}'),
       ],
     );
   }
@@ -2955,8 +2960,8 @@ class _SimScreenState extends State<SimScreen>
         ? null
         : widget.content.generators.first;
     final String text = firstStep
-        ? '点击视野任意位置收割原生质'
-        : (first == null ? '在下方列表购买一个生成器' : '在下方购买「${first.name}」，让收割自动进行');
+        ? tr('点击视野任意位置收割原生质')
+        : (first == null ? tr('在下方列表购买一个生成器') : '${tr('在下方购买「')}${first.name}${tr('」，让收割自动进行')}');
 
     return Container(
       constraints: const BoxConstraints(maxWidth: 460),
@@ -2984,7 +2989,7 @@ class _SimScreenState extends State<SimScreen>
           TextButton(
             onPressed: _skipGuide,
             child: Text(
-              '跳过',
+              tr('跳过'),
               style: t.styles['label']!.copyWith(color: t.textSecondary),
             ),
           ),
@@ -3026,7 +3031,7 @@ class _SimScreenState extends State<SimScreen>
                       ),
                       const SizedBox(width: 12),
                       Text(
-                        '离线结算',
+                        tr('离线结算'),
                         style: t.styles['headline']!.copyWith(
                           color: t.textPrimary,
                         ),
@@ -3034,15 +3039,15 @@ class _SimScreenState extends State<SimScreen>
                     ],
                   ),
                   const SizedBox(height: 16),
-                  _kv('离开时长', formatDuration(off.elapsed.inSeconds)),
+                  _kv(tr('离开时长'), formatDuration(off.elapsed.inSeconds)),
                   _kv(
-                    '计入上限',
+                    tr('计入上限'),
                     '${formatDuration(off.cap.inSeconds)}'
-                        '${off.capped ? '（已封顶）' : ''}',
+                        '${off.capped ? tr('（已封顶）') : ''}',
                   ),
                   const Divider(height: 24),
                   Text(
-                    '+${formatNumber(off.protoplasm)} 原生质',
+                    '+${formatNumber(off.protoplasm)}${tr(' 原生质')}',
                     style: t
                         .numeric(t.styles['title']!)
                         .copyWith(
@@ -3051,7 +3056,7 @@ class _SimScreenState extends State<SimScreen>
                   ),
                   if (off.symbol > 0)
                     Text(
-                      '+${formatNumber(off.symbol)} 符号',
+                      '+${formatNumber(off.symbol)}${tr(' 符号')}',
                       style: t
                           .numeric(t.styles['title']!)
                           .copyWith(
@@ -3064,7 +3069,7 @@ class _SimScreenState extends State<SimScreen>
                     child: TextButton(
                       onPressed: () => Navigator.of(ctx).pop(),
                       child: Text(
-                        '继续观测',
+                        tr('继续观测'),
                         style: t.styles['title']!.copyWith(color: t.protoplasm),
                       ),
                     ),
@@ -3126,7 +3131,7 @@ class _SimScreenState extends State<SimScreen>
 
   Future<void> _openPrestige() async {
     if (!_engine.canPrestige) {
-      _toast('原生质不足 ${formatNumber(kCoreThreshold)}，暂时无法重置', t.warning);
+      _toast('${tr('原生质不足 ')}${formatNumber(kCoreThreshold)}${tr('，暂时无法重置')}', t.warning);
       return;
     }
     bool armed = false;
@@ -3181,7 +3186,7 @@ class _SimScreenState extends State<SimScreen>
                               ),
                               const SizedBox(width: 12),
                               Text(
-                                '奇点重置',
+                                tr('奇点重置'),
                                 style: t.styles['headline']!.copyWith(
                                   color: t.textPrimary,
                                 ),
@@ -3190,7 +3195,7 @@ class _SimScreenState extends State<SimScreen>
                           ),
                           const SizedBox(height: 18),
                           Text(
-                            '可结出晶核',
+                            tr('可结出晶核'),
                             style: t.styles['label']!.copyWith(
                               color: t.textSecondary,
                             ),
@@ -3203,13 +3208,13 @@ class _SimScreenState extends State<SimScreen>
                                 .copyWith(color: t.symbol),
                           ),
                           const SizedBox(height: 14),
-                          _kv('倍率公式', '1 + 0.05 × √晶核'),
-                          _kv('当前倍率', '×${before.toStringAsFixed(2)}'),
-                          _kv('重置后倍率', '×${after.toStringAsFixed(2)}'),
+                          _kv(tr('倍率公式'), tr('1 + 0.05 × √晶核')),
+                          _kv(tr('当前倍率'), '×${before.toStringAsFixed(2)}'),
+                          _kv(tr('重置后倍率'), '×${after.toStringAsFixed(2)}'),
                           const Divider(height: 24),
                           Text(
-                            '本局的原生质、符号、生成器与已解锁节点都会清空；'
-                            '晶核与设置保留。',
+                            '${tr('本局的原生质、符号、生成器与已解锁节点都会清空；')}'
+                            '${tr('晶核与设置保留。')}',
                             style: t.styles['body']!.copyWith(
                               color: t.textSecondary,
                               height: 1.5,
@@ -3222,7 +3227,7 @@ class _SimScreenState extends State<SimScreen>
                               TextButton(
                                 onPressed: () => Navigator.of(ctx).pop(),
                                 child: Text(
-                                  '取消',
+                                  tr('取消'),
                                   style: t.styles['label']!.copyWith(
                                     color: t.textSecondary,
                                   ),
@@ -3273,14 +3278,14 @@ class _SimScreenState extends State<SimScreen>
                                       _spawnCritters();
                                       _saveNow();
                                       _toast(
-                                        '已重置：获得 ◇${formatNumber(gain)}，'
-                                        '倍率 ×${after.toStringAsFixed(2)}',
+                                        '${tr('已重置：获得 ◇')}${formatNumber(gain)}'
+                                        '${tr('，倍率 ×')}${after.toStringAsFixed(2)}',
                                         t.symbol,
                                       );
                                     }
                                   },
                                   child: Text(
-                                    armed ? '再点一次确认' : '重置并结核',
+                                    armed ? tr('再点一次确认') : tr('重置并结核'),
                                     style: t.styles['title']!.copyWith(
                                       color: armed ? t.danger : t.symbol,
                                       fontWeight: FontWeight.w600,
@@ -3346,25 +3351,59 @@ class _SimScreenState extends State<SimScreen>
                   maxHeight: MediaQuery.of(ctx).size.height * 0.86,
                 ),
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+                  padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(
-                        '设置',
+                        tr('设置'),
                         style: t.styles['headline']!.copyWith(
                           color: t.textPrimary,
                         ),
                       ),
-                      const SizedBox(height: 8),
-                      sw('减弱动效', _engine.save.reducedMotion, (bool v) {
+                      const SizedBox(height: 4),
+                      Row(
+                        children: <Widget>[
+                          Text(
+                            tr('语言'),
+                            style: t.styles['body']!
+                                .copyWith(color: t.textPrimary),
+                          ),
+                          const SizedBox(width: 12),
+                          DropdownButton<String>(
+                            value: LanguagePack.current.locale,
+                            dropdownColor: t.surface,
+                            items: <DropdownMenuItem<String>>[
+                              DropdownMenuItem<String>(
+                                value: 'zh',
+                                child: Text(tr('简体中文')),
+                              ),
+                              DropdownMenuItem<String>(
+                                value: 'en',
+                                child: Text(tr('英文')),
+                              ),
+                            ],
+                            onChanged: (String? v) {
+                              if (v == null ||
+                                  v == LanguagePack.current.locale) {
+                                return;
+                              }
+                              _engine.save.locale = v;
+                              _saveNow();
+                              widget.onLocaleChanged?.call(v);
+                            },
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      sw(tr('减弱动效'), _engine.save.reducedMotion, (bool v) {
                         _engine.save.reducedMotion = v;
                       }),
-                      sw('色盲模式', _engine.save.colorBlindMode, (bool v) {
+                      sw(tr('色盲模式'), _engine.save.colorBlindMode, (bool v) {
                         _engine.save.colorBlindMode = v;
                       }),
-                      sw('音效与背景音乐', _engine.save.soundEnabled, (bool v) {
+                      sw(tr('音效与背景音乐'), _engine.save.soundEnabled, (bool v) {
                         _engine.save.soundEnabled = v;
                         if (v) {
                           Sfx.warmUp();
@@ -3377,20 +3416,20 @@ class _SimScreenState extends State<SimScreen>
                         }
                         _saveNow();
                       }),
-                      const Divider(height: 24),
+                      const Divider(height: 12),
                       // F10：帮助页列出快捷键
                       Text(
-                        '键盘快捷键',
+                        tr('键盘快捷键'),
                         style: t.styles['body']!.copyWith(color: t.textPrimary),
                       ),
-                      const SizedBox(height: 6),
-                      for (final String line in const <String>[
-                        '空格 = 收割视口',
-                        '1 / 2 / 3 = 观测 / 谱系 / 成就',
-                        'Esc = 关闭浮层',
+                      const SizedBox(height: 2),
+                      for (final String line in <String>[
+                        tr('空格 = 收割视口'),
+                        tr('1 / 2 / 3 = 观测 / 谱系 / 成就'),
+                        tr('Esc = 关闭浮层'),
                       ])
                         Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 2),
+                          padding: const EdgeInsets.symmetric(vertical: 0),
                           child: Text(
                             line,
                             style: t.styles['label']!.copyWith(
@@ -3398,28 +3437,28 @@ class _SimScreenState extends State<SimScreen>
                             ),
                           ),
                         ),
-                      const Divider(height: 24),
-                      _sheetAction('导出存档（复制到剪贴板）', () async {
+                      const Divider(height: 12),
+                      _sheetAction(tr('导出存档（复制到剪贴板）'), () async {
                         final SaveStore? s = widget.store;
                         final String text = s != null
                             ? s.exportText(_engine.save)
                             : '${_engine.save.toJson()}';
                         await Clipboard.setData(ClipboardData(text: text));
                         if (ctx.mounted) Navigator.of(ctx).pop();
-                        _toast('存档已复制到剪贴板', t.positive);
+                        _toast(tr('存档已复制到剪贴板'), t.positive);
                       }),
-                      _sheetAction('从剪贴板导入', () async {
+                      _sheetAction(tr('从剪贴板导入'), () async {
                         final ClipboardData? data = await Clipboard.getData(
                           Clipboard.kTextPlain,
                         );
                         final String? text = data?.text;
                         if (text == null || text.isEmpty) {
-                          _toast('剪贴板为空', t.warning);
+                          _toast(tr('剪贴板为空'), t.warning);
                           return;
                         }
                         final SaveStore? s = widget.store;
                         if (s == null) {
-                          _toast('本次会话没有可用的存档通道', t.warning);
+                          _toast(tr('本次会话没有可用的存档通道'), t.warning);
                           return;
                         }
                         try {
@@ -3428,28 +3467,28 @@ class _SimScreenState extends State<SimScreen>
                           _spawnCritters();
                           _saveNow();
                           if (ctx.mounted) Navigator.of(ctx).pop();
-                          _toast('已导入存档', t.positive);
+                          _toast(tr('已导入存档'), t.positive);
                         } on ContentException catch (e) {
-                          _toast('导入失败：${e.message}', t.dangerFor(_cb));
+                          _toast('${tr('导入失败：')}${e.message}', t.dangerFor(_cb));
                         }
                       }),
                       _sheetAction(
-                        '清空培养皿（${_engine.save.placed.length} 个物种）',
+                        '${tr('清空培养皿（')}${_engine.save.placed.length}${tr(' 个物种）')}',
                         () {
                           _engine.clearDish();
                           _saveNow();
                           setState(() {});
                           Navigator.of(ctx).pop();
-                          _toast('培养皿已清空', t.warning);
+                          _toast(tr('培养皿已清空'), t.warning);
                         },
                       ),
-                      _sheetAction('存档管理（新建 / 切换 / 删除）', () {
+                      _sheetAction(tr('存档管理（新建 / 切换 / 删除）'), () {
                         Navigator.of(ctx).pop();
                         _showSlotManager(context);
                       }),
                       // v1.13：开场动画原先只在"从未落盘过"的新档播一次，
                       // 老玩家永远看不到，误以为游戏没有开场。这里给一个回放入口。
-                      _sheetAction('重看开场档案', () {
+                      _sheetAction(tr('重看开场档案'), () {
                         Navigator.of(ctx).pop();
                         Navigator.of(context).push(
                           PageRouteBuilder<void>(
@@ -3468,7 +3507,7 @@ class _SimScreenState extends State<SimScreen>
                           ),
                         );
                       }),
-                      _sheetAction('重置进度', () async {
+                      _sheetAction(tr('重置进度'), () async {
                         final bool? ok = await _confirmReset(ctx);
                         if (ok != true) return;
                         final SaveV1 fresh = SaveV1(
@@ -3481,15 +3520,15 @@ class _SimScreenState extends State<SimScreen>
                         _spawnCritters();
                         _saveNow();
                         if (ctx.mounted) Navigator.of(ctx).pop();
-                        _toast('进度已重置', t.warning);
+                        _toast(tr('进度已重置'), t.warning);
                       }),
                       const SizedBox(height: 8),
                       Text(
                         widget.store == null
                             ? (widget.autoOpenSettings
-                                  ? '存档：取证模式（不读盘、不落盘）'
-                                  : '存档：本次会话不落盘（找不到可写目录）')
-                            : '存档路径：${widget.store!.path}',
+                                  ? tr('存档：取证模式（不读盘、不落盘）')
+                                  : tr('存档：本次会话不落盘（找不到可写目录）'))
+                            : '${tr('存档路径：')}${widget.store!.path}',
                         style: t.styles['label']!.copyWith(
                           color: t.textDisabled,
                         ),
@@ -3529,25 +3568,25 @@ class _SimScreenState extends State<SimScreen>
         builder: (BuildContext dctx) => AlertDialog(
           backgroundColor: t.surface,
           title: Text(
-            '重置进度？',
+            tr('重置进度？'),
             style: t.styles['title']!.copyWith(color: t.textPrimary),
           ),
           content: Text(
-            '当前原生质与已解锁内容将清空，不可撤销。',
+            tr('当前原生质与已解锁内容将清空，不可撤销。'),
             style: t.styles['body']!.copyWith(color: t.textSecondary),
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.of(dctx).pop(false),
               child: Text(
-                '取消',
+                tr('取消'),
                 style: t.styles['label']!.copyWith(color: t.textSecondary),
               ),
             ),
             TextButton(
               onPressed: () => Navigator.of(dctx).pop(true),
               child: Text(
-                '确定重置',
+                tr('确定重置'),
                 style: t.styles['label']!.copyWith(color: t.dangerFor(_cb)),
               ),
             ),
@@ -4172,8 +4211,8 @@ class _ViewportPainter extends CustomPainter {
     if (focus != null && territoryRect != null) {
       final Generator? g = content.generator(focus.id.split('#').first);
       final String label = g == null
-          ? '微观剖面'
-          : '微观剖面 · ${g.name} · 第 ${_microTier(viewScale)} 层';
+          ? tr('微观剖面')
+          : '${tr('微观剖面')} · ${g.name}${tr(' · 第 ')}${_microTier(viewScale)}${tr(' 层')}';
       final TextPainter tp = TextPainter(
         text: TextSpan(text: label, style: textStyle),
         textDirection: TextDirection.ltr,

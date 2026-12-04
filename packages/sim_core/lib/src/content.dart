@@ -165,6 +165,14 @@ class Era {
         'name': name,
         'accent': '#${(accent & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}',
       };
+
+  Era copyWith({String? name}) => Era(
+        index: index,
+        id: id,
+        name: name ?? this.name,
+        accent: accent,
+        lineNo: lineNo,
+      );
 }
 
 /// 生成器（自动产出单位）。
@@ -228,6 +236,20 @@ class Generator {
       lineNo: row.line,
     );
   }
+
+  Generator copyWith({String? name, String? desc}) => Generator(
+        id: id,
+        name: name ?? this.name,
+        era: era,
+        line: line,
+        baseCost: baseCost,
+        costGrowth: costGrowth,
+        baseOutput: baseOutput,
+        requires: requires,
+        visual: visual,
+        desc: desc ?? this.desc,
+        lineNo: lineNo,
+      );
 }
 
 /// 进化节点（一次性购买，解锁后提供倍率 / 解锁项 / 新货币等效果）。
@@ -297,6 +319,19 @@ class Node {
     );
   }
 
+  Node copyWith({String? name, String? desc}) => Node(
+        id: id,
+        name: name ?? this.name,
+        era: era,
+        line: line,
+        cost: cost,
+        effect: effect,
+        requires: requires,
+        visual: visual,
+        desc: desc ?? this.desc,
+        lineNo: lineNo,
+      );
+
   /// 解析形如 `multiplier:1.15` 的倍率效果；无效果或格式不符返回 1.0。
   double get multiplierEffect => effects['multiplier'] ?? 1;
 
@@ -349,6 +384,17 @@ class Achievement {
       lineNo: row.line,
     );
   }
+
+  Achievement copyWith({String? name, String? desc}) => Achievement(
+        id: id,
+        name: name ?? this.name,
+        condition: condition,
+        visual: visual,
+        requiresNodes: requiresNodes,
+        era: era,
+        desc: desc ?? this.desc,
+        lineNo: lineNo,
+      );
 }
 
 /// 一份完整内容集的只读视图 + 结构校验。
@@ -378,6 +424,23 @@ class ContentBundle {
   final String generatorsFile;
   final String nodesFile;
   final String achievementsFile;
+
+  ContentBundle copyWith({
+    List<Era>? eras,
+    List<Generator>? generators,
+    List<Node>? nodes,
+    List<Achievement>? achievements,
+  }) =>
+      ContentBundle(
+        eras: eras ?? this.eras,
+        generators: generators ?? this.generators,
+        nodes: nodes ?? this.nodes,
+        achievements: achievements ?? this.achievements,
+        erasFile: erasFile,
+        generatorsFile: generatorsFile,
+        nodesFile: nodesFile,
+        achievementsFile: achievementsFile,
+      );
 
   late final Map<String, Generator> generatorById = <String, Generator>{
     for (final Generator g in generators) g.id: g,

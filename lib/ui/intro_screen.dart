@@ -13,13 +13,14 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:sim_core/sim_core.dart' hide Curves;
 
+import '../l10n/l10n.dart';
 import '../painting/cell_portrait.dart';
 import '../theme/tokens.dart';
 
-const List<String> _kIntroLines = <String>[
-  '观测台已通电。载玻片上落下第一滴样本。',
-  '原生质在视野里缓慢收缩——生命层的起始读数。',
-  '触碰样本，档案就开始记录。',
+final List<String> _kIntroLines = <String>[
+  tr('观测台已通电。载玻片上落下第一滴样本。'),
+  tr('原生质在视野里缓慢收缩——生命层的起始读数。'),
+  tr('触碰样本，档案就开始记录。'),
 ];
 
 /// 首屏门卫：新存档才叠开场层，关掉后不再出现（本次进程内）。
@@ -178,7 +179,7 @@ class _IntroOverlayState extends State<IntroOverlay>
                           child: Column(
                             children: <Widget>[
                               Text(
-                                '显微纪元',
+                                tr('显微纪元'),
                                 style: t.styles['display']!.copyWith(
                                   color: t.textPrimary,
                                   letterSpacing: 2,
@@ -186,7 +187,7 @@ class _IntroOverlayState extends State<IntroOverlay>
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                '观测档案 · 第 000 页',
+                                tr('观测档案 · 第 000 页'),
                                 style: t
                                     .numeric(t.styles['label']!)
                                     .copyWith(color: t.protoplasm),
@@ -231,7 +232,7 @@ class _IntroOverlayState extends State<IntroOverlay>
                         // v1.13.3：常驻的「轻触」提示 —— 新玩家第一眼就该知道
                         // 这一步只是点一下，而不是等动画播完去找按钮。
                         Text(
-                          '轻触任意处开始观测',
+                          tr('轻触任意处开始观测'),
                           style: t.styles['label']!.copyWith(
                             color: t.textSecondary.withValues(alpha: 0.85),
                           ),
@@ -261,7 +262,7 @@ class _IntroOverlayState extends State<IntroOverlay>
                                     ),
                                   ),
                                   child: Text(
-                                    '开始观测',
+                                    tr('开始观测'),
                                     style: t.styles['label']!.copyWith(
                                       color: t.protoplasm,
                                       fontWeight: FontWeight.w700,
@@ -272,7 +273,7 @@ class _IntroOverlayState extends State<IntroOverlay>
                                 TextButton(
                                   onPressed: widget.onDone,
                                   child: Text(
-                                    '跳过',
+                                    tr('跳过'),
                                     style: t.styles['label']!.copyWith(
                                       color: t.textDisabled,
                                     ),

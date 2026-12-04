@@ -1,0 +1,12 @@
+{
+  "era.primordial": {"name": "Primordial Soup"},
+  "era.cell": {"name": "Single Cell"},
+  "era.colony": {"name": "Multicellular"},
+  "era.ocean": {"name": "Ocean"},
+  "era.landfall": {"name": "Landfall"},
+  "era.dino": {"name": "Dinosaurs"},
+  "era.mammal": {"name": "Mammals"},
+  "era.primate": {"name": "Primates"},
+  "era.civ": {"name": "Civilization"},
+  "era.singularity": {"name": "Singularity"}
+}

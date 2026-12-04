@@ -56,6 +56,8 @@ tree>     era 1 → era 10                  σ appears at era 8
 8. **Offline progress** — settled only after 60+ seconds away, capped at 8 hours.
 9. **Accessibility** — reduced motion and Okabe–Ito blue/yellow color-blind mode
    (`φ/σ` become `◼/●`).
+10. **Languages** — Simplified Chinese and English for the UI, species, achievements
+   and logs; switch from Settings.
 
 ## Quick start
 

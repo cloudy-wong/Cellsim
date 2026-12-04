@@ -22,6 +22,14 @@ class LogEntry {
   final int order;
   final String title;
   final String text;
+
+  LogEntry copyWith({String? title, String? text}) => LogEntry(
+        page: page,
+        era: era,
+        order: order,
+        title: title ?? this.title,
+        text: text ?? this.text,
+      );
 }
 
 class LogBook {

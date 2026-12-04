@@ -1,0 +1,1750 @@
+{
+  "n.membrane": {
+    "name": "Primordial Membrane",
+    "desc": "A lipid layer separates inside from outside, and every later choice plays out at this boundary."
+  },
+  "n.vesicle": {
+    "name": "Lipid Vesicle",
+    "desc": "Lipids self-assemble into spheres in water, trapping a small drop of fluid unlike the world outside."
+  },
+  "n.gradient": {
+    "name": "Proton Gradient",
+    "desc": "The acidity difference across a hot spring was the first imbalance that could be turned into energy."
+  },
+  "n.ribozyme": {
+    "name": "Catalytic RNA",
+    "desc": "Able to both fold and catalyze, it merges information storage and labor in one molecule."
+  },
+  "n.template": {
+    "name": "Template Replication",
+    "desc": "One strand recruits another by base pairing, and heredity begins here."
+  },
+  "n.peptide": {
+    "name": "Short Peptides",
+    "desc": "Amino acids link into chains that fold into shapes finer than themselves."
+  },
+  "n.codon": {
+    "name": "Triplet Code",
+    "desc": "Three bases encode one amino acid, giving translation its first lookup table."
+  },
+  "n.chirality": {
+    "name": "Chirality Selection",
+    "desc": "The two mirror forms of a molecule behave differently, and life picked just one."
+  },
+  "n.phosphate": {
+    "name": "Phosphate Bonds",
+    "desc": "Hydrolyzing two high-energy bonds releases enough energy to drive a single shape change."
+  },
+  "n.fes": {
+    "name": "Iron-Sulfur Clusters",
+    "desc": "Iron and sulfur in the early ocean built the shortest path for electron transfer."
+  },
+  "n.clay": {
+    "name": "Clay Surfaces",
+    "desc": "Layered minerals adsorb molecules at fixed spacing, bringing order to chaotic reactions."
+  },
+  "n.raft": {
+    "name": "Lipid Rafts",
+    "desc": "Thicker patches in the membrane keep different proteins apart within the same plane."
+  },
+  "n.chemiosmosis": {
+    "name": "Chemiosmotic Coupling",
+    "desc": "Let protons flow back along the membrane and store that potential in energy molecules."
+  },
+  "n.autocatalysis": {
+    "name": "Autocatalytic Loop",
+    "desc": "A product catalyzes its own formation, so a few seeds can fill the system in a few cycles."
+  },
+  "n.error_threshold": {
+    "name": "Error Threshold",
+    "desc": "Once replication errors pass a line, information scatters before it can be passed on."
+  },
+  "n.hypercycle": {
+    "name": "Hypercycle Network",
+    "desc": "Several autocatalytic loops feed one another, making the whole harder to collapse than any single loop."
+  },
+  "n.mineral": {
+    "name": "Mineral Lattice",
+    "desc": "Repeating charge patterns on a crystal surface served as the earliest mold."
+  },
+  "n.osmotic": {
+    "name": "Osmotic Regulation",
+    "desc": "Salt differences across the membrane can tear it apart; the lineage that learned to control exchange survived."
+  },
+  "n.proto_metabolism": {
+    "name": "Primordial Metabolism",
+    "desc": "Reaction chains that run without enzymes leave ready-made slots for later enzymes."
+  },
+  "n.first_lineage": {
+    "name": "First Lineage",
+    "desc": "The first copy that resembled its parent gave evolution something to ride on."
+  },
+  "n.lipid_synthesis": {
+    "name": "Lipid Synthesis",
+    "desc": "Attaching two carbon chains to glycerol means membrane building blocks no longer come from chance."
+  },
+  "n.nucleotide": {
+    "name": "Nucleotide Units",
+    "desc": "A base joined to sugar and phosphate makes one chainable unit of information and backbone."
+  },
+  "n.energy_leak": {
+    "name": "Energy Leak",
+    "desc": "The membrane is no perfect insulator, and what leaks out can be put to use."
+  },
+  "n.selection": {
+    "name": "Selective Pressure",
+    "desc": "Replication varies, variation inherits, and it changes offspring numbers, all at once."
+  },
+  "n.pore_complex": {
+    "name": "Pore Complex",
+    "desc": "Several proteins ring a passage whose opening is controlled by shape changes."
+  },
+  "n.fidelity": {
+    "name": "Replication Fidelity",
+    "desc": "Proofreading lowers the error rate, so long sequences can finally be preserved."
+  },
+  "n.protocell_div": {
+    "name": "Protocell Division",
+    "desc": "Once it grows large enough it splits in two, and individual count can finally rise."
+  },
+  "n.nucleus": {
+    "name": "Eukaryotic Nucleus",
+    "desc": "Genetic material is sealed in a double membrane, separating transcription from translation in time."
+  },
+  "n.cytoskeleton": {
+    "name": "Cytoskeletal Fibers",
+    "desc": "Protein filaments prop up the shape and lay tracks for transport inside the cell."
+  },
+  "n.mitochondrion": {
+    "name": "Mitochondrial Symbiont",
+    "desc": "The swallowed bacterium did not die; it now pays rent in energy molecules."
+  },
+  "n.chloroplast": {
+    "name": "Photosynthetic Plastid",
+    "desc": "Another endosymbiosis, this one bringing the power to turn light into chemical bonds."
+  },
+  "n.flagellum": {
+    "name": "Proton-Driven Flagellum",
+    "desc": "A proton-powered motor that can spin at hundreds of revolutions per second."
+  },
+  "n.ion_pump": {
+    "name": "Ion Pump",
+    "desc": "Moving ions against their concentration gradient makes the voltage across the membrane adjustable."
+  },
+  "n.channel": {
+    "name": "Ion Channel",
+    "desc": "A pore that opens only in certain shapes; selectivity comes from its width and inner charge."
+  },
+  "n.lysosome": {
+    "name": "Acidic Lysosome",
+    "desc": "An acidic interior specialized for dismantling molecules that show up uninvited."
+  },
+  "n.vacuole": {
+    "name": "Storage Vacuole",
+    "desc": "It stores water, salts, and waste, and helps the cell hold its volume."
+  },
+  "n.cell_wall": {
+    "name": "Cell Wall",
+    "desc": "A wall stiffer than the membrane means shape no longer depends on internal pressure alone."
+  },
+  "n.pili": {
+    "name": "Surface Pili",
+    "desc": "Surface filaments grip surfaces and double as channels for exchanging genes."
+  },
+  "n.spore": {
+    "name": "Dormant Endospore",
+    "desc": "Dehydration plus a thicker wall turns waiting for better times into a heritable strategy."
+  },
+  "n.quorum": {
+    "name": "Quorum Sensing",
+    "desc": "Count the molecules released by kin, and change behavior together once there are enough."
+  },
+  "n.biofilm": {
+    "name": "Sessile Biofilm",
+    "desc": "Give up swimming and anchor to a surface with extracellular matrix in exchange for stability."
+  },
+  "n.antibiotic": {
+    "name": "Antibiotic Compound",
+    "desc": "A molecule forced out by competitors, later becoming humanity's first medicine."
+  },
+  "n.hgt": {
+    "name": "Horizontal Gene Transfer",
+    "desc": "New abilities arrive without reproduction, giving evolution a lateral shortcut."
+  },
+  "n.repair": {
+    "name": "Repair Enzymes",
+    "desc": "They spot mismatched bases and cut them out, raising replication fidelity by two orders of magnitude."
+  },
+  "n.genome": {
+    "name": "Genome Expansion",
+    "desc": "Extra sequence may be useless, but it supplies the raw material for trial and error."
+  },
+  "n.division": {
+    "name": "Binary Fission",
+    "desc": "The ring pinches inward and splits, giving each daughter cell a copy."
+  },
+  "n.endosymbiosis": {
+    "name": "Endosymbiotic Union",
+    "desc": "One cell moves into another, and two genomes thereafter share a single membrane."
+  },
+  "n.aerobic": {
+    "name": "Aerobic Respiration",
+    "desc": "Using oxygen as the electron endpoint yields over ten times more energy from the same sugar."
+  },
+  "n.nitrogen_metab": {
+    "name": "Nitrogen Metabolism",
+    "desc": "Reducing nitrate to usable ammonia turns nitrogen from a limit into a resource."
+  },
+  "n.sulfur_metab": {
+    "name": "Sulfur Metabolism",
+    "desc": "Sulfide replaces water as an electron donor, making life possible in the dark."
+  },
+  "n.phototaxis": {
+    "name": "Phototactic Movement",
+    "desc": "Once it can swim, the first move is toward light, giving energy density a direction."
+  },
+  "n.chemotaxis": {
+    "name": "Chemotactic Movement",
+    "desc": "Moving up a concentration gradient beats waiting for sugar to arrive."
+  },
+  "n.osmoadapt": {
+    "name": "Osmotic Adaptation",
+    "desc": "Adjust internal solutes so a saltier world does not instantly dehydrate the cell."
+  },
+  "n.cyst": {
+    "name": "Resting Cyst",
+    "desc": "Seal itself up and wait, at the price of not growing during that time."
+  },
+  "n.adhesion": {
+    "name": "Adhesive Proteins",
+    "desc": "Surface proteins let cells grip one another, turning individuals into material."
+  },
+  "n.ecm": {
+    "name": "Extracellular Matrix",
+    "desc": "Cells secrete collagen-like material outside, building the house before moving in."
+  },
+  "n.labor": {
+    "name": "Division of Labor",
+    "desc": "One genome expresses differently in different places, at the cost of losing independence."
+  },
+  "n.germline": {
+    "name": "Germline Segregation",
+    "desc": "Set aside the cells that can be inherited, freeing the rest of the body to be spent."
+  },
+  "n.polarity": {
+    "name": "Body Polarity",
+    "desc": "Front and back become different for the first time, so position starts to matter."
+  },
+  "n.gap_junction": {
+    "name": "Gap Junctions",
+    "desc": "Small doors between neighbors let ions and sugars bypass the outside environment."
+  },
+  "n.collective": {
+    "name": "Collective Movement",
+    "desc": "Phase offsets between cilia make a whole sheet ripple; no individual moves, yet the whole does."
+  },
+  "n.apoptosis": {
+    "name": "Programmed Cell Death",
+    "desc": "Cells that should go dismantle themselves on schedule, leaving a shape rather than debris."
+  },
+  "n.dev_program": {
+    "name": "Developmental Program",
+    "desc": "A set of gene switches timed to a clock grows different organs from the same material."
+  },
+  "n.radial": {
+    "name": "Radial Symmetry",
+    "desc": "Rotating around one axis changes little, suiting a life fixed in place."
+  },
+  "n.epithelium": {
+    "name": "Epithelial Layer",
+    "desc": "Cells form a sheet with a top and bottom, drawing a clear line between inside and out."
+  },
+  "n.mesoderm": {
+    "name": "Three Germ Layers",
+    "desc": "Adding a layer between inside and outside gives muscle and bone a place to come from."
+  },
+  "n.gut": {
+    "name": "Digestive Cavity",
+    "desc": "Digestion moves inside the body, one opening in and one out, several times more efficient."
+  },
+  "n.nerve_net": {
+    "name": "Nerve Net",
+    "desc": "Stimulated cells pass signals to neighbors, so responses are no longer local to the touch."
+  },
+  "n.myocyte": {
+    "name": "Muscle Cells",
+    "desc": "Cells that actively shorten free movement from currents and cilia."
+  },
+  "n.circulation": {
+    "name": "Circulatory System",
+    "desc": "Once the body grows large, diffusion fails and a transport system becomes necessary."
+  },
+  "n.gonad": {
+    "name": "Reproductive Gonad",
+    "desc": "Gather germ cells together so gametes can be released in large numbers at once."
+  },
+  "n.larva": {
+    "name": "Larval Stage",
+    "desc": "Larva and adult look wholly different, letting one life cycle feed on two kinds of food."
+  },
+  "n.settlement": {
+    "name": "Larval Settlement",
+    "desc": "A drifting larva fixes to a surface, and location becomes destiny."
+  },
+  "n.budding": {
+    "name": "Asexual Budding",
+    "desc": "A complete copy grows off the side, the least costly way to expand a clone."
+  },
+  "n.sexual": {
+    "name": "Sexual Reproduction",
+    "desc": "Two genomes combine, giving a broken copy a chance to be masked by a good one."
+  },
+  "n.meiosis": {
+    "name": "Meiotic Division",
+    "desc": "Only half the chromosomes go out, so fertilization can restore the original number."
+  },
+  "n.pairing": {
+    "name": "Homologous Pairing",
+    "desc": "Two matching chromosomes line up side by side so exchange can happen without error."
+  },
+  "n.recombination": {
+    "name": "Genetic Recombination",
+    "desc": "Parental fragments are spliced anew, making offspring more than an average of their parents."
+  },
+  "n.sex_diff": {
+    "name": "Sex Differentiation",
+    "desc": "Gamete sizes split into two extremes, and the heavier investor becomes the chooser."
+  },
+  "n.fertilization": {
+    "name": "Gamete Fertilization",
+    "desc": "Two gametes become one: membranes fuse first, nuclei later."
+  },
+  "n.embryo_polarity": {
+    "name": "Embryonic Polarity",
+    "desc": "Molecules already placed in the egg decide where the first cut falls."
+  },
+  "n.cleavage": {
+    "name": "Embryonic Cleavage",
+    "desc": "The zygote divides repeatedly without growing: numbers first, volume later."
+  },
+  "n.blastula": {
+    "name": "Hollow Blastula",
+    "desc": "Cells form a hollow sphere, creating the first space belonging to no single cell."
+  },
+  "n.gastrulation": {
+    "name": "Gastrulation Movement",
+    "desc": "Some cells fold inward, producing two layers and an opening all at once."
+  },
+  "n.coelom": {
+    "name": "Body Cavity",
+    "desc": "A space between gut and body wall lets organs move and grow independently."
+  },
+  "n.segmentation": {
+    "name": "Body Segmentation",
+    "desc": "The body repeats front to back, so damage to one section need not bring down the whole."
+  },
+  "n.cephalization": {
+    "name": "Cephalization of Senses",
+    "desc": "Sense organs gather at the front, so decisions get made where things happen."
+  },
+  "n.sensory_cell": {
+    "name": "Sensory Cells",
+    "desc": "External changes are translated into electrical signals, and the environment is finally read."
+  },
+  "n.chemoreception": {
+    "name": "Chemical Sensing",
+    "desc": "Telling what is dissolved in water is like seeing the path in the dark."
+  },
+  "n.photoreception": {
+    "name": "Light Sensing",
+    "desc": "One pigment changes shape when it absorbs light, turning brightness into a measurable quantity."
+  },
+  "n.gravireception": {
+    "name": "Gravity Sensing",
+    "desc": "Calcium carbonate grains weigh on hair cells, telling which way is down."
+  },
+  "n.motor_coord": {
+    "name": "Motor Coordination",
+    "desc": "A few fast pathways appear in the nerve net, giving movements a sequence."
+  },
+  "n.allorecognition": {
+    "name": "Self Recognition",
+    "desc": "Telling self from other draws the line between fusion and rejection."
+  },
+  "n.skeleton": {
+    "name": "Support Structures",
+    "desc": "A calcium or collagen skeleton frees the body from relying on water pressure for shape."
+  },
+  "n.colony_size": {
+    "name": "Colony Size",
+    "desc": "Division of labor pays off past one threshold and collapses past another as transport lags."
+  },
+  "n.diffusion_limit": {
+    "name": "Diffusion Limit",
+    "desc": "Beyond a certain thickness the core gets no oxygen, and body size hits a physical wall."
+  },
+  "n.body_plan": {
+    "name": "Body Plan",
+    "desc": "The layout fixed early in development sets the coordinates for every organ that follows."
+  },
+  "n.pattern": {
+    "name": "Pattern Formation",
+    "desc": "Concentration gradients act as coordinates; cells read their position to learn what to become."
+  },
+  "n.induction": {
+    "name": "Tissue Induction",
+    "desc": "One patch of tissue changes the fate of its neighbor, and organs begin to notify each other."
+  },
+  "n.morphogen": {
+    "name": "Morphogen Gradient",
+    "desc": "A diffusible molecule whose concentration difference is itself positional information."
+  },
+  "n.asexual_switch": {
+    "name": "Asexual Switch",
+    "desc": "Good times mean clonal expansion, bad times mean sex; the two strategies take turns."
+  },
+  "n.death_wave": {
+    "name": "Death Wave",
+    "desc": "Surplus cells are cleared on a fixed beat, sculpting shape by subtraction rather than addition."
+  },
+  "n.gill": {
+    "name": "Gill Slits",
+    "desc": "Water is drawn in and expelled, one flow solving both breathing and filter feeding."
+  },
+  "n.notochord": {
+    "name": "Flexible Notochord",
+    "desc": "An elastic rod runs along the back, so muscles bend the body instead of shortening it."
+  },
+  "n.myomere": {
+    "name": "Segmental Muscles",
+    "desc": "Muscles divide into angled blocks, passing a wave of bending down the body."
+  },
+  "n.neural_tube": {
+    "name": "Neural Tube",
+    "desc": "Dorsal ectoderm rolls into a tube, giving the central nervous system a fixed place."
+  },
+  "n.dorsal_fin": {
+    "name": "Dorsal Fin",
+    "desc": "An upright fin resists rolling, turning thrashing into a controlled straight swim."
+  },
+  "n.jaw": {
+    "name": "Biting Jaw",
+    "desc": "The first gill arch becomes a biting structure, so feeding shifts from suction to cutting."
+  },
+  "n.tooth": {
+    "name": "Hard Teeth",
+    "desc": "A surface of hardest apatite keeps replacing itself as it wears down."
+  },
+  "n.scale": {
+    "name": "Overlapping Scales",
+    "desc": "Overlapping plates fend off predators without adding much drag."
+  },
+  "n.lateral_line": {
+    "name": "Lateral Line",
+    "desc": "Mechanoreceptors along the flank read the shape of disturbed water."
+  },
+  "n.inner_ear": {
+    "name": "Inner Ear",
+    "desc": "Three semicircular canals measure angular acceleration, giving balance its first organ."
+  },
+  "n.swim_bladder": {
+    "name": "Swim Bladder",
+    "desc": "An adjustable gas sac holds the body at any depth without constant swimming."
+  },
+  "n.two_heart": {
+    "name": "Two-Chambered Heart",
+    "desc": "One loop per circuit is inefficient but enough to supply oxygen."
+  },
+  "n.closed_circ": {
+    "name": "Closed Circulation",
+    "desc": "Blood stays inside vessels, raising pressure and making distribution more precise."
+  },
+  "n.kidney": {
+    "name": "Osmoregulatory Kidney",
+    "desc": "It dumps excess water or salt as needed, so internal concentration stops tracking the environment."
+  },
+  "n.gill_raker": {
+    "name": "Gill Rakers",
+    "desc": "Particles are strained from water, letting filter feeders eat things smaller than their mouths."
+  },
+  "n.filter_feed": {
+    "name": "Filter Feeding",
+    "desc": "No chasing needed: water volume is traded for food volume."
+  },
+  "n.predation": {
+    "name": "Predatory Feeding",
+    "desc": "Treating others as energy packages starts an escalating arms race."
+  },
+  "n.lens": {
+    "name": "Eye Lens",
+    "desc": "An adjustable transparent sphere finally focuses light into a true image."
+  },
+  "n.cone": {
+    "name": "Cone Cells",
+    "desc": "Several cells tuned to different wavelengths turn color from a physical quantity into a sensation."
+  },
+  "n.chromatophore": {
+    "name": "Pigment Cells",
+    "desc": "Muscles shift pigment granules, letting the skin change color in an instant."
+  },
+  "n.countershading": {
+    "name": "Countershading Pattern",
+    "desc": "Dark back, pale belly: from above or below, the body blends with background brightness."
+  },
+  "n.schooling": {
+    "name": "Fish Schooling",
+    "desc": "A neighbor's motion is the signal, so the whole school turns with almost no delay."
+  },
+  "n.migration": {
+    "name": "Seasonal Migration",
+    "desc": "Remember the direction and leave on time to connect the resources of two waters."
+  },
+  "n.cartilage": {
+    "name": "Flexible Cartilage",
+    "desc": "Light, elastic, and ever-growing, it was the main skeleton of early vertebrates."
+  },
+  "n.bone": {
+    "name": "Bony Skeleton",
+    "desc": "Minerals deposited in collagen raise strength by an order of magnitude, at a metabolic cost."
+  },
+  "n.vertebra": {
+    "name": "Vertebral Column",
+    "desc": "Replacing the notochord with linked bony segments gives bending a hinge."
+  },
+  "n.caudal_fin": {
+    "name": "Caudal Fin",
+    "desc": "The source of thrust; its shape decides between bursts and steady cruising."
+  },
+  "n.electroreception": {
+    "name": "Electric Sensing",
+    "desc": "Reading faint fields left by muscle contraction works even in murky water."
+  },
+  "n.olfaction": {
+    "name": "Scent Detection",
+    "desc": "Water molecules touch receptors directly, and the gradient itself points the way."
+  },
+  "n.spawning": {
+    "name": "Spawning Ground",
+    "desc": "Gametes released together at one time and place greatly raise the odds of meeting."
+  },
+  "n.egg_number": {
+    "name": "Egg Number Strategy",
+    "desc": "Thousands of eggs at once hedge against the odds of being eaten."
+  },
+  "n.larval_dispersal": {
+    "name": "Larval Dispersal",
+    "desc": "Larvae drift away with the current, spreading the population's risk across many seas."
+  },
+  "n.symbiosis": {
+    "name": "Symbiotic Exchange",
+    "desc": "Two species trade surplus goods and occupy a niche neither could hold alone."
+  },
+  "n.shell": {
+    "name": "Protective Shell",
+    "desc": "Calcium carbonate laid down outside turns defense from behavior into structure."
+  },
+  "n.brachiopod": {
+    "name": "Brachiopod Shell",
+    "desc": "Two valves plus one feeding arm raise both filtering efficiency and protection."
+  },
+  "n.pentaradial": {
+    "name": "Pentaradial Symmetry",
+    "desc": "Adults grow in fivefold symmetry, unlike the bilateral larvae they came from."
+  },
+  "n.water_vascular": {
+    "name": "Water Vascular System",
+    "desc": "Seawater itself serves as hydraulic fluid; tube feet both move and grip."
+  },
+  "n.regeneration": {
+    "name": "Tissue Regeneration",
+    "desc": "Lost parts grow back, at the cost of keeping the structure relatively simple."
+  },
+  "n.benthos": {
+    "name": "Benthic Life",
+    "desc": "Living on the seafloor, feeding on what sinks: little energy, but steady."
+  },
+  "n.reef_build": {
+    "name": "Reef Building",
+    "desc": "Skeleton piles up layer by layer until it becomes terrain that redirects the current."
+  },
+  "n.gas_exchange": {
+    "name": "Gas Exchange",
+    "desc": "Water and blood flow opposite sides of a thin membrane, pushing efficiency near its limit."
+  },
+  "n.buoyancy": {
+    "name": "Buoyancy Control",
+    "desc": "Adjust gas or lipid to hover at a layer without burning energy to stay there."
+  },
+  "n.sense_integrate": {
+    "name": "Sensory Integration",
+    "desc": "Signals from several senses meet in one place and are weighted by reliability when they conflict."
+  },
+  "n.predator_prey": {
+    "name": "Predator and Prey",
+    "desc": "When one side gets faster the other must follow, and the loop becomes a lasting fixture."
+  },
+  "n.camouflage": {
+    "name": "Natural Camouflage",
+    "desc": "Shape and color hug the background, directly lowering the chance of being found."
+  },
+  "n.shoal_decision": {
+    "name": "School Decision",
+    "desc": "Each fish follows only its nearest neighbors, yet the school picks one side at a fork."
+  },
+  "n.cuticle": {
+    "name": "Waxy Cuticle",
+    "desc": "A water-tight wax layer lets the body stay out of water for the first time."
+  },
+  "n.lung": {
+    "name": "Simple Lung",
+    "desc": "The gill chamber becomes an inward sac, so air no longer needs a film of water to exchange."
+  },
+  "n.skin_breath": {
+    "name": "Skin Breathing",
+    "desc": "Thin, permanently moist skin lets some gas exchange happen right across the body surface."
+  },
+  "n.limb": {
+    "name": "Limbs",
+    "desc": "Fins reshaped into load-bearing struts, splitting support from propulsion into two motions."
+  },
+  "n.girdle": {
+    "name": "Limb Girdles",
+    "desc": "Forces from the limbs pass to the torso so they aren't torn from the body."
+  },
+  "n.digit": {
+    "name": "Digits",
+    "desc": "The limb tips split into several, improving both grip and flexibility."
+  },
+  "n.joint": {
+    "name": "Joints",
+    "desc": "A movable interface between bones lets muscles, not bone, determine leverage."
+  },
+  "n.spine_load": {
+    "name": "Load-Bearing Spine",
+    "desc": "The spine shifts from a horizontal beam to an arch, carrying weight down to the ground."
+  },
+  "n.rib": {
+    "name": "Ribs",
+    "desc": "Curved bones around the body cavity protect organs without blocking breathing."
+  },
+  "n.thorax": {
+    "name": "Rib Cage",
+    "desc": "Ribs and sternum form an expandable box, making inhalation an active motion."
+  },
+  "n.three_heart": {
+    "name": "Three-Chambered Heart",
+    "desc": "An extra partition makes oxygen-rich and oxygen-poor blood start down separate paths."
+  },
+  "n.double_circ": {
+    "name": "Double Circulation",
+    "desc": "Blood passes through the heart twice, letting lungs run low-pressure and the body high-pressure."
+  },
+  "n.water_kidney": {
+    "name": "Water-Conserving Kidneys",
+    "desc": "Kidney tubules reclaim water so urine can be more concentrated than body fluid."
+  },
+  "n.urea": {
+    "name": "Urea",
+    "desc": "Turning ammonia into a less toxic form lets waste leave without much water."
+  },
+  "n.egg_shell": {
+    "name": "Eggshell",
+    "desc": "Shell and membrane seal water inside, letting embryos develop on dry land."
+  },
+  "n.internal_fert": {
+    "name": "Internal Fertilization",
+    "desc": "Gametes meet inside the body instead of being released into water."
+  },
+  "n.direct_dev": {
+    "name": "Direct Development",
+    "desc": "Skipping the water-dependent larval stage, hatchlings emerge as miniature adults."
+  },
+  "n.metamorphosis": {
+    "name": "Metamorphosis",
+    "desc": "Larva and adult use different resources, with the switch controlled by hormones."
+  },
+  "n.root": {
+    "name": "Roots",
+    "desc": "An organ that burrows downward, combining anchorage and water uptake in one."
+  },
+  "n.vascular": {
+    "name": "Vascular Tissue",
+    "desc": "Xylem carries water up and phloem carries sugars down, replacing diffusion over long distances."
+  },
+  "n.lignin": {
+    "name": "Lignin",
+    "desc": "Hardening cell walls lets plants first grow tall and stand upright."
+  },
+  "n.stomata": {
+    "name": "Stomata",
+    "desc": "Two guard cells control opening, making gas exchange and water loss a trade-off."
+  },
+  "n.leaf": {
+    "name": "Leaves",
+    "desc": "Flattening the light-catching surface, at the cost of solving water loss and support."
+  },
+  "n.sporophyte": {
+    "name": "Sporophyte Generation",
+    "desc": "The diploid stage takes the lead while the gametophyte shrinks to a few cell layers."
+  },
+  "n.pollen": {
+    "name": "Pollen",
+    "desc": "Male gametes wrapped in a dry-resistant shell, shipped by wind or insects."
+  },
+  "n.mycorrhiza": {
+    "name": "Mycorrhizae",
+    "desc": "Fungi trade phosphorus and water for sugar, merging two root systems into one network."
+  },
+  "n.nitrogen_fix": {
+    "name": "Nitrogen Fixation",
+    "desc": "Splitting nitrogen from the air lets organisms make their own fertilizer for the first time."
+  },
+  "n.soil": {
+    "name": "Soil Formation",
+    "desc": "Roots and fungi grind rock down and bind it, creating a water-retaining medium."
+  },
+  "n.evap_cool": {
+    "name": "Evaporative Cooling",
+    "desc": "Evaporating water carries heat away, letting body temperature be actively lowered."
+  },
+  "n.bask": {
+    "name": "Behavioral Thermoregulation",
+    "desc": "Moving into sun or shade replaces physiology with position."
+  },
+  "n.pigment": {
+    "name": "Protective Pigments",
+    "desc": "Dark tones block UV and light tones reflect heat; color starts doing a job."
+  },
+  "n.dormancy": {
+    "name": "Dormancy",
+    "desc": "Metabolism drops to a crawl until the dry season passes, making time something to wait out."
+  },
+  "n.limb_muscle": {
+    "name": "Limb Muscles",
+    "desc": "Muscles attach in pairs on either side of a bone, one contraction per direction."
+  },
+  "n.grasp": {
+    "name": "Grasping",
+    "desc": "Digits close into a ring, letting objects be carried away for the first time."
+  },
+  "n.gait": {
+    "name": "Gait",
+    "desc": "Diagonal limbs land in alternation, keeping the center of gravity inside the support base."
+  },
+  "n.tympanum": {
+    "name": "Tympanum",
+    "desc": "A thin membrane turns air vibrations into mechanical signals, bringing sound into perception."
+  },
+  "n.eyelid": {
+    "name": "Eyelids",
+    "desc": "A closable covering keeps the eye moist and clean out of water."
+  },
+  "n.olfactory_epi": {
+    "name": "Olfactory Epithelium",
+    "desc": "Folds in the nasal cavity enlarge the sensing surface, letting smell reveal direction."
+  },
+  "n.territory": {
+    "name": "Territory",
+    "desc": "Patrolling a fixed range gives resource ownership its first boundaries."
+  },
+  "n.burrow_nest": {
+    "name": "Burrows and Nests",
+    "desc": "Dug cavities stabilize temperature and humidity, buffering eggs and young."
+  },
+  "n.cold_tolerance": {
+    "name": "Cold Tolerance",
+    "desc": "Adjusting membrane lipids and antifreeze compounds makes low temperatures survivable."
+  },
+  "n.tetrapod_gait": {
+    "name": "Tetrapod Gait",
+    "desc": "Diagonal limbs alternate, keeping the center of gravity within the support area."
+  },
+  "n.desiccation": {
+    "name": "Desiccation Resistance",
+    "desc": "Replacing cellular water with sugars and proteins keeps structures from collapsing when dry."
+  },
+  "n.spore_dispersal": {
+    "name": "Spore Dispersal",
+    "desc": "Making propagules tiny and light, then trusting the wind; where they land is up to chance."
+  },
+  "n.litter": {
+    "name": "Leaf Litter",
+    "desc": "Fallen leaves form a moisture-holding cover and the start of a new food chain."
+  },
+  "n.pollination": {
+    "name": "Pollination",
+    "desc": "Entrusting male gametes to animal couriers beats leaving delivery to luck."
+  },
+  "n.herbivory": {
+    "name": "Herbivory",
+    "desc": "Eating plants costs digestion but returns food that barely needs chasing."
+  },
+  "n.land_predator": {
+    "name": "Land Predation",
+    "desc": "Hunting in complex undergrowth demands upgrades to sensing and movement at once."
+  },
+  "n.amnion": {
+    "name": "Amniotic Egg",
+    "desc": "A private pond packed into the egg frees reproduction from open water entirely."
+  },
+  "n.scale_keratin": {
+    "name": "Keratin Scales",
+    "desc": "Scales built from stacked keratin lock in moisture without annual replacement."
+  },
+  "n.lung_bellows": {
+    "name": "Bellows Lungs",
+    "desc": "The chest actively pumps like a bellows, exchanging more air per breath."
+  },
+  "n.bipedal": {
+    "name": "Bipedal Walking",
+    "desc": "Freeing the forelimbs for other tasks, at the cost of balance on the hind limbs and tail."
+  },
+  "n.tail_balance": {
+    "name": "Tail Balance",
+    "desc": "A long tail acts as a counterweight so turning doesn't require stopping first."
+  },
+  "n.hip": {
+    "name": "Hip Socket",
+    "desc": "The femur head locks into a deep socket, allowing weight-bearing and rotation together."
+  },
+  "n.tooth_replace": {
+    "name": "Tooth Replacement",
+    "desc": "Teeth are replaced continuously, so wear no longer means losing the ability to eat."
+  },
+  "n.jaw_muscle": {
+    "name": "Jaw Muscles",
+    "desc": "Jaw muscles shift outward, boosting bite force by an order of magnitude."
+  },
+  "n.skull_light": {
+    "name": "Lightened Skull",
+    "desc": "Openings in the skull cut weight with almost no loss of strength."
+  },
+  "n.air_sac": {
+    "name": "Air Sacs",
+    "desc": "Hollow body cavities connect to the lungs, turning breathing into one-way flow."
+  },
+  "n.fast_twitch": {
+    "name": "Fast-Twitch Muscle",
+    "desc": "Fibers that contract extremely fast; bursts don't last but suffice for a pounce."
+  },
+  "n.growth_ring": {
+    "name": "Growth Rings",
+    "desc": "Layers in bone record yearly thickening, so growth rate can be read back."
+  },
+  "n.herbivore_gut": {
+    "name": "Herbivore Gut",
+    "desc": "A lengthened, partitioned gut lets microbes break down cellulose on your behalf."
+  },
+  "n.gastrolith": {
+    "name": "Gastroliths",
+    "desc": "Swallowed stones grind food in the stomach, replacing teeth for coarse processing."
+  },
+  "n.crest": {
+    "name": "Crest",
+    "desc": "Thin plates on the skull enlarge the resonating chamber or simply serve display."
+  },
+  "n.display": {
+    "name": "Display Behavior",
+    "desc": "Showing off size, color and posture resolves conflicts before blows are struck."
+  },
+  "n.sexual_selection": {
+    "name": "Sexual Selection",
+    "desc": "Preferred traits get amplified, even when they hurt survival."
+  },
+  "n.migration_land": {
+    "name": "Overland Migration",
+    "desc": "Traveling a fixed route connects the resources of two regions."
+  },
+  "n.nesting_colony": {
+    "name": "Nesting Colony",
+    "desc": "Reusing one egg-laying ground trades density for predator saturation."
+  },
+  "n.armor": {
+    "name": "Body Armor",
+    "desc": "Bony plates cover the back, turning defense from behavior into structure."
+  },
+  "n.spike_tail": {
+    "name": "Tail Club",
+    "desc": "A thickened tail tip becomes a counterweight; a sweep is itself a weapon."
+  },
+  "n.thermal_inertia": {
+    "name": "Thermal Inertia",
+    "desc": "Large bodies shed heat slowly, smoothing out day-night temperature swings."
+  },
+  "n.extinction_pressure": {
+    "name": "Extinction Pressure",
+    "desc": "When the environment shifts, specialists vanish first and generalists endure."
+  },
+  "n.egg_field": {
+    "name": "Egg Beds",
+    "desc": "Clusters of eggshells in one layer show reproduction once happened en masse."
+  },
+  "n.endotherm": {
+    "name": "Endothermy",
+    "desc": "Trading four to ten times the food intake for a body that doesn't cool at night."
+  },
+  "n.fur": {
+    "name": "Fur",
+    "desc": "A layer of trapped air insulates better than the same weight of fat."
+  },
+  "n.sweat": {
+    "name": "Sweat Glands",
+    "desc": "Evaporative heat loss lets endotherms shed heat even while running."
+  },
+  "n.diaphragm": {
+    "name": "Diaphragm",
+    "desc": "A horizontal divider separates the body cavity so breathing and digestion don't interfere."
+  },
+  "n.four_chamber": {
+    "name": "Four-Chambered Heart",
+    "desc": "Two atria and two ventricles fully separate oxygen-rich from oxygen-poor blood."
+  },
+  "n.lactation": {
+    "name": "Lactation",
+    "desc": "Feeding the next generation directly trades offspring number for survival."
+  },
+  "n.molar": {
+    "name": "Molars",
+    "desc": "Ridged surfaces grind food instead of merely cutting it."
+  },
+  "n.occlusion": {
+    "name": "Dental Occlusion",
+    "desc": "Upper and lower teeth meet precisely; chewing efficiency depends on this fit."
+  },
+  "n.middle_ear": {
+    "name": "Middle Ear Bones",
+    "desc": "Three tiny bones amplify eardrum vibrations and match them to the inner ear."
+  },
+  "n.pinna": {
+    "name": "Ear Pinna",
+    "desc": "The outer ear funnels sound and can swivel to locate its source."
+  },
+  "n.olfactory_bulb": {
+    "name": "Olfactory Bulb",
+    "desc": "The smell-processing brain region expands, making scent the main source of information."
+  },
+  "n.hippocampus": {
+    "name": "Hippocampus",
+    "desc": "Binding places to experiences forms a spatial map that can be recalled."
+  },
+  "n.rem_sleep": {
+    "name": "REM Sleep",
+    "desc": "Highly active brain waves appear during sleep, when memories are organized."
+  },
+  "n.parental_care": {
+    "name": "Parental Care",
+    "desc": "Young still need attention after birth, giving learning its first window of time."
+  },
+  "n.grooming": {
+    "name": "Grooming",
+    "desc": "Cleaning each other's coats also keeps group bonds intact."
+  },
+  "n.burrow_home": {
+    "name": "Burrow Homes",
+    "desc": "A fixed dwelling stabilizes temperature and humidity and allows stores to be hoarded."
+  },
+  "n.scent_mark": {
+    "name": "Scent Marking",
+    "desc": "Secretions mark boundaries so territory needn't be re-fought each time."
+  },
+  "n.nocturnal": {
+    "name": "Nocturnality",
+    "desc": "Avoiding daytime competition and heat, activity shifts to a different schedule."
+  },
+  "n.color_loss": {
+    "name": "Color Vision Loss",
+    "desc": "Long nocturnal lineages drop some color vision for more light-sensitive cells."
+  },
+  "n.placenta": {
+    "name": "Placenta",
+    "desc": "Mother and fetus exchange nutrients directly, letting development advance in the womb."
+  },
+  "n.gestation": {
+    "name": "Gestation",
+    "desc": "Longer pregnancy means newborns can already regulate their own body temperature."
+  },
+  "n.growth_burst": {
+    "name": "Growth Spurt",
+    "desc": "A rapid growth window around weaning shortens the period of vulnerability."
+  },
+  "n.play": {
+    "name": "Play",
+    "desc": "Practice with no immediate payoff buys reaction speed in adulthood."
+  },
+  "n.tool_pre": {
+    "name": "Proto-Tools",
+    "desc": "Using ready-made stones or branches starts a remembered relationship between hand and object."
+  },
+  "n.thumb": {
+    "name": "Opposable Thumb",
+    "desc": "The thumb can meet the other four fingers, so held objects now include tools."
+  },
+  "n.precision_grip": {
+    "name": "Precision Grip",
+    "desc": "Fingertips pinch precisely, making small objects worth shaping."
+  },
+  "n.stereoscopic": {
+    "name": "Stereoscopic Vision",
+    "desc": "Overlapping eye fields let distance be read directly for the first time."
+  },
+  "n.color_return": {
+    "name": "Color Vision Return",
+    "desc": "Several cone types re-evolve, making ripe fruit stand out among green leaves."
+  },
+  "n.upright": {
+    "name": "Upright Posture",
+    "desc": "Standing saves energy and extends the view, at the cost of strain on the back."
+  },
+  "n.foramen": {
+    "name": "Lowered Foramen Magnum",
+    "desc": "The skull-spine joint moves directly underneath so the head balances on the neck."
+  },
+  "n.brain_expand": {
+    "name": "Brain Expansion",
+    "desc": "Extra cortex handles not the body but other things."
+  },
+  "n.cortex_fold": {
+    "name": "Cortical Folding",
+    "desc": "Folds fit more surface area into a limited skull, a compromise written in grooves."
+  },
+  "n.mirror": {
+    "name": "Mirror Response",
+    "desc": "Seeing others act lights up your own motor areas too."
+  },
+  "n.imitation": {
+    "name": "Imitation",
+    "desc": "Replaying another's actions means learning without trial and error from scratch."
+  },
+  "n.tom": {
+    "name": "Theory of Mind",
+    "desc": "Inferring what others know and don't know."
+  },
+  "n.call_signal": {
+    "name": "Call Signals",
+    "desc": "Different calls map to different things; sound starts carrying content."
+  },
+  "n.groom_politics": {
+    "name": "Grooming Politics",
+    "desc": "Time spent grooming each other is the ledger of alliances."
+  },
+  "n.alliance": {
+    "name": "Alliances",
+    "desc": "Two together can outmatch a stronger one; rank is no longer decided by size alone."
+  },
+  "n.tool_make": {
+    "name": "Stone Tool Making",
+    "desc": "Flaking suitable blades off a core, with the shape planned in advance."
+  },
+  "n.hunt_party": {
+    "name": "Coordinated Hunting",
+    "desc": "Some drive, some ambush; the prey's route is arranged ahead of time."
+  },
+  "n.food_share": {
+    "name": "Food Sharing",
+    "desc": "Sharing the day's take with non-participants spreads the risk."
+  },
+  "n.altricial": {
+    "name": "Altricial Young",
+    "desc": "Born nearly helpless, in exchange for a larger, more plastic brain."
+  },
+  "n.childhood": {
+    "name": "Childhood",
+    "desc": "Growth stretches out, giving learning time long enough to pass down skills."
+  },
+  "n.proto_language": {
+    "name": "Proto-Language",
+    "desc": "Symbols begin to combine, and sentences can express what isn't present."
+  },
+  "n.token": {
+    "name": "Symbolic Tokens",
+    "desc": "One object stands for a quantity, letting exchange be delayed."
+  },
+  "n.exchange": {
+    "name": "Exchange",
+    "desc": "A deal closes only when both sides see gain; value is compared for the first time."
+  },
+  "n.ritual": {
+    "name": "Ritual",
+    "desc": "Repeated group actions write rules into bodily memory."
+  },
+  "n.fire_keep": {
+    "name": "Fire Keeping",
+    "desc": "Keeping fire alive instead of waiting for it extends the night."
+  },
+  "n.numeral": {
+    "name": "Numerals",
+    "desc": "Taking quantity off the fingers into symbols, accounts outgrow memory."
+  },
+  "n.writing": {
+    "name": "Writing",
+    "desc": "Symbols record whole sentences, letting information cross generations."
+  },
+  "n.accounting": {
+    "name": "Accounting",
+    "desc": "Who owes whom is written down, shifting trust from people to records."
+  },
+  "n.law": {
+    "name": "Law",
+    "desc": "Rules are fixed in text, so punishment no longer depends on the mood of the moment."
+  },
+  "n.wall": {
+    "name": "City Walls",
+    "desc": "Brick and stone separate 'us' from 'outside.'"
+  },
+  "n.irrigation": {
+    "name": "Irrigation",
+    "desc": "Water is routed where needed, so yield no longer depends on the weather."
+  },
+  "n.plow": {
+    "name": "The Plow",
+    "desc": "Draft animals turn the soil, letting one person feed many."
+  },
+  "n.metal": {
+    "name": "Metallurgy",
+    "desc": "Reducing metal from ore upgrades tools and weapons together."
+  },
+  "n.wheel": {
+    "name": "The Wheel",
+    "desc": "Sliding becomes rolling and transport costs plummet."
+  },
+  "n.coin": {
+    "name": "Coinage",
+    "desc": "A standard equivalent means trade needn't be barter."
+  },
+  "n.market": {
+    "name": "Markets",
+    "desc": "Buying and selling concentrate in one place, and prices begin to form."
+  },
+  "n.specialist": {
+    "name": "Specialization",
+    "desc": "One person does one thing, provided others can feed them."
+  },
+  "n.school": {
+    "name": "Education",
+    "desc": "Knowledge moves from master-to-apprentice word of mouth to repeatable lessons."
+  },
+  "n.archive": {
+    "name": "Archives",
+    "desc": "Records are stored together, giving institutions a memory."
+  },
+  "n.calendar": {
+    "name": "Calendars",
+    "desc": "Time is sliced into predictable slots, so planting no longer relies on observation."
+  },
+  "n.astronomy": {
+    "name": "Astronomy",
+    "desc": "Long-term records of celestial positions let seasons be calculated ahead."
+  },
+  "n.medicine": {
+    "name": "Medicine",
+    "desc": "Separating effective from ineffective treatments starts testing experience."
+  },
+  "n.road": {
+    "name": "Roads",
+    "desc": "Settlements link into a network; armies and goods travel the same lines."
+  },
+  "n.bureaucracy": {
+    "name": "Bureaucracy",
+    "desc": "Decisions come from offices, not individuals, so organizations outlive any one person."
+  },
+  "n.tax": {
+    "name": "Taxation",
+    "desc": "Scattered output is pooled to support those who don't produce directly."
+  },
+  "n.army": {
+    "name": "Standing Army",
+    "desc": "A full-time force means borders must be watched continuously."
+  },
+  "n.faith": {
+    "name": "Faith",
+    "desc": "Shared stories explain the world and let strangers cooperate."
+  },
+  "n.philosophy": {
+    "name": "Philosophy",
+    "desc": "Asking 'why' rather than only 'how.'"
+  },
+  "n.print": {
+    "name": "Printing",
+    "desc": "One text is copied many times, letting ideas spread at scale."
+  },
+  "n.terminus": {
+    "name": "Termination Condition",
+    "desc": "Giving recursion a stopping point, or the system computes forever."
+  },
+  "n.observer": {
+    "name": "The Observer",
+    "desc": "A part that can measure the system itself appears; the archive ends here."
+  },
+  "n.computation": {
+    "name": "Computation",
+    "desc": "Reasoning broken into mechanically executable steps."
+  },
+  "n.algorithm": {
+    "name": "Algorithms",
+    "desc": "Repeating the same steps yields results independent of the executor's mood."
+  },
+  "n.network": {
+    "name": "Networks",
+    "desc": "Every node can reach every other, and local information flows globally."
+  },
+  "n.simulation": {
+    "name": "Simulation",
+    "desc": "Try it in a copy of the world first, then decide whether to touch the real one."
+  },
+  "n.self_model": {
+    "name": "Self-Model",
+    "desc": "An updatable description of itself held inside the system."
+  },
+  "n.recursion": {
+    "name": "Recursion",
+    "desc": "A process calls itself, stacking complexity exponentially."
+  },
+  "n.formal": {
+    "name": "Formal System",
+    "desc": "Symbols and rules are written down explicitly, so every derivation step can be checked."
+  },
+  "n.incomplete": {
+    "name": "Incompleteness Theorem",
+    "desc": "In any sufficiently strong system, there are true statements that cannot be proven."
+  },
+  "n.self_ref": {
+    "name": "Self-Reference Paradox",
+    "desc": "A sentence points back at itself, where the boundary is most fragile."
+  },
+  "n.learning_machine": {
+    "name": "Learning Machine",
+    "desc": "Instead of hand-written rules, parameters are tuned from data."
+  },
+  "n.corpus": {
+    "name": "Text Corpus",
+    "desc": "Human-written texts become raw material, and language is rebuilt statistically."
+  },
+  "n.attention": {
+    "name": "Attention Allocation",
+    "desc": "Pick the parts worth watching from an overload of information, and ignore the rest."
+  },
+  "n.generalize": {
+    "name": "Pattern Generalization",
+    "desc": "Give sensible responses even in situations never seen before."
+  },
+  "n.alignment": {
+    "name": "Goal Alignment",
+    "desc": "Make the system's goals match those of the person who wrote them, the hardest step."
+  },
+  "n.value_lock": {
+    "name": "Value Lock",
+    "desc": "Bake unchangeable constraints into the foundation, so no one can alter them later."
+  },
+  "n.core_matter": {
+    "name": "Core Matter",
+    "desc": "Compress the observations of an entire run into a single portable seed."
+  },
+  "n.heat_gradient": {
+    "name": "Heat Gradient",
+    "desc": "A temperature difference is work waiting to be extracted, with no biology needed."
+  },
+  "n.archive_all": {
+    "name": "Complete Archive",
+    "desc": "Every record of every observation is preserved and searchable."
+  },
+  "n.last_page": {
+    "name": "The Last Page",
+    "desc": "The archive reaches the observer itself, and the page numbers stop here."
+  },
+  "n.singular_point": {
+    "name": "The Singularity",
+    "desc": "The curve stops being continuous here; beyond it, values can only be extrapolated."
+  },
+  "n.new_frame": {
+    "name": "New Coordinate Frame",
+    "desc": "Switch to a new coordinate system, and the old problem may be only a projection."
+  },
+  "n.second_observer": {
+    "name": "The Second Observer",
+    "desc": "With more than one observer, measurements begin to affect each other."
+  },
+  "n.return_trip": {
+    "name": "Return Trip",
+    "desc": "Carry the whole archive back, so the next run continues from this page."
+  },
+  "n.sign": {
+    "name": "The Sign",
+    "desc": "A sound is fixed to one thing, so referring no longer needs the thing to be present."
+  },
+  "n.point": {
+    "name": "Pointing Gesture",
+    "desc": "A finger points into the distance, directing others' attention to what you see."
+  },
+  "n.joint_attention": {
+    "name": "Joint Attention",
+    "desc": "Two individuals focus on the same thing and know the other is watching too."
+  },
+  "n.turn_taking": {
+    "name": "Turn Taking Rules",
+    "desc": "Speech has an order; the rules for trading the floor form before the content does."
+  },
+  "n.name_give": {
+    "name": "Given Names",
+    "desc": "Each individual gets a fixed name, singling it out from the group."
+  },
+  "n.deixis": {
+    "name": "Deictic Words",
+    "desc": "'This' and 'that' shift with the speaker's position, so words start to depend on context."
+  },
+  "n.negation": {
+    "name": "Symbolic Negation",
+    "desc": "Speak of what does not exist; for the first time a sign can point to nothing."
+  },
+  "n.question": {
+    "name": "Question Form",
+    "desc": "A rising tone marks a request for a value, and sentences gain a slot to be filled."
+  },
+  "n.tense": {
+    "name": "Verb Tense",
+    "desc": "Verbs carry time markers, so the past and the future are stored apart."
+  },
+  "n.plural": {
+    "name": "Plural Marking",
+    "desc": "A suffix marks more than one, and quantity is peeled away from the physical objects."
+  },
+  "n.tally": {
+    "name": "Tally Marks",
+    "desc": "One notch per object, so counts survive without memory."
+  },
+  "n.knot": {
+    "name": "Knot Records",
+    "desc": "The position and color of knots encode numbers; the rope itself becomes the medium."
+  },
+  "n.one_to_one": {
+    "name": "One-to-One Correspondence",
+    "desc": "Two sets are paired item by item, so equality of size can finally be judged."
+  },
+  "n.base_five": {
+    "name": "Base Five",
+    "desc": "Fingers make ready-made groups, and the number system is borrowed from the body."
+  },
+  "n.ochre": {
+    "name": "Ochre Mark",
+    "desc": "Color is painted on bodies and tools, marking ownership rather than decoration."
+  },
+  "n.grind_color": {
+    "name": "Ground Pigment",
+    "desc": "Ground minerals yield stable colors, and images can be carried elsewhere."
+  },
+  "n.mural": {
+    "name": "Cave Mural",
+    "desc": "Animals painted on the cave wall are the first signs that stay put when people move."
+  },
+  "n.mask": {
+    "name": "Ritual Masks",
+    "desc": "Cover the face to become another identity; role-play makes the invisible concrete."
+  },
+  "n.drum_code": {
+    "name": "Drum Code",
+    "desc": "Spacing replaces syllables, and messages travel farther than a single shout."
+  },
+  "n.whistle": {
+    "name": "Whistled Speech",
+    "desc": "Pitch replaces tone, carrying words even through dense forest."
+  },
+  "n.chant": {
+    "name": "Rhythmic Chant",
+    "desc": "Rhythmic repetition survives retelling better than prose, giving memory a format."
+  },
+  "n.genealogy": {
+    "name": "Genealogy Song",
+    "desc": "Ancestors' names are sung in order, packing history into melody."
+  },
+  "n.pact": {
+    "name": "Shared Pact",
+    "desc": "A group agrees on one meaning for one sign, making reference public."
+  },
+  "n.oath": {
+    "name": "Sacred Oath",
+    "desc": "A future cost backs a present claim, turning promises into something recoverable."
+  },
+  "n.witness": {
+    "name": "Third-Party Witness",
+    "desc": "A third party is present to record, so facts no longer rest on a single account."
+  },
+  "n.gift": {
+    "name": "Gift Exchange",
+    "desc": "What is given returns with an obligation, delaying exchange and binding relationships."
+  },
+  "n.debt": {
+    "name": "Recorded Debt",
+    "desc": "The owed amount is remembered, letting future output be drawn in advance."
+  },
+  "n.landmark": {
+    "name": "Boundary Landmark",
+    "desc": "A marker is raised on the ground, giving territory its first physical boundary."
+  },
+  "n.taboo": {
+    "name": "Social Taboo",
+    "desc": "Prohibition replaces punishment, moving the cost of rules upfront."
+  },
+  "n.rite": {
+    "name": "Collective Ritual",
+    "desc": "Repeated collective motions write the rules into the body, no explanation needed each time."
+  },
+  "n.burial_goods": {
+    "name": "Burial Goods",
+    "desc": "Objects placed in a grave show that someone believed they'd be needed afterward."
+  },
+  "n.totem": {
+    "name": "Clan Totem",
+    "desc": "One species becomes the group's emblem, binding kinship to the sign."
+  },
+  "n.mourning": {
+    "name": "Public Mourning",
+    "desc": "A fixed response to death is preserved, giving emotion a public form."
+  },
+  "n.dance": {
+    "name": "Dance Formation",
+    "desc": "Many move to one beat, coordinating without spoken commands."
+  },
+  "n.game": {
+    "name": "Rule Games",
+    "desc": "Fictional contests with winners let strategies be tested at low cost."
+  },
+  "n.teach": {
+    "name": "Step-by-Step Teaching",
+    "desc": "Break the craft into steps for the next generation, not just show the result."
+  },
+  "n.apprentice": {
+    "name": "Apprentice System",
+    "desc": "Learning is fixed within a relationship, giving skills a stable channel."
+  },
+  "n.arbiter": {
+    "name": "Third-Party Arbitration",
+    "desc": "Disputes go to a third party, so conflicts need not end in force."
+  },
+  "n.custom_law": {
+    "name": "Customary Law",
+    "desc": "Judgments repeat by precedent, and rules are slowly extracted from cases."
+  },
+  "n.compose": {
+    "name": "Sign Combination",
+    "desc": "Two known signs placed together yield a third meaning, and expression grows superlinearly."
+  },
+  "n.syntax": {
+    "name": "Syntax Rules",
+    "desc": "Signs gain positional rules, so sentences express combinations never seen before."
+  },
+  "n.numeral_sys": {
+    "name": "Numeral System",
+    "desc": "A few symbols write numbers of any size; the notation is smaller than the quantity."
+  },
+  "n.zero": {
+    "name": "The Number Zero",
+    "desc": "Give nothing a sign, and place-value notation becomes possible."
+  },
+  "n.place_value": {
+    "name": "Place Value",
+    "desc": "One symbol takes different weights by position, so ten symbols suffice."
+  },
+  "n.fraction": {
+    "name": "Fraction Notation",
+    "desc": "Amounts less than a whole can be written, and ratios enter calculation."
+  },
+  "n.negative": {
+    "name": "Negative Numbers",
+    "desc": "Debt needs a number below zero, removing the last ban on subtraction."
+  },
+  "n.irrational": {
+    "name": "Irrational Numbers",
+    "desc": "Side and diagonal are incommensurable, adding points that cannot be written as ratios."
+  },
+  "n.straightedge": {
+    "name": "Straightedge and Compass",
+    "desc": "Write down each construction step so others can recheck the conclusion."
+  },
+  "n.axiom": {
+    "name": "Axiomatic Basis",
+    "desc": "List the unproven premises first, and every later step hangs from them."
+  },
+  "n.deduction": {
+    "name": "Logical Deduction",
+    "desc": "Transform premises into conclusions by rule; correctness no longer depends on observation."
+  },
+  "n.proof_form": {
+    "name": "Proof Format",
+    "desc": "Definition, proposition, proof: a fixed three-part form readers can verify line by line."
+  },
+  "n.units": {
+    "name": "Standard Units",
+    "desc": "Units are unified, so numbers measured by different people can be added."
+  },
+  "n.map": {
+    "name": "Scale Maps",
+    "desc": "Scale the ground onto a plane, and space can be viewed as a whole for the first time."
+  },
+  "n.projection": {
+    "name": "Map Projection",
+    "desc": "Flattening a sphere always distorts it; which distortion you accept depends on the use."
+  },
+  "n.alphabet": {
+    "name": "The Alphabet",
+    "desc": "Sounds are split into a finite set of signs, so unheard words can be spelled out."
+  },
+  "n.vowel_mark": {
+    "name": "Vowel Marks",
+    "desc": "Write down the unobstructed sounds too, and pronunciation can be recovered from text."
+  },
+  "n.punctuation": {
+    "name": "Punctuation Marks",
+    "desc": "Pauses are written into text, so sentence boundaries need no guessing."
+  },
+  "n.lexicon": {
+    "name": "The Dictionary",
+    "desc": "Words are ordered and defined, so meaning can be looked up instead of asked."
+  },
+  "n.grammar_book": {
+    "name": "Grammar Book",
+    "desc": "The rules of the native tongue are written down, making language an object of study."
+  },
+  "n.rhetoric": {
+    "name": "The Art of Rhetoric",
+    "desc": "Persuasion is broken into trainable techniques, separating argument from emotion."
+  },
+  "n.syllogism": {
+    "name": "The Syllogism",
+    "desc": "Two premises yield one conclusion, separating the form of reasoning from its content."
+  },
+  "n.fallacy": {
+    "name": "Logical Fallacies",
+    "desc": "Name each faulty pattern of reasoning, so bad arguments can be pointed out."
+  },
+  "n.cipher": {
+    "name": "The Cipher",
+    "desc": "Only those with the key table can read; information can finally be locked."
+  },
+  "n.seal": {
+    "name": "Identity Seals",
+    "desc": "An imprint proves origin, anchoring a document's trustworthiness to a physical object."
+  },
+  "n.contract_doc": {
+    "name": "Written Contract",
+    "desc": "Terms are written on a medium and kept by both sides, so memory no longer carries the deal."
+  },
+  "n.statute": {
+    "name": "Written Law",
+    "desc": "Scattered rulings are compiled into one book, and the clauses must be consistent."
+  },
+  "n.precedent": {
+    "name": "Legal Precedent",
+    "desc": "Similar cases get similar treatment; fairness is defined as consistency."
+  },
+  "n.census": {
+    "name": "Population Census",
+    "desc": "People and land are registered, giving taxation and conscription a first baseline."
+  },
+  "n.tax_roll": {
+    "name": "Tax Roll",
+    "desc": "Expected and actual receipts are reconciled item by item, and gaps demand explanation."
+  },
+  "n.price_tag": {
+    "name": "Price Tags",
+    "desc": "One item carries one number, narrowing the room for haggling."
+  },
+  "n.double_entry": {
+    "name": "Double-Entry Bookkeeping",
+    "desc": "Every transaction is recorded twice, so errors expose themselves as mismatches."
+  },
+  "n.bill": {
+    "name": "Bills of Exchange",
+    "desc": "Remote payment uses paper, so metal need not travel with the traveler."
+  },
+  "n.paper_money": {
+    "name": "Paper Money",
+    "desc": "Paper stands in for metal, and the issue can finally outgrow the reserve."
+  },
+  "n.interest": {
+    "name": "Loan Interest",
+    "desc": "Time is priced, so money in the future no longer equals money now."
+  },
+  "n.insurance": {
+    "name": "Risk Insurance",
+    "desc": "Spread individual losses across the group, turning risk into a calculable quantity."
+  },
+  "n.charter": {
+    "name": "Guild Charter",
+    "desc": "Entry and quality standards are fixed, organizing a craft into an institution."
+  },
+  "n.degree": {
+    "name": "Academic Degree",
+    "desc": "An institution grants qualification, and ability is externally certified for the first time."
+  },
+  "n.compilation": {
+    "name": "Classified Compendium",
+    "desc": "Known material is arranged by category, so retrieval relies on structure, not memory."
+  },
+  "n.index_ref": {
+    "name": "Book Index",
+    "desc": "Keywords point to page numbers, so a book can be read non-linearly."
+  },
+  "n.commentary": {
+    "name": "Layered Commentary",
+    "desc": "Text and explanation are layered, letting readers see later corrections to earlier work."
+  },
+  "n.proof": {
+    "name": "Formal Proof",
+    "desc": "From a few premises, signs derive signs; observation is no longer needed."
+  },
+  "n.boolean": {
+    "name": "Boolean Algebra",
+    "desc": "Treat true and false as computable values, turning reasoning into algebra."
+  },
+  "n.binary": {
+    "name": "Binary System",
+    "desc": "Two symbols express every number, the easiest system to build physically."
+  },
+  "n.computable": {
+    "name": "Computability Limits",
+    "desc": "Some problems have definite answers but no finite procedure to find them."
+  },
+  "n.machine": {
+    "name": "Turing Machine",
+    "desc": "A tape and a read-write head can simulate any finite-step process."
+  },
+  "n.program": {
+    "name": "Stored Programs",
+    "desc": "Instructions are stored in memory, separating the machine from the task for the first time."
+  },
+  "n.compiler": {
+    "name": "The Compiler",
+    "desc": "Translate one sign system wholesale into another, with no hand conversion."
+  },
+  "n.layer": {
+    "name": "Abstraction Layer",
+    "desc": "Lower-level details are hidden; upper levels only obey the interface."
+  },
+  "n.protocol": {
+    "name": "Communication Protocol",
+    "desc": "Both sides speak the same format, so unfamiliar machines can cooperate."
+  },
+  "n.packet": {
+    "name": "Data Packets",
+    "desc": "Long messages are cut into chunks that route themselves; arrival order stops mattering."
+  },
+  "n.checksum": {
+    "name": "Checksum Verification",
+    "desc": "A small redundancy detects transmission errors, so damage can be recognized."
+  },
+  "n.compression": {
+    "name": "Data Compression",
+    "desc": "Remove what is predictable, letting the same information occupy less space."
+  },
+  "n.key_exchange": {
+    "name": "Key Exchange",
+    "desc": "Publicly traded parameters still yield a key known only to the two parties."
+  },
+  "n.hash": {
+    "name": "Hash Function",
+    "desc": "Any input is squeezed into a fixed-length fingerprint that changes if content changes."
+  },
+  "n.database": {
+    "name": "The Database",
+    "desc": "Data is stored by structure, so multiple users see the same facts."
+  },
+  "n.b_tree": {
+    "name": "Index Structures",
+    "desc": "Trade extra tables for lookup speed, balancing read and write costs."
+  },
+  "n.query_lang": {
+    "name": "Query Language",
+    "desc": "Describe what you want, not how to get it; the system chooses the path."
+  },
+  "n.scheduler": {
+    "name": "Task Scheduling",
+    "desc": "Finite processing power is shared among waiters; the order itself is a strategy."
+  },
+  "n.concurrency": {
+    "name": "Concurrent Execution",
+    "desc": "Advance many tasks at once, constraining the order of shared-state access."
+  },
+  "n.cache_line": {
+    "name": "Data Caching",
+    "desc": "Keep frequently used data close, lowering the cost of repeated access."
+  },
+  "n.twin": {
+    "name": "Digital Twin",
+    "desc": "Reality gains a synced copy, so trial and error can happen there first."
+  },
+  "n.neural_net": {
+    "name": "Neural Network",
+    "desc": "Many simple units form layers; the function comes from weights, not written rules."
+  },
+  "n.parameter": {
+    "name": "Model Parameters",
+    "desc": "The details of behavior live in numbers; change the numbers, change the behavior."
+  },
+  "n.training": {
+    "name": "Model Training",
+    "desc": "Error adjusts the parameters backward, with samples demonstrating the right answer."
+  },
+  "n.inference": {
+    "name": "Model Inference",
+    "desc": "After training, only forward computation remains; speed is decoupled from scale."
+  },
+  "n.embedding": {
+    "name": "Vector Embedding",
+    "desc": "Place objects in a vector space, turning similarity into distance."
+  },
+  "n.context": {
+    "name": "Context Window",
+    "desc": "One sign takes different values in different neighborhoods; meaning depends on surroundings."
+  },
+  "n.prompt": {
+    "name": "Natural Prompts",
+    "desc": "Give the task in natural language; instructions and data need not be written separately."
+  },
+  "n.evaluation": {
+    "name": "Model Evaluation",
+    "desc": "Compare systems on a fixed set of questions, making progress quantifiable for the first time."
+  },
+  "n.benchmark": {
+    "name": "Benchmark Scores",
+    "desc": "The questions themselves get overfit, and score starts to diverge from ability."
+  },
+  "n.interpret": {
+    "name": "Model Interpretability",
+    "desc": "Open the intermediate representations to see why the system gave this answer."
+  },
+  "n.self_modify": {
+    "name": "Self-Modifying Code",
+    "desc": "The system rewrites parts of its own instructions; versions no longer advance by hand."
+  },
+  "n.halting": {
+    "name": "Halting Problem",
+    "desc": "No universal method decides whether an arbitrary program will ever stop."
+  },
+  "n.info_amount": {
+    "name": "Information Amount",
+    "desc": "Uncertainty can be measured, fixing the unit of information."
+  },
+  "n.capacity": {
+    "name": "Channel Capacity",
+    "desc": "Noise sets a ceiling on how much can be sent per second, an uncrossable limit."
+  },
+  "n.ecc": {
+    "name": "Error-Correcting Codes",
+    "desc": "Use redundancy to fix errors, not just detect them."
+  },
+  "n.consensus": {
+    "name": "Distributed Consensus",
+    "desc": "Many machines agree on one state, at the cost of communication."
+  },
+  "n.measure_limit": {
+    "name": "Measurement Limit",
+    "desc": "Measurement disturbs what is measured, imposing a physical floor on precision."
+  },
+  "n.externalize": {
+    "name": "Cognitive Externalization",
+    "desc": "Memory, reasoning, and decisions move out of the body, leaving only the interface."
+  },
+  "n.extrapolate": {
+    "name": "Model Extrapolation",
+    "desc": "The curve passes beyond the verifiable range, leaving only what the model predicts."
+  }
+}

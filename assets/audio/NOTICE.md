@@ -35,7 +35,7 @@
 python build/make_bgm.py        # 下载 → ffmpeg 裁 40s → 单声道 22.05kHz → 淡入淡出
 ```
 
-脚本对已存在的文件会跳过下载；中间文件在 `build/bgm_src/`（不入库）。
+脚本对已存在的文件会跳过下载；中间文件在 `build/bgm_src/`。
 
 > 为什么是 WAV 不是 OGG/MP3：Windows 侧背景音乐走 `winmm PlaySoundW(SND_LOOP)`，只认 WAV；
 > 一份 WAV 三端共用，换 OGG 会让 PC 端静默。

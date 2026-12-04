@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart' hide Curves;
 import 'package:sim_core/sim_core.dart';
 
 import '../data/logs.dart';
+import '../l10n/l10n.dart';
 import '../theme/tokens.dart';
 
 class LogsScreen extends StatefulWidget {
@@ -42,7 +43,7 @@ class _LogsScreenState extends State<LogsScreen> {
       return Scaffold(
         backgroundColor: t.bg,
         body: Center(
-          child: Text('暂无观测记录', style: t.styles['body']!.copyWith(color: t.textDisabled)),
+          child: Text(tr('暂无观测记录'), style: t.styles['body']!.copyWith(color: t.textDisabled)),
         ),
       );
     }
@@ -76,10 +77,10 @@ class _LogsScreenState extends State<LogsScreen> {
                     onPressed: () => Navigator.of(context).maybePop(),
                     icon: Icon(Icons.arrow_back, size: 20, color: t.textSecondary),
                   ),
-                  Text('观测日志',
+                  Text(tr('观测日志'),
                       style: t.styles['title']!.copyWith(color: t.textPrimary)),
                   const SizedBox(width: 12),
-                  Text('第 $_page / $total 页',
+                  Text('${tr('第')} $_page / $total${tr(' 页')}',
                       style: t.numeric(t.styles['label']!)
                           .copyWith(color: t.textSecondary)),
                   const Spacer(),
@@ -148,7 +149,7 @@ class _LogsScreenState extends State<LogsScreen> {
                       child: Padding(
                         padding: const EdgeInsets.all(32),
                         child: Text(
-                          '本页记录需要抵达第 $pageEra 时代（$eraName）后才能读出。',
+                          '${tr('本页记录需要抵达第 ')}$pageEra${tr(' 时代（')}$eraName${tr('）后才能读出。')}',
                           textAlign: TextAlign.center,
                           style: t.styles['body']!
                               .copyWith(color: t.textDisabled, height: 1.6),

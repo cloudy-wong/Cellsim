@@ -64,6 +64,8 @@ flutter:
   # 内容与主题全部来自 JSON，代码只读表（硬约束 2：内容与代码解耦）。
   assets:
     - assets/content/
+    - assets/content/en/
+    - assets/i18n/
     # 音效由 tools/gen_sfx.py 合成；BGM 是 CC0/PD 的古典录音（见 NOTICE.md）。
     - assets/audio/
     # 注意：Flutter 的目录写法**不递归**，曲库在子目录里必须单独列一行，

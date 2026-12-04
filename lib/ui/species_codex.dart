@@ -19,6 +19,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sim_core/sim_core.dart';
 
 import '../data/composition.dart';
+import '../l10n/l10n.dart';
 import '../painting/cell_portrait.dart';
 import '../theme/tokens.dart';
 
@@ -126,21 +127,21 @@ class SpeciesCodexScreen extends StatelessWidget {
           IconButton(
             onPressed: () => Navigator.of(context).maybePop(),
             icon: Icon(Icons.arrow_back, size: 20, color: t.textSecondary),
-            tooltip: '返回培养皿',
+            tooltip: tr('返回培养皿'),
           ),
           Text(
-            '物种档案',
+            tr('物种档案'),
             style: t.styles['title']!.copyWith(color: t.textPrimary),
           ),
           const SizedBox(width: 12),
           Text(
-            '第 ${generator.era} 时代 · '
-            '${generator.line == ContentLine.symbol ? '符号线' : '生物线'}',
+            '${tr('第 ')}${generator.era}${tr(' 时代')} · '
+            '${generator.line == ContentLine.symbol ? tr('符号线') : tr('生物线')}',
             style: t.styles['label']!.copyWith(color: t.textSecondary),
           ),
           const Spacer(),
           Text(
-            '点空白处收割 · 本页只读',
+            tr('点空白处收割 · 本页只读'),
             style: t.styles['label']!.copyWith(color: t.textDisabled),
           ),
           const SizedBox(width: 8),
@@ -220,18 +221,18 @@ class SpeciesCodexScreen extends StatelessWidget {
             spacing: 18,
             runSpacing: 10,
             children: <Widget>[
-              _kv(t, '单价', formatNumber(unitPrice), _accent),
-              _kv(t, '每个产出', '${formatNumber(generator.baseOutput)}/s', _accent),
+              _kv(t, tr('单价'), formatNumber(unitPrice), _accent),
+              _kv(t, tr('每个产出'), '${formatNumber(generator.baseOutput)}/s', _accent),
               _kv(
                 t,
-                '当前总产出',
+                tr('当前总产出'),
                 '${formatNumber(share)}/s',
                 share > 0 ? _accent : t.textDisabled,
               ),
               _kv(
                 t,
-                '余额可买',
-                affordable > 0 ? '$affordable 个' : '不足 1 个',
+                tr('余额可买'),
+                affordable > 0 ? '$affordable${tr(' 个')}' : tr('不足 1 个'),
                 affordable > 0 ? t.symbol : t.textDisabled,
               ),
             ],
@@ -286,11 +287,11 @@ class SpeciesCodexScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        _sectionTitle(t, '说明'),
+        _sectionTitle(t, tr('说明')),
         const SizedBox(height: 6),
         Text(
           generator.desc.isEmpty
-              ? '这个物种还没有自己的记述。'
+              ? tr('这个物种还没有自己的记述。')
               : generator.desc,
           style: t.styles['body']!.copyWith(
             color: t.textSecondary,
@@ -298,7 +299,7 @@ class SpeciesCodexScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        _sectionTitle(t, '在培养皿里的位置'),
+        _sectionTitle(t, tr('在培养皿里的位置')),
         const SizedBox(height: 6),
         Text(
           _placementText(requires),
@@ -308,7 +309,7 @@ class SpeciesCodexScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        _sectionTitle(t, '内部结构'),
+        _sectionTitle(t, tr('内部结构')),
         const SizedBox(height: 8),
         _structure(t, root, 0),
       ],
@@ -317,12 +318,12 @@ class SpeciesCodexScreen extends StatelessWidget {
 
   String _placementText(List<Generator> requires) {
     if (requires.isEmpty) {
-      return '本时代达到第 ${generator.era} 时代即可购买，没有前置物种。'
-          '${owned > 0 ? '你现在养了 $owned 个。' : '它还没有出现在你的培养皿里。'}';
+      return '${tr('本时代达到第')} ${generator.era}${tr(' 时代即可购买，没有前置物种。')}'
+          '${owned > 0 ? '${tr('你现在养了')} $owned${tr(' 个。')}' : tr('它还没有出现在你的培养皿里。')}';
     }
     final String names = requires.map((Generator g) => g.name).join('、');
-    return '需要先拥有 $names 至少 1 个，采购清单里才会出现它。'
-        '${owned > 0 ? '你已经养了 $owned 个。' : ''}';
+    return '${tr('需要先拥有')} $names${tr(' 至少 1 个，采购清单里才会出现它。')}'
+        '${owned > 0 ? '${tr('你已经养了')} $owned${tr(' 个。')}' : ''}';
   }
 
   Widget _sectionTitle(Tokens t, String text) {

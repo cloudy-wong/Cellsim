@@ -16,6 +16,8 @@ import 'dart:io';
 
 import 'package:sim_core/sim_core.dart';
 
+import '../l10n/l10n.dart';
+
 /// 一次加载的结果。
 class LoadResult {
   const LoadResult({this.save, required this.recovered, this.error});
@@ -192,12 +194,12 @@ class SaveStore {
 
     final SaveV1? bak = _tryParse(_bak);
     if (bak != null) {
-      return LoadResult(save: bak, recovered: true, error: '主存档损坏，已回退到上一份可用档');
+      return LoadResult(save: bak, recovered: true, error: tr('主存档损坏，已回退到上一份可用档'));
     }
-    return const LoadResult(
+    return LoadResult(
       save: null,
       recovered: true,
-      error: '存档与备份都无法解析，已按新开局处理（旧文件保留未删）',
+      error: tr('存档与备份都无法解析，已按新开局处理（旧文件保留未删）'),
     );
   }
 
@@ -247,7 +249,7 @@ class SaveStore {
   SaveV1 importText(String text) {
     final Object? json = jsonDecode(text);
     if (json is! Map<String, dynamic>) {
-      throw const ContentException('clipboard', '导入内容不是 JSON 对象');
+      throw ContentException('clipboard', tr('导入内容不是 JSON 对象'));
     }
     return SaveV1.fromJson(json, file: 'clipboard');
   }

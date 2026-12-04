@@ -25,6 +25,7 @@ class SaveV1 {
     this.reducedMotion = false,
     this.colorBlindMode = false,
     this.soundEnabled = true,
+    this.locale = 'zh',
     this.onboardingDone = false,
     Map<String, List<double>>? placed,
   })  : generatorCounts = <String, int>{...?generatorCounts},
@@ -73,6 +74,9 @@ class SaveV1 {
   /// 老存档里没有这个键，语义应当是"默认开着"，而不是"关着"。
   bool soundEnabled;
 
+  /// 界面与内容语言。老档缺字段时默认中文。
+  String locale;
+
   /// 首引导是否已完成（S8 只出现一次）。
   bool onboardingDone;
 
@@ -96,6 +100,7 @@ class SaveV1 {
         'reducedMotion': reducedMotion,
         'colorBlindMode': colorBlindMode,
         'soundEnabled': soundEnabled,
+        'locale': locale,
         'onboardingDone': onboardingDone,
         'placed': placed,
       };
@@ -127,6 +132,7 @@ class SaveV1 {
       reducedMotion: json['reducedMotion'] == true,
       colorBlindMode: json['colorBlindMode'] == true,
       soundEnabled: json['soundEnabled'] != false,
+      locale: json['locale'] is String ? json['locale'] as String : 'zh',
       onboardingDone: json['onboardingDone'] == true,
       placed: _placedMap(json, 'placed', file),
     );

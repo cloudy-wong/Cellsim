@@ -1,0 +1,550 @@
+{
+  "n.formal": {
+    "name": "Formal System",
+    "desc": "Symbols and rules are written down explicitly, so every derivation step can be checked."
+  },
+  "n.incomplete": {
+    "name": "Incompleteness Theorem",
+    "desc": "In any sufficiently strong system, there are true statements that cannot be proven."
+  },
+  "n.self_ref": {
+    "name": "Self-Reference Paradox",
+    "desc": "A sentence points back at itself, where the boundary is most fragile."
+  },
+  "n.learning_machine": {
+    "name": "Learning Machine",
+    "desc": "Instead of hand-written rules, parameters are tuned from data."
+  },
+  "n.corpus": {
+    "name": "Text Corpus",
+    "desc": "Human-written texts become raw material, and language is rebuilt statistically."
+  },
+  "n.attention": {
+    "name": "Attention Allocation",
+    "desc": "Pick the parts worth watching from an overload of information, and ignore the rest."
+  },
+  "n.generalize": {
+    "name": "Pattern Generalization",
+    "desc": "Give sensible responses even in situations never seen before."
+  },
+  "n.alignment": {
+    "name": "Goal Alignment",
+    "desc": "Make the system's goals match those of the person who wrote them, the hardest step."
+  },
+  "n.value_lock": {
+    "name": "Value Lock",
+    "desc": "Bake unchangeable constraints into the foundation, so no one can alter them later."
+  },
+  "n.core_matter": {
+    "name": "Core Matter",
+    "desc": "Compress the observations of an entire run into a single portable seed."
+  },
+  "n.heat_gradient": {
+    "name": "Heat Gradient",
+    "desc": "A temperature difference is work waiting to be extracted, with no biology needed."
+  },
+  "n.archive_all": {
+    "name": "Complete Archive",
+    "desc": "Every record of every observation is preserved and searchable."
+  },
+  "n.last_page": {
+    "name": "The Last Page",
+    "desc": "The archive reaches the observer itself, and the page numbers stop here."
+  },
+  "n.singular_point": {
+    "name": "The Singularity",
+    "desc": "The curve stops being continuous here; beyond it, values can only be extrapolated."
+  },
+  "n.new_frame": {
+    "name": "New Coordinate Frame",
+    "desc": "Switch to a new coordinate system, and the old problem may be only a projection."
+  },
+  "n.second_observer": {
+    "name": "The Second Observer",
+    "desc": "With more than one observer, measurements begin to affect each other."
+  },
+  "n.return_trip": {
+    "name": "Return Trip",
+    "desc": "Carry the whole archive back, so the next run continues from this page."
+  },
+  "n.sign": {
+    "name": "The Sign",
+    "desc": "A sound is fixed to one thing, so referring no longer needs the thing to be present."
+  },
+  "n.point": {
+    "name": "Pointing Gesture",
+    "desc": "A finger points into the distance, directing others' attention to what you see."
+  },
+  "n.joint_attention": {
+    "name": "Joint Attention",
+    "desc": "Two individuals focus on the same thing and know the other is watching too."
+  },
+  "n.turn_taking": {
+    "name": "Turn Taking Rules",
+    "desc": "Speech has an order; the rules for trading the floor form before the content does."
+  },
+  "n.name_give": {
+    "name": "Given Names",
+    "desc": "Each individual gets a fixed name, singling it out from the group."
+  },
+  "n.deixis": {
+    "name": "Deictic Words",
+    "desc": "'This' and 'that' shift with the speaker's position, so words start to depend on context."
+  },
+  "n.negation": {
+    "name": "Symbolic Negation",
+    "desc": "Speak of what does not exist; for the first time a sign can point to nothing."
+  },
+  "n.question": {
+    "name": "Question Form",
+    "desc": "A rising tone marks a request for a value, and sentences gain a slot to be filled."
+  },
+  "n.tense": {
+    "name": "Verb Tense",
+    "desc": "Verbs carry time markers, so the past and the future are stored apart."
+  },
+  "n.plural": {
+    "name": "Plural Marking",
+    "desc": "A suffix marks more than one, and quantity is peeled away from the physical objects."
+  },
+  "n.tally": {
+    "name": "Tally Marks",
+    "desc": "One notch per object, so counts survive without memory."
+  },
+  "n.knot": {
+    "name": "Knot Records",
+    "desc": "The position and color of knots encode numbers; the rope itself becomes the medium."
+  },
+  "n.one_to_one": {
+    "name": "One-to-One Correspondence",
+    "desc": "Two sets are paired item by item, so equality of size can finally be judged."
+  },
+  "n.base_five": {
+    "name": "Base Five",
+    "desc": "Fingers make ready-made groups, and the number system is borrowed from the body."
+  },
+  "n.ochre": {
+    "name": "Ochre Mark",
+    "desc": "Color is painted on bodies and tools, marking ownership rather than decoration."
+  },
+  "n.grind_color": {
+    "name": "Ground Pigment",
+    "desc": "Ground minerals yield stable colors, and images can be carried elsewhere."
+  },
+  "n.mural": {
+    "name": "Cave Mural",
+    "desc": "Animals painted on the cave wall are the first signs that stay put when people move."
+  },
+  "n.mask": {
+    "name": "Ritual Masks",
+    "desc": "Cover the face to become another identity; role-play makes the invisible concrete."
+  },
+  "n.drum_code": {
+    "name": "Drum Code",
+    "desc": "Spacing replaces syllables, and messages travel farther than a single shout."
+  },
+  "n.whistle": {
+    "name": "Whistled Speech",
+    "desc": "Pitch replaces tone, carrying words even through dense forest."
+  },
+  "n.chant": {
+    "name": "Rhythmic Chant",
+    "desc": "Rhythmic repetition survives retelling better than prose, giving memory a format."
+  },
+  "n.genealogy": {
+    "name": "Genealogy Song",
+    "desc": "Ancestors' names are sung in order, packing history into melody."
+  },
+  "n.pact": {
+    "name": "Shared Pact",
+    "desc": "A group agrees on one meaning for one sign, making reference public."
+  },
+  "n.oath": {
+    "name": "Sacred Oath",
+    "desc": "A future cost backs a present claim, turning promises into something recoverable."
+  },
+  "n.witness": {
+    "name": "Third-Party Witness",
+    "desc": "A third party is present to record, so facts no longer rest on a single account."
+  },
+  "n.gift": {
+    "name": "Gift Exchange",
+    "desc": "What is given returns with an obligation, delaying exchange and binding relationships."
+  },
+  "n.debt": {
+    "name": "Recorded Debt",
+    "desc": "The owed amount is remembered, letting future output be drawn in advance."
+  },
+  "n.landmark": {
+    "name": "Boundary Landmark",
+    "desc": "A marker is raised on the ground, giving territory its first physical boundary."
+  },
+  "n.taboo": {
+    "name": "Social Taboo",
+    "desc": "Prohibition replaces punishment, moving the cost of rules upfront."
+  },
+  "n.rite": {
+    "name": "Collective Ritual",
+    "desc": "Repeated collective motions write the rules into the body, no explanation needed each time."
+  },
+  "n.burial_goods": {
+    "name": "Burial Goods",
+    "desc": "Objects placed in a grave show that someone believed they'd be needed afterward."
+  },
+  "n.totem": {
+    "name": "Clan Totem",
+    "desc": "One species becomes the group's emblem, binding kinship to the sign."
+  },
+  "n.mourning": {
+    "name": "Public Mourning",
+    "desc": "A fixed response to death is preserved, giving emotion a public form."
+  },
+  "n.dance": {
+    "name": "Dance Formation",
+    "desc": "Many move to one beat, coordinating without spoken commands."
+  },
+  "n.game": {
+    "name": "Rule Games",
+    "desc": "Fictional contests with winners let strategies be tested at low cost."
+  },
+  "n.teach": {
+    "name": "Step-by-Step Teaching",
+    "desc": "Break the craft into steps for the next generation, not just show the result."
+  },
+  "n.apprentice": {
+    "name": "Apprentice System",
+    "desc": "Learning is fixed within a relationship, giving skills a stable channel."
+  },
+  "n.arbiter": {
+    "name": "Third-Party Arbitration",
+    "desc": "Disputes go to a third party, so conflicts need not end in force."
+  },
+  "n.custom_law": {
+    "name": "Customary Law",
+    "desc": "Judgments repeat by precedent, and rules are slowly extracted from cases."
+  },
+  "n.compose": {
+    "name": "Sign Combination",
+    "desc": "Two known signs placed together yield a third meaning, and expression grows superlinearly."
+  },
+  "n.syntax": {
+    "name": "Syntax Rules",
+    "desc": "Signs gain positional rules, so sentences express combinations never seen before."
+  },
+  "n.numeral_sys": {
+    "name": "Numeral System",
+    "desc": "A few symbols write numbers of any size; the notation is smaller than the quantity."
+  },
+  "n.zero": {
+    "name": "The Number Zero",
+    "desc": "Give nothing a sign, and place-value notation becomes possible."
+  },
+  "n.place_value": {
+    "name": "Place Value",
+    "desc": "One symbol takes different weights by position, so ten symbols suffice."
+  },
+  "n.fraction": {
+    "name": "Fraction Notation",
+    "desc": "Amounts less than a whole can be written, and ratios enter calculation."
+  },
+  "n.negative": {
+    "name": "Negative Numbers",
+    "desc": "Debt needs a number below zero, removing the last ban on subtraction."
+  },
+  "n.irrational": {
+    "name": "Irrational Numbers",
+    "desc": "Side and diagonal are incommensurable, adding points that cannot be written as ratios."
+  },
+  "n.straightedge": {
+    "name": "Straightedge and Compass",
+    "desc": "Write down each construction step so others can recheck the conclusion."
+  },
+  "n.axiom": {
+    "name": "Axiomatic Basis",
+    "desc": "List the unproven premises first, and every later step hangs from them."
+  },
+  "n.deduction": {
+    "name": "Logical Deduction",
+    "desc": "Transform premises into conclusions by rule; correctness no longer depends on observation."
+  },
+  "n.proof_form": {
+    "name": "Proof Format",
+    "desc": "Definition, proposition, proof: a fixed three-part form readers can verify line by line."
+  },
+  "n.units": {
+    "name": "Standard Units",
+    "desc": "Units are unified, so numbers measured by different people can be added."
+  },
+  "n.map": {
+    "name": "Scale Maps",
+    "desc": "Scale the ground onto a plane, and space can be viewed as a whole for the first time."
+  },
+  "n.projection": {
+    "name": "Map Projection",
+    "desc": "Flattening a sphere always distorts it; which distortion you accept depends on the use."
+  },
+  "n.alphabet": {
+    "name": "The Alphabet",
+    "desc": "Sounds are split into a finite set of signs, so unheard words can be spelled out."
+  },
+  "n.vowel_mark": {
+    "name": "Vowel Marks",
+    "desc": "Write down the unobstructed sounds too, and pronunciation can be recovered from text."
+  },
+  "n.punctuation": {
+    "name": "Punctuation Marks",
+    "desc": "Pauses are written into text, so sentence boundaries need no guessing."
+  },
+  "n.lexicon": {
+    "name": "The Dictionary",
+    "desc": "Words are ordered and defined, so meaning can be looked up instead of asked."
+  },
+  "n.grammar_book": {
+    "name": "Grammar Book",
+    "desc": "The rules of the native tongue are written down, making language an object of study."
+  },
+  "n.rhetoric": {
+    "name": "The Art of Rhetoric",
+    "desc": "Persuasion is broken into trainable techniques, separating argument from emotion."
+  },
+  "n.syllogism": {
+    "name": "The Syllogism",
+    "desc": "Two premises yield one conclusion, separating the form of reasoning from its content."
+  },
+  "n.fallacy": {
+    "name": "Logical Fallacies",
+    "desc": "Name each faulty pattern of reasoning, so bad arguments can be pointed out."
+  },
+  "n.cipher": {
+    "name": "The Cipher",
+    "desc": "Only those with the key table can read; information can finally be locked."
+  },
+  "n.seal": {
+    "name": "Identity Seals",
+    "desc": "An imprint proves origin, anchoring a document's trustworthiness to a physical object."
+  },
+  "n.contract_doc": {
+    "name": "Written Contract",
+    "desc": "Terms are written on a medium and kept by both sides, so memory no longer carries the deal."
+  },
+  "n.statute": {
+    "name": "Written Law",
+    "desc": "Scattered rulings are compiled into one book, and the clauses must be consistent."
+  },
+  "n.precedent": {
+    "name": "Legal Precedent",
+    "desc": "Similar cases get similar treatment; fairness is defined as consistency."
+  },
+  "n.census": {
+    "name": "Population Census",
+    "desc": "People and land are registered, giving taxation and conscription a first baseline."
+  },
+  "n.tax_roll": {
+    "name": "Tax Roll",
+    "desc": "Expected and actual receipts are reconciled item by item, and gaps demand explanation."
+  },
+  "n.price_tag": {
+    "name": "Price Tags",
+    "desc": "One item carries one number, narrowing the room for haggling."
+  },
+  "n.double_entry": {
+    "name": "Double-Entry Bookkeeping",
+    "desc": "Every transaction is recorded twice, so errors expose themselves as mismatches."
+  },
+  "n.bill": {
+    "name": "Bills of Exchange",
+    "desc": "Remote payment uses paper, so metal need not travel with the traveler."
+  },
+  "n.paper_money": {
+    "name": "Paper Money",
+    "desc": "Paper stands in for metal, and the issue can finally outgrow the reserve."
+  },
+  "n.interest": {
+    "name": "Loan Interest",
+    "desc": "Time is priced, so money in the future no longer equals money now."
+  },
+  "n.insurance": {
+    "name": "Risk Insurance",
+    "desc": "Spread individual losses across the group, turning risk into a calculable quantity."
+  },
+  "n.charter": {
+    "name": "Guild Charter",
+    "desc": "Entry and quality standards are fixed, organizing a craft into an institution."
+  },
+  "n.degree": {
+    "name": "Academic Degree",
+    "desc": "An institution grants qualification, and ability is externally certified for the first time."
+  },
+  "n.compilation": {
+    "name": "Classified Compendium",
+    "desc": "Known material is arranged by category, so retrieval relies on structure, not memory."
+  },
+  "n.index_ref": {
+    "name": "Book Index",
+    "desc": "Keywords point to page numbers, so a book can be read non-linearly."
+  },
+  "n.commentary": {
+    "name": "Layered Commentary",
+    "desc": "Text and explanation are layered, letting readers see later corrections to earlier work."
+  },
+  "n.proof": {
+    "name": "Formal Proof",
+    "desc": "From a few premises, signs derive signs; observation is no longer needed."
+  },
+  "n.boolean": {
+    "name": "Boolean Algebra",
+    "desc": "Treat true and false as computable values, turning reasoning into algebra."
+  },
+  "n.binary": {
+    "name": "Binary System",
+    "desc": "Two symbols express every number, the easiest system to build physically."
+  },
+  "n.computable": {
+    "name": "Computability Limits",
+    "desc": "Some problems have definite answers but no finite procedure to find them."
+  },
+  "n.machine": {
+    "name": "Turing Machine",
+    "desc": "A tape and a read-write head can simulate any finite-step process."
+  },
+  "n.program": {
+    "name": "Stored Programs",
+    "desc": "Instructions are stored in memory, separating the machine from the task for the first time."
+  },
+  "n.compiler": {
+    "name": "The Compiler",
+    "desc": "Translate one sign system wholesale into another, with no hand conversion."
+  },
+  "n.layer": {
+    "name": "Abstraction Layer",
+    "desc": "Lower-level details are hidden; upper levels only obey the interface."
+  },
+  "n.protocol": {
+    "name": "Communication Protocol",
+    "desc": "Both sides speak the same format, so unfamiliar machines can cooperate."
+  },
+  "n.packet": {
+    "name": "Data Packets",
+    "desc": "Long messages are cut into chunks that route themselves; arrival order stops mattering."
+  },
+  "n.checksum": {
+    "name": "Checksum Verification",
+    "desc": "A small redundancy detects transmission errors, so damage can be recognized."
+  },
+  "n.compression": {
+    "name": "Data Compression",
+    "desc": "Remove what is predictable, letting the same information occupy less space."
+  },
+  "n.key_exchange": {
+    "name": "Key Exchange",
+    "desc": "Publicly traded parameters still yield a key known only to the two parties."
+  },
+  "n.hash": {
+    "name": "Hash Function",
+    "desc": "Any input is squeezed into a fixed-length fingerprint that changes if content changes."
+  },
+  "n.database": {
+    "name": "The Database",
+    "desc": "Data is stored by structure, so multiple users see the same facts."
+  },
+  "n.b_tree": {
+    "name": "Index Structures",
+    "desc": "Trade extra tables for lookup speed, balancing read and write costs."
+  },
+  "n.query_lang": {
+    "name": "Query Language",
+    "desc": "Describe what you want, not how to get it; the system chooses the path."
+  },
+  "n.scheduler": {
+    "name": "Task Scheduling",
+    "desc": "Finite processing power is shared among waiters; the order itself is a strategy."
+  },
+  "n.concurrency": {
+    "name": "Concurrent Execution",
+    "desc": "Advance many tasks at once, constraining the order of shared-state access."
+  },
+  "n.cache_line": {
+    "name": "Data Caching",
+    "desc": "Keep frequently used data close, lowering the cost of repeated access."
+  },
+  "n.twin": {
+    "name": "Digital Twin",
+    "desc": "Reality gains a synced copy, so trial and error can happen there first."
+  },
+  "n.neural_net": {
+    "name": "Neural Network",
+    "desc": "Many simple units form layers; the function comes from weights, not written rules."
+  },
+  "n.parameter": {
+    "name": "Model Parameters",
+    "desc": "The details of behavior live in numbers; change the numbers, change the behavior."
+  },
+  "n.training": {
+    "name": "Model Training",
+    "desc": "Error adjusts the parameters backward, with samples demonstrating the right answer."
+  },
+  "n.inference": {
+    "name": "Model Inference",
+    "desc": "After training, only forward computation remains; speed is decoupled from scale."
+  },
+  "n.embedding": {
+    "name": "Vector Embedding",
+    "desc": "Place objects in a vector space, turning similarity into distance."
+  },
+  "n.context": {
+    "name": "Context Window",
+    "desc": "One sign takes different values in different neighborhoods; meaning depends on surroundings."
+  },
+  "n.prompt": {
+    "name": "Natural Prompts",
+    "desc": "Give the task in natural language; instructions and data need not be written separately."
+  },
+  "n.evaluation": {
+    "name": "Model Evaluation",
+    "desc": "Compare systems on a fixed set of questions, making progress quantifiable for the first time."
+  },
+  "n.benchmark": {
+    "name": "Benchmark Scores",
+    "desc": "The questions themselves get overfit, and score starts to diverge from ability."
+  },
+  "n.interpret": {
+    "name": "Model Interpretability",
+    "desc": "Open the intermediate representations to see why the system gave this answer."
+  },
+  "n.self_modify": {
+    "name": "Self-Modifying Code",
+    "desc": "The system rewrites parts of its own instructions; versions no longer advance by hand."
+  },
+  "n.halting": {
+    "name": "Halting Problem",
+    "desc": "No universal method decides whether an arbitrary program will ever stop."
+  },
+  "n.info_amount": {
+    "name": "Information Amount",
+    "desc": "Uncertainty can be measured, fixing the unit of information."
+  },
+  "n.capacity": {
+    "name": "Channel Capacity",
+    "desc": "Noise sets a ceiling on how much can be sent per second, an uncrossable limit."
+  },
+  "n.ecc": {
+    "name": "Error-Correcting Codes",
+    "desc": "Use redundancy to fix errors, not just detect them."
+  },
+  "n.consensus": {
+    "name": "Distributed Consensus",
+    "desc": "Many machines agree on one state, at the cost of communication."
+  },
+  "n.measure_limit": {
+    "name": "Measurement Limit",
+    "desc": "Measurement disturbs what is measured, imposing a physical floor on precision."
+  },
+  "n.externalize": {
+    "name": "Cognitive Externalization",
+    "desc": "Memory, reasoning, and decisions move out of the body, leaving only the interface."
+  },
+  "n.extrapolate": {
+    "name": "Model Extrapolation",
+    "desc": "The curve passes beyond the verifiable range, leaving only what the model predicts."
+  }
+}
