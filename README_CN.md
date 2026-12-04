@@ -1,16 +1,38 @@
-# Cellsim · 显微纪元
+██████╗ ██████╗ ███████╗████████╗███████╗██████╗
+██╔════╝██╔═══██╗██╔════╝╚══██╔══╝██╔════╝██╔══██╗
+██║     ██║   ██║███████╗   ██║   █████╗  ██████╔╝
+██║     ██║   ██║╚════██║   ██║   ██╔══╝  ██╔══██╗
+╚██████╗╚██████╔╝███████║   ██║   ███████╗██║  ██║
+ ╚═════╝ ╚═════╝ ╚══════╝   ╚═╝   ╚══════╝╚═╝  ╚═╝
 
-[英文版](README.md)
+**一款荧光显微矢量图谱风格的细胞进化放置游戏。**
 
-> 一个用 Flutter 写的开源放置游戏：437 个节点、167 个生成器，所有细胞都是 CustomPainter 参数化绘制，没有贴图，也没有引入游戏引擎。
+![Flutter](https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter)
+![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?logo=dart)
+![Portraits](https://img.shields.io/badge/portraits-437-7B1FA2)
+![License](https://img.shields.io/badge/license-MIT-2E7D32)
+![Content](https://img.shields.io/badge/content-CC%20BY--SA%204.0-1565C0)
+![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Android%20%7C%20Linux-424242)
 
-**Cellsim · 显微纪元** 是一款荧光显微矢量图谱风格的细胞进化放置游戏。
+[English](README.md) · [简体中文](README_CN.md)
+
+---
+
 从一滴原生质开始：点击视口收割 `φ`，买下第一口热泉渗口让产出自动增长，沿进化树穿过十个时代，
 在第 8 时代接触符号线 `σ`，最终走向奇点、把观测样本重结晶为晶核 `◇`。
 
 画面不是贴图：所有物种都是 `CellPortrait` 用 `CustomPainter` 参数化绘制的矢量肖像。
 数值、文案、配色、成就与日志全部放在 `assets/content/` 的 JSONL 里，代码只读表。
-本文件是纯中文独立版，英文版见 [README.md](README.md)。
+
+```text
+$ flutter run -d windows
+  肖像    437 / 437 ........................................ ok
+  内容    437 节点 · 167 生成器 · 150 成就 .................. ok
+
+观测>  点击视口                    φ +1
+观测>  购买热泉渗口                自动产出已上线
+谱系>  时代 1 → 时代 10            σ 在第 8 时代出现
+```
 
 ## 核心玩法
 
@@ -30,7 +52,6 @@
 
 ```bash
 flutter pub get
-
 flutter run -d windows
 flutter run -d android
 
@@ -52,10 +73,16 @@ flutter build apk --release
 | 奇点重置 | 进入奇点页，8 秒内点第二次确认 |
 | 存档管理 | 设置面板：导出 / 导入 / 重置 / 清空培养皿 |
 
+## 布局与性能
+
+- 不使用 Flame 引擎：原生 `CustomPainter` 加 `AnimationController`。
+- 纯 Dart 规则位于 `packages/sim_core`，可用 `dart test` 独立测试。
+- 肖像按 `high / medium / low / minimal` 分级 LOD；视口、列表和详情使用 `RepaintBoundary`。
+- 存档原子写入（临时文件 → 回读 → 改名），失败时回退 `.bak`。
+
 ## 内容与校验
 
-内容表是 JSONL（一行一个对象，忽略空行与 `//` 注释）。当前规模：
-**437 节点 / 167 生成器 / 150 成就 / 40 条日志**。
+内容表是 JSONL（一行一个对象，忽略空行与 `//` 注释）。
 
 ```bash
 dart run tools/validate_content.dart
@@ -69,18 +96,16 @@ flutter test
 
 ## 本地构建产物
 
-按上面的「快速开始」在本地构建：
-
 ```text
 dist/cellsim-<版本>-windows-x64.zip
 dist/cellsim-<版本>-release.apk
 dist/SHA256SUMS-<版本>.txt
 ```
 
-本地校验和写法（在 `dist/` 目录内执行，避免路径前缀）：
+在 `dist/` 目录内校验：
 
 ```bash
-sha256sum -c SHA256SUMS-1.13.7.txt
+sha256sum -c SHA256SUMS-<版本>.txt
 ```
 
 ## 许可

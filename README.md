@@ -1,28 +1,48 @@
-# Cellsim · Micro Era
+██████╗ ██████╗ ███████╗████████╗███████╗██████╗
+██╔════╝██╔═══██╗██╔════╝╚══██╔══╝██╔════╝██╔══██╗
+██║     ██║   ██║███████╗   ██║   █████╗  ██████╔╝
+██║     ██║   ██║╚════██║   ██║   ██╔══╝  ██╔══██╗
+╚██████╗╚██████╔╝███████║   ██║   ███████╗██║  ██║
+ ╚═════╝ ╚═════╝ ╚══════╝   ╚═╝   ╚══════╝╚═╝  ╚═╝
 
-[Chinese edition](README_CN.md)
+**A fluorescence-microscopy incremental game about cell evolution.**
+
+![Flutter](https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter)
+![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?logo=dart)
+![Portraits](https://img.shields.io/badge/portraits-437-7B1FA2)
+![License](https://img.shields.io/badge/license-MIT-2E7D32)
+![Content](https://img.shields.io/badge/content-CC%20BY--SA%204.0-1565C0)
+![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20Android%20%7C%20Linux-424242)
+
+[English](README.md) · [简体中文](README_CN.md)
 
 ---
 
-> Cellsim is an open-source Flutter incremental game with a pure-Dart simulation core and 437 procedurally drawn cell portraits — no sprites, no Flame engine.
-
-**Cellsim** is a fluorescence-microscopy-style incremental game about cell evolution.
-Start from a single drop of protoplasm, harvest `φ` by tapping the viewport, buy the
-first hydrothermal vent, climb an evolution tree through ten eras, meet the symbolic
-line `σ` in era 8, and finally recrystallize observations into core `◇`.
+Start from a single drop of protoplasm. Tap the viewport to harvest `φ`, buy the first
+hydrothermal vent, climb an evolution tree through ten eras, meet the symbolic line `σ`
+in era 8, and recrystallize your observations into core `◇`.
 
 Every creature is a parametric vector portrait drawn by `CellPortrait` with
 `CustomPainter` — no sprite sheets. Names, descriptions, colors, achievements and
-balance tables live in JSONL under `assets/content/`; adding content usually means
-adding a line, not editing Dart.
+balance tables live in JSONL under `assets/content/`; adding content means adding a
+line, not editing Dart.
 
-### Features
+```text
+$ flutter run -d windows
+  portraits  437 / 437 ...................................... ok
+  content    437 nodes · 167 generators · 150 achievements ... ok
+
+observe>  tap viewport                    φ +1
+observe>  buy hydrothermal vent           automation online
+tree>     era 1 → era 10                  σ appears at era 8
+```
+
+## Features
 
 1. **Harvest and automation** — tap the viewport for `φ`; generators produce while
    idle with `×1 / ×10 / MAX`.
-2. **Evolution tree** — 437 nodes grouped by era and line, rendered by one
-   `CustomPainter` with pan and zoom. Same-line nodes cluster; different eras spread
-   apart. Tap a node for details and unlocks.
+2. **Evolution tree** — 437 nodes grouped by era and line, drawn by one `CustomPainter`
+   with pan and zoom. Same-line nodes cluster; different eras spread apart.
 3. **Two currencies** — the bio line has 317 nodes / 117 generators; the symbolic line
    has 120 nodes / 50 generators and starts in era 8, producing `σ`.
 4. **Ten eras** — primordial soup → unicellular → multicellular → ocean → land →
@@ -37,14 +57,13 @@ adding a line, not editing Dart.
 9. **Accessibility** — reduced motion and Okabe–Ito blue/yellow color-blind mode
    (`φ/σ` become `◼/●`).
 
-### Quick start
+## Quick start
 
 Requires Flutter `3.50.1 stable` / Dart `3.14.0`. Android builds also need JDK 17 and
 Android SDK 34+.
 
 ```bash
 flutter pub get
-
 flutter run -d windows          # desktop
 flutter run -d android          # device or emulator
 
@@ -56,7 +75,7 @@ The project uses `package:material_ui/material_ui.dart` (Flutter 3.50.1 removed 
 old `material.dart` entry point). `publish_to: 'none'` prevents accidental pub.dev
 publishing.
 
-### Controls
+## Controls
 
 | Action | Input |
 |---|---|
@@ -68,19 +87,17 @@ publishing.
 | Prestige | Enter the singularity tab and click confirm within 8 seconds |
 | Save management | Settings panel: export / import / reset / clear dish |
 
-### Layout and performance
+## Layout and performance
 
-- No Flame engine: native `CustomPainter` plus `AnimationController`; Flame is only
-  evaluated if ≥300 sprites exceed 16 ms.
+- No Flame engine: native `CustomPainter` plus `AnimationController`.
 - Pure-Dart rules live in `packages/sim_core`, independently tested with `dart test`.
-- Per-sprite `saveLayer` was removed; portraits use `high / medium / low / minimal`
-  LOD and viewport/list/detail have `RepaintBoundary`. The 500-sprite probe is 6.00 ms.
+- Portraits use `high / medium / low / minimal` LOD; viewport, list and detail have
+  `RepaintBoundary`. The 500-sprite probe is 6.00 ms.
 - Saves are written atomically (temp → read-back → rename) with `.bak` fallback.
 
-### Content and validation
+## Content and validation
 
 Content tables are JSONL (one object per line; `//` and blank lines ignored).
-Current scale: **437 nodes / 167 generators / 150 achievements / 40 logs**.
 
 ```bash
 dart run tools/validate_content.dart
@@ -92,19 +109,21 @@ flutter analyze
 flutter test
 ```
 
-### Local build outputs
+## Local build outputs
 
-Build locally with the commands in *Quick start*. Outputs are
-`dist/cellsim-<version>-windows-x64.zip`, `dist/cellsim-<version>-release.apk`
-and `dist/SHA256SUMS-<version>.txt`.
-
-Verify a local checksum from inside `dist/` (avoid a `dist/` path prefix):
-
-```bash
-cd dist && sha256sum -c SHA256SUMS-1.13.7.txt
+```text
+dist/cellsim-<version>-windows-x64.zip
+dist/cellsim-<version>-release.apk
+dist/SHA256SUMS-<version>.txt
 ```
 
-### Licensing
+Verify a checksum from inside `dist/`:
+
+```bash
+sha256sum -c SHA256SUMS-<version>.txt
+```
+
+## Licensing
 
 - **Code** (`lib/`, `packages/`, `tools/`, `shaders/`): MIT — see [LICENSE](LICENSE).
 - **Content** (`assets/content/`): CC BY-SA 4.0 — see [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
