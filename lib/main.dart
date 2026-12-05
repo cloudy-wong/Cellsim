@@ -261,9 +261,17 @@ class Boot {
       store = null;
     }
 
+    // 内容表里已删除的生成器可能仍留在老存档的培养皿坐标里。这类孤儿条目
+    // 会继续参与协同连线的绘制（经济侧也按坐标配对），所以读档时统一清掉；
+    // 只动 placed，生成器数量与货币一律不碰。
+    final SaveV1 save = loaded?.save ?? SaveV1();
+    save.placed.removeWhere(
+      (String id, List<double> _) => content.generator(id) == null,
+    );
+
     final GameEngine engine = GameEngine(
       content: content,
-      save: loaded?.save ?? SaveV1(),
+      save: save,
     );
     // stampNow 会把 lastSeenEpochMs 写成当前时间，所以必须在此刻判断"新存档"。
     final bool isFirstRun =

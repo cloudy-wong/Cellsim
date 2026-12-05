@@ -551,9 +551,9 @@
     "name": "Exam Hall",
     "desc": "Common questions and common grading make qualification reproducible, not a matter of birth."
   },
-  "g.observatory": {
-    "name": "Star Observatory",
-    "desc": "Long fixed-point records let cycles emerge from the data - no one has to guess an explanation first."
+  "g.catalog_tower": {
+    "name": "Catalog Tower",
+    "desc": "Entries are registered under one rule set, so finding something no longer means walking the whole archive. Once assigned, a number stays with the entry even as shelves move, letting later readers follow the same thread."
   },
   "g.dissection_room": {
     "name": "Dissection Room",

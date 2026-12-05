@@ -136,7 +136,7 @@ const Map<String, SlotTuple> kIdentity = <String, SlotTuple>{
   'g.mint': SlotTuple('building.circuit', parts: <String>['antenna', 'crenel', 'dome'], tilt: 0.04),
   'g.number_board': SlotTuple('building.page', parts: <String>['ring-orbit', 'crenel', 'page'], tilt: -0.04),
   'g.oath_stone': SlotTuple('building.tower', parts: <String>['antenna', 'crenel', 'column'], tilt: 0.03),
-  'g.observatory': SlotTuple('building.tower', parts: <String>['ring-orbit', 'crenel', 'antenna-array'], tilt: -0.03),
+  'g.catalog_tower': SlotTuple('building.tower', parts: <String>['ring-orbit', 'crenel', 'antenna-array'], tilt: -0.03),
   'g.ochre_pit': SlotTuple('building.arch', parts: <String>['antenna', 'crenel'], tilt: 0.04),
   'g.orbital': SlotTuple('building.shed', parts: <String>['crenel', 'spar'], tilt: -0.04),
   'g.paint_wall': SlotTuple('building.arch', parts: <String>['antenna', 'crenel', 'gear'], tilt: 0.04),
