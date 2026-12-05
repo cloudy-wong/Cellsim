@@ -445,6 +445,12 @@ class Boot {
   }
 }
 
+/// 应用级本地化委托。必须包含 [GlobalMaterialLocalizations]：
+/// `MaterialApp` 一旦显式设 `locale: zh`，缺了它 `MaterialLocalizations.of`
+/// 会返回 null，任何 `showDialog`（离线结算、设置、确认框）都会抛 null check。
+const List<LocalizationsDelegate<dynamic>> kAppLocalizationsDelegates =
+    GlobalMaterialLocalizations.delegates;
+
 class CellsimApp extends StatelessWidget {
   const CellsimApp({
     super.key,
@@ -475,6 +481,7 @@ class CellsimApp extends StatelessWidget {
         ui.Locale('zh'),
         ui.Locale('en'),
       ],
+      localizationsDelegates: kAppLocalizationsDelegates,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
