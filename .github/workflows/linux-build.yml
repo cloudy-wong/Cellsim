@@ -1,0 +1,54 @@
+name: linux-build
+
+# 手动触发，仅用于出 Linux x64 发布包（本机是 Windows，没有 Linux 工具链）。
+# 不在 push/tag 上自动跑，日常校验仍由 verify.yml 负责。
+on:
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: '3.50.1'
+
+jobs:
+  linux:
+    name: Linux x64 发布包
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 GTK 工具链
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: 取依赖
+        run: flutter pub get
+
+      - name: 构建 Linux release
+        run: |
+          flutter config --enable-linux-desktop
+          flutter build linux --release
+
+      - name: 打包
+        run: |
+          set -euo pipefail
+          VERSION="$(awk '/^version:/{print $2}' pubspec.yaml | cut -d+ -f1)"
+          NAME="cellsim-${VERSION}-linux-x64"
+          mkdir -p "$NAME"
+          cp -a build/linux/x64/release/bundle/. "$NAME"/
+          tar czf "${NAME}.tar.gz" "$NAME"
+          sha256sum "${NAME}.tar.gz" > "${NAME}.tar.gz.sha256"
+          ls -l "${NAME}.tar.gz"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-x64
+          path: |
+            cellsim-*-linux-x64.tar.gz
+            cellsim-*-linux-x64.tar.gz.sha256
+          if-no-files-found: error
