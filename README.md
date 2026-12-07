@@ -22,6 +22,14 @@ Every creature is a parametric vector portrait drawn by `CellPortrait` with
 balance tables live in JSONL under `assets/content/`; adding content means adding a
 line, not editing Dart.
 
+## Screenshots
+
+![Main view](docs/screenshots/main.png)
+
+| Evolution tree | Opening |
+|---|---|
+| ![Evolution tree](docs/screenshots/tree.png) | ![Opening](docs/screenshots/intro.png) |
+
 ```text
 $ flutter run -d windows
   portraits  437 / 437 ...................................... ok

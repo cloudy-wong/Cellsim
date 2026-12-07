@@ -19,6 +19,14 @@
 画面不是贴图：所有物种都是 `CellPortrait` 用 `CustomPainter` 参数化绘制的矢量肖像。
 数值、文案、配色、成就与日志全部放在 `assets/content/` 的 JSONL 里，代码只读表。
 
+## 截图
+
+![主界面](docs/screenshots/main.png)
+
+| 进化谱系 | 开场档案 |
+|---|---|
+| ![进化谱系](docs/screenshots/tree.png) | ![开场档案](docs/screenshots/intro.png) |
+
 ```text
 $ flutter run -d windows
   肖像    437 / 437 ........................................ ok
